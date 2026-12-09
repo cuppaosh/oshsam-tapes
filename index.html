@@ -80,6 +80,7 @@ body.seq .now,body.seq .nav{opacity:0;pointer-events:none}
 .hero-v .plate{border-radius:0;max-height:88vh}
 .plate video,.plate iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;opacity:0;transition:opacity .8s;z-index:2}
 .plate.vok video,.plate.vok iframe{opacity:1}
+.plate.vok>img,.plate.vok>canvas{visibility:hidden}
 .vlink{display:none;align-items:center;gap:8px;margin-top:14px;color:var(--paper);font-weight:600;font-size:15px;text-decoration:none}
 .vlink svg{width:16px;height:16px;color:var(--org)}
 .hero-v.nov .vlink{display:flex}
@@ -306,7 +307,7 @@ const PROJECTS = [
   url:'https://www.oshsam.com/work/carta', motif:'system',
   env:'#E8E5E0', fx:{s:0,fg:'dark',c:['#FF5A2A','#8FE6EA','#F2A6E4','#F28866']}, grad:['#FFC3AE','#D6D2CC','#FBEDE6'], paper:'#161616', ink:'#F2F0EC', a:'#FF6A3D', b:'#8C8C8C', c:'#FFC2AE',
   pal:['#141414','#F2F0EC','#FF6A3D','#8C8C8C','#FFC2AE'],
-  blocks:[{t:'video',embed:'https://player.vimeo.com/video/1197844338?h=0c13d527a9&autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1',url:'https://vimeo.com/1197844338',poster:'media/carta/carta-01.webp'},
+  blocks:[{t:'video',embed:'https://player.vimeo.com/video/1197844338?h=0c13d527a9&background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1',url:'https://vimeo.com/1197844338',poster:'media/carta/carta-01.webp'},
    {t:'wide',src:['media/carta/carta-01.webp']},{t:'pair',src:['media/carta/carta-03.webp','media/carta/carta-05.webp']},
    {t:'trio',src:['media/carta/carta-08.webp','media/carta/carta-09.webp','media/carta/carta-04.webp']},
    {t:'pair',src:['media/carta/carta-02.webp','media/carta/carta-06.webp']},{t:'wide',src:['media/carta/carta-07.webp']}],
@@ -322,7 +323,7 @@ const PROJECTS = [
   env:'#ECE3DC', fx:{s:4,fg:'dark',c:['#6E7FD4','#C9A6D8','#FFD27A','#FFF2DA']}, grad:['#FFB08F','#D6D2CC','#F6ECE4'], paper:'#FF6A3D', ink:'#141414', a:'#141414', b:'#F4F1EA', c:'#F4F1EA',
   pal:['#F7B500','#111111','#FFFFFF','#E8452C','#2B2B2B'],
   images:['NFY8FPRwFxjvwTyshYNPnn23gk.png','hePDrQnys9N8hGph7qvbN7TPc.png','rLnoJOM8ZLozJbWDTD85OFP7k.png','8YzoUNy8v3Dhg0K31xwSD4YPQdA.png','Oi36h9raLLaHGW35hSeFeBtLLM.png'],
-  blocks:[{t:'video',embed:'https://player.vimeo.com/video/1198850108?h=c6941b76d8&autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1',url:'https://vimeo.com/1198850108',poster:'media/360/pe-main.webp'},{t:'wide',src:['media/360/pe-main.webp']},{t:'pair',src:['media/360/pe-05.webp','media/360/pe-04.webp']},{t:'pair',src:['media/360/pe-00.webp','media/360/pe-03.webp']},{t:'trio',src:['media/360/pe-02.webp','media/360/pe-06.webp','media/360/pe-01.webp']},{t:'wide',src:['media/360/pe-news.webp']}],
+  blocks:[{t:'video',r:'1/1',embed:'https://player.vimeo.com/video/1198850108?h=c6941b76d8&background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1',url:'https://vimeo.com/1198850108',poster:'media/360/pe-main.webp'},{t:'wide',src:['media/360/pe-main.webp']},{t:'pair',src:['media/360/pe-05.webp','media/360/pe-04.webp']},{t:'pair',src:['media/360/pe-00.webp','media/360/pe-03.webp']},{t:'trio',src:['media/360/pe-02.webp','media/360/pe-06.webp','media/360/pe-01.webp']},{t:'wide',src:['media/360/pe-news.webp']}],
   secs:[{h:'Overview',l:["Carta was entering the private equity market.","The campaign had to feel credible to PE professionals,","speaking to their inside jokes, pain points and daily workflows."]},
    {h:'Approach',l:["Cap tables, waterfalls, spreadsheets and fund data","became sharp visual metaphors","across NYC out-of-home, office elevators, events, social and motion."]},
    {h:'My role',l:["Concept development, art direction, illustration,","motion storyboarding","and AI-assisted mockup workflows."]},
@@ -1450,7 +1451,7 @@ function block(b){
  if(b.t==='trio') return `<div class="media trio">${b.src.map((s,n)=>mfig(s,'1/1',n+2)).join('')}</div>`;
  if(b.t==='logos') return `<div class="media logos">${b.src.map((s,n)=>`<figure class="lg${n===0?' fin':''}"><img src="${esc(s)}" alt="${esc(b.cap[n]||'')}" loading="lazy"><figcaption>${esc(b.cap[n]||'')}</figcaption></figure>`).join('')}</div>`;
  if(b.t==='grid') return `<div class="media mgrid">${b.items.map(mtile).join('')}</div>`;
- if(b.t==='video') return `<div class="hero-v"><div class="plate vplate" style="aspect-ratio:16/9" data-k="0" data-src="${esc(b.poster)}" data-embed="${esc(b.embed||'')}"><canvas></canvas></div><a class="vlink wrap" href="${esc(b.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Watch the film on Vimeo</a><p class="vnote wrap">The film plays here on your live site. This preview can't embed players from other sites.</p></div>`;
+ if(b.t==='video') return `<div class="hero-v"><div class="plate vplate" style="aspect-ratio:${b.r||'16/9'}" data-k="0" data-src="${esc(b.poster)}" data-embed="${esc(b.embed||'')}"><canvas></canvas></div><a class="vlink wrap" href="${esc(b.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>Watch the film on Vimeo</a><p class="vnote wrap">The film plays here on your live site. This preview can't embed players from other sites.</p></div>`;
  return '';
 }
 const genBlocks=p=>{ const u=k=>p.images[k]?IMG+p.images[k]:''; return [{t:'wide',src:[u(0)],anim:1},{t:'pair',src:[u(1),u(2)],r:'4/5'},{t:'wide',src:[u(4)],r:'21/9',anim:1,k:4},{t:'wide',src:[u(3)],k:3}]; };
