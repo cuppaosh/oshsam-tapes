@@ -367,7 +367,7 @@ const PROJECTS = [
    {m:'anim-app',title:'App session',d:'Loop',pos:'50% 46%'}]}],
   category:'Motion', role:'', duration:'2016–2026',
   url:'https://www.oshsam.com/work/motion', motif:'motion',
-  env:'#F3D7CD', fx:{s:1,fg:'dark',c:['#E9503A','#F4894A','#7A62C4','#B067B0']}, grad:['#FFA987','#D6B3FF','#FFE5B5'], paper:'#F4F1EA', ink:'#141414', a:'#FF4A1C', b:'#FF9B2F', c:'#7A2BFF',
+  env:'#F3D7CD', fx:{s:10,fg:'light',c:['#24112A','#6E2647','#E9503A','#F49A55']}, grad:['#FFA987','#D6B3FF','#FFE5B5'], paper:'#F4F1EA', ink:'#141414', a:'#FF4A1C', b:'#FF9B2F', c:'#7A2BFF',
   pal:['#141414','#F4F1EA','#FF4A1C','#FF9B2F','#7A2BFF'],
   images:['sInk4308OTCiWluuO4uveIFbdY.webp','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif','pivZUDSBzatg9iBwQdh5rna6gv4.gif','qjMTVUvspXPMOp8AGCWER4NWHFU.gif','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif'],
   secs:[{h:'',l:["A collection of motion design, animation","and visual experiments,","created across client work, personal projects and explorations."]}]},
@@ -384,7 +384,7 @@ const PROJECTS = [
  {id:'podcast', title:'Data Minute Podcast', short:'Data Minute', sub:'Podcast Identity',
   category:'Podcast Identity', role:'Visual system, Motion', duration:'', noMeta:true,
   url:'https://www.oshsam.com/work/podcast', motif:'wave',
-  env:'#E6DDD8', fx:{s:5,fg:'light',c:['#0B2E31','#4FD3C6','#F28A66','#12484C']}, grad:['#FF8A5C','#3A2622','#F4E6DC'], paper:'#141516', ink:'#F2F2F2', a:'#FF6A3D', b:'#F2F2F2', c:'#FF6A3D',
+  env:'#E6DDD8', fx:{s:10,fg:'light',c:['#0A0706','#4E1E10','#D9552C','#F2875F']}, grad:['#FF8A5C','#3A2622','#F4E6DC'], paper:'#141516', ink:'#F2F2F2', a:'#FF6A3D', b:'#F2F2F2', c:'#FF6A3D',
   pal:['#0F1112','#F2F2F2','#2FD3C6','#FF5A1F','#3A3F44'],
   images:['w3LV5E9TD4AkUiBz7jRc8ZaqWOg.gif','cTVzWxxReuMvABxhNmdk6EqQ8o.png','TQqlgZfJiqBfEmL15sxIsi4.png','RFPZ72IqFeYf2j2TWOyaEmAgkE.png','QMCfIA1ptQWmxsUeTX0jKTMqFk.png'],
   blocks:[{t:'wide',src:['media/podcast/podcast-01.webp']},{t:'pair',src:['media/podcast/podcast-00.webp','media/podcast/podcast-03.webp']},{t:'wide',src:['media/podcast/podcast-02.webp']}],
@@ -720,7 +720,15 @@ function spineTex(p){
 
 /* ---------- cassette case (Norelco box) with a printed J-card ---------- */
 const COVERS={motion:'media/motion/anim-surfer.webp',carta:'media/carta/carta-01.webp','360':'media/360/pe-news.webp',padel:'media/padel/padel-04.webp',warriors:'media/warriors/warriors-04.webp',confirm:'media/confirm/confirm-hero.webp',podcast:'media/podcast/podcast-01.webp'};
-const JLAY={carta:'top','360':'grid',padel:'sun',warriors:'court',motion:'frame',confirm:'side',podcast:'band'};
+const JLAY={carta:'top','360':'ooh',padel:'collage',warriors:'court',motion:'reel',confirm:'side',podcast:'radar'};
+/* extra pictures some covers are built from */
+const JX={padel:['media/padel/padel-02.webp','media/padel/padel-08.webp','media/padel/padel-06.webp','media/padel/padel-01.webp'],
+ '360':['media/360/pe-news.webp','media/360/pe-04.webp','media/360/pe-00.webp','media/360/pe-03.webp'],
+ motion:['media/motion/v125976939.webp','media/motion/v138827629.webp','media/motion/v1197855907.webp','media/motion/v1197857892.webp','media/motion/v129358166.webp']};
+const loadI=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; });
+const loadJ=p=>Promise.all([COVERS[p.id]?loadI(COVERS[p.id]):null, Promise.all((JX[p.id]||[]).map(loadI))]);
+function tile(c,img,x,y,w,h,fx=.5,fy=.5){ if(!img) return; const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height, k=Math.max(w/iw,h/ih), dw=iw*k, dh=ih*k;
+ c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip(); c.drawImage(img,x-(dw-w)*fx,y-(dh-h)*fy,dw,dh); c.restore(); }
 const DUO={padel:['#123B25','#C6FD94','#F6F1E4','#1E5B37'],warriors:['#0B1A44','#FFC72C','#1D3C7A','#FFC72C']}; /* dark, light, ground, ink */
 function fitIn(img,x,y,w,h){ const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height, k=Math.min(w/iw,h/ih); return [x+(w-iw*k)/2,y+(h-ih*k)/2,iw*k,ih*k]; }
 function coverIn(c,img,x,y,w,h){ const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height, k=Math.max(w/iw,h/ih); c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip(); c.drawImage(img,x+(w-iw*k)/2,y+(h-ih*k)/2,iw*k,ih*k); c.restore(); }
@@ -740,11 +748,11 @@ function wideFill(c,img,x,y,w,h){ const iw=img.naturalWidth||img.width, ih=img.n
  if(iw/ih>1.4){ const sc=document.createElement('canvas'); sc.width=sc.height=2; const sx=sc.getContext('2d'); sx.drawImage(img,0,0,iw*.02,ih*.02,0,0,2,2); const px=sx.getImageData(0,0,1,1).data;
   c.fillStyle=`rgb(${px[0]},${px[1]},${px[2]})`; c.fillRect(x,y,w,h); const k=w/iw; c.drawImage(img,x,y+h-ih*k,w,ih*k); }
  else coverIn(c,img,x,y,w,h); }
-window.__jcard=id=>new Promise(r=>{ const p=PROJECTS.find(q=>q.id===id), src=COVERS[id]; if(!src) return r(jcard(p,null).toDataURL()); const im=new Image(); im.onload=()=>r(jcard(p,im).toDataURL()); im.src=src; });
+window.__jcard=id=>{ const p=PROJECTS.find(q=>q.id===id); return loadJ(p).then(([im,X])=>jcard(p,im,X).toDataURL()); };
 function wrapSheen(c){ /* shrink-wrap: soft vertical streaks and a crease */
  const g=c.createLinearGradient(0,0,660,0); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.06,'rgba(255,255,255,.16)'); g.addColorStop(.1,'rgba(255,255,255,0)'); g.addColorStop(.82,'rgba(255,255,255,0)'); g.addColorStop(.88,'rgba(255,255,255,.1)'); g.addColorStop(.93,'rgba(255,255,255,0)');
  c.fillStyle=g; c.fillRect(0,0,660,1040); c.fillStyle='rgba(255,255,255,.07)'; c.fillRect(0,968,660,3); }
-function jcard(p,img){
+function jcard(p,img,X=[]){
  const cv=document.createElement('canvas'); cv.width=1040; cv.height=660; const c=cv.getContext('2d');
  c.setTransform(0,1,-1,0,1040,0); /* draw upright portrait 660 x 1040 */
  const L=JLAY[p.id]||'band', n=pad(PROJECTS.indexOf(p)+1), rule=(p.a.toLowerCase()===p.paper.toLowerCase())?p.c:p.a;
@@ -800,38 +808,70 @@ function jcard(p,img){
   tr.forEach((t,k)=>c.fillText(`A${k+1}  ${t}`,X,cy+82+k*30));
   badge(c,X+Wd-58,cy+110,56,nv,'No.',n);
   barcode(c,X,1000-28,150,28,nv,4); c.font=MONO(15); c.textAlign='right'; c.fillText('SIDE A',X+Wd,1000); c.textAlign='left';
- } else if(L==='sun'){ /* the lockup up top, a lime padel ball rising off the bottom edge */
-  const gr='#123B25', lime='#C6FD94', cr='#F6F1E4';
-  c.fillStyle=gr; c.fillRect(0,0,660,1040);
-  c.fillStyle=cr; c.font=MONO(17); c.fillText('SAM OSH',48,62); c.textAlign='right'; c.fillText(n+' / BRAND IDENTITY',612,62); c.textAlign='left';
-  c.fillRect(48,78,564,2);
-  /* roof line from the final mark, set as a lockup with the wordmark */
-  c.save(); c.translate(48,150); const k=564/364; c.scale(k,k); c.translate(-118,-184); c.strokeStyle=cr; c.lineWidth=11; c.lineJoin='miter'; c.stroke(new Path2D('M118 368V270l96-86 268 86v98')); c.restore();
-  c.fillStyle=cr; c.letterSpacing='-4px'; c.font=`700 92px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif`; const fw=c.measureText('padel haus.').width, fs=92*Math.min(1.2,300*k/fw);
-  c.font=`700 ${fs}px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif`; c.textAlign='center'; c.fillText('padel haus.',48+182*k,150+166*k); c.textAlign='left'; c.letterSpacing='0px';
-  c.font=MONO(17); c.fillStyle='rgba(246,241,228,.7)'; c.textAlign='center'; c.fillText('BRAND STRATEGY  ·  ART DIRECTION  ·  IDENTITY',330,520); c.textAlign='left';
-  const bx=330, by=1040+60, br=480;
-  c.fillStyle=lime; c.beginPath(); c.arc(bx,by,br,0,Math.PI*2); c.fill();
-  c.save(); c.beginPath(); c.arc(bx,by,br,0,Math.PI*2); c.clip(); c.strokeStyle=gr; c.lineWidth=9;
-  c.beginPath(); c.arc(bx-br*1.42,by-br*.2,br*1.02,-.55,.55); c.stroke(); c.beginPath(); c.arc(bx+br*1.42,by-br*.2,br*1.02,Math.PI-.55,Math.PI+.55); c.stroke(); c.restore();
-  c.fillStyle=gr; c.font=F(800,30,'expanded'); c.textAlign='center'; c.font=F(800,24,'expanded'); c.fillText('PADEL CLUB · INDONESIA',330,860); c.font=MONO(17); c.fillText('SIDE A  ·  C60  ·  STEREO',330,900); c.textAlign='left';
- } else if(L==='grid'){ /* campaign key visual rebuilt as type: 360, the broken spreadsheet, the headline */
-  const bk='#121212', or='#FF6A3D', wh='#F4F1EA';
+ } else if(L==='collage'){ /* brand book page: the lockup, a four-up of the roll-out, a slogan tile */
+  const gr='#1E5B37', dk='#123B25', lime='#C6FD94', cr='#F6F1E4';
+  c.fillStyle=cr; c.fillRect(0,0,660,1040);
+  c.fillStyle=gr; c.font=MONO(16); c.fillText('SAM OSH',44,54); c.textAlign='right'; c.fillText(n+' / BRAND IDENTITY',616,54); c.textAlign='left'; c.fillRect(44,68,572,2);
+  /* lockup on a green slab */
+  c.fillStyle=gr; c.fillRect(44,92,572,250);
+  c.save(); const k=300/364; c.translate(330-182*k,122); c.scale(k,k); c.translate(-118,-184); c.strokeStyle=cr; c.lineWidth=13; c.lineJoin='miter'; c.stroke(new Path2D('M118 368V270l96-86 268 86v98')); c.restore();
+  c.fillStyle=cr; c.letterSpacing='-3px'; c.font='700 60px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif'; c.textAlign='center'; c.fillText('padel haus.',330,122+166*k); c.letterSpacing='0px';
+  c.font=MONO(15); c.fillStyle=lime; c.fillText('PLAY · RELAX · REPEAT',330,316); c.textAlign='left';
+  /* four-up */
+  const gx=44, gy=362, g=14, tw=(572-g)/2, th=272;
+  tile(c,X[0],gx,gy,tw,th,.35,.7); tile(c,X[1],gx+tw+g,gy,tw,th,.5,.25);
+  c.fillStyle=lime; c.fillRect(gx,gy+th+g,tw,th);
+  c.fillStyle=dk; c.font='800 52px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif'; c.letterSpacing='-2px'; ['Serve.','Sip.','Repeat.'].forEach((t,i)=>c.fillText(t,gx+22,gy+th+g+78+i*58)); c.letterSpacing='0px';
+  c.font=MONO(14); c.fillText('FROM THE CAFÉ CUPS',gx+22,gy+2*th+g-22);
+  tile(c,X[2],gx+tw+g,gy+th+g,tw,th,.5,.62);
+  c.fillStyle=gr; c.font=F(800,24,'expanded'); c.fillText('PADEL CLUB · INDONESIA',44,968); c.font=MONO(15); c.textAlign='right'; c.fillText('SIDE A · C60',616,968); c.textAlign='left';
+  c.fillRect(44,984,572,2); c.font=MONO(14); c.fillText('IDENTITY  ·  MERCH  ·  SOCIAL  ·  SIGNAGE',44,1010);
+ } else if(L==='ooh'){ /* campaign wall: tagline, the out-of-home shots, the spreadsheet errors as stickers */
+  const bk='#111111', or='#FF6A3D', wh='#F4F1EA';
   c.fillStyle=bk; c.fillRect(0,0,660,1040);
-  c.fillStyle=or; c.font=MONO(17); c.fillText('CARTA',44,58); c.textAlign='right'; c.fillText('PRIVATE EQUITY · '+n,616,58); c.textAlign='left';
-  fitFont(c,'360',900,'expanded',330,572); const s3=parseFloat(c.font.match(/(\d+(\.\d+)?)px/)[1]); c.fillText('360',38,84+s3*.74);
-  /* skewed sheet: cells are 100 units, the transform lays them into perspective */
-  const top=120+s3*.74; c.save(); c.transform(.62,-.2,.3,.42,120,top+90);
-  c.strokeStyle='rgba(244,241,234,.55)'; c.lineWidth=2.2; const C=7, Rw=6;
-  const hits=[[1,1,'#SUM!'],[3,3,'#REF!'],[4,1,'#VALUE!'],[2,4,'#SUM!']];
-  hits.forEach(([i,j])=>{ c.fillStyle=or; c.fillRect(i*100,j*100,100,100); });
-  for(let i=0;i<=C;i++){ c.beginPath(); c.moveTo(i*100,0); c.lineTo(i*100,Rw*100); c.stroke(); }
-  for(let j=0;j<=Rw;j++){ c.beginPath(); c.moveTo(0,j*100); c.lineTo(C*100,j*100); c.stroke(); }
-  c.fillStyle=wh; c.font=F(800,34,'expanded'); ['A','B','C','D','E','F','G'].forEach((t,i)=>c.fillText(t,i*100+36,-18));
-  c.fillStyle=bk; c.font=MONO(24); hits.forEach(([i,j,t])=>c.fillText(t,i*100+8,j*100+60));
+  c.fillStyle=or; c.font=MONO(16); c.fillText('CARTA 360',44,54); c.textAlign='right'; c.fillText(n+' / PRIVATE EQUITY',616,54); c.textAlign='left';
+  c.fillStyle=wh; c.font=F(600,58); c.fillText('The New Standard',42,140); c.font=SERIF(66,1); c.fillText('in Private Equity',44,206);
+  const my=244, mh=560, lw=360, g=12;
+  tile(c,X[0],44,my,lw,mh,.38,.5);
+  const rw=572-lw-g, rh=(mh-2*g)/3; tile(c,X[1],44+lw+g,my,rw,rh,.5,.45); tile(c,X[2],44+lw+g,my+rh+g,rw,rh,.5,.4); tile(c,X[3],44+lw+g,my+2*(rh+g),rw,rh,.5,.45);
+  c.fillStyle=or; c.font=MONO(14); ['01','02','03','04'].forEach((t,i)=>{ const [x,y]=i?[44+lw+g+10,my+(i-1)*(rh+g)+24]:[54,my+24]; c.fillStyle=bk; c.fillRect(x-6,y-17,34,24); c.fillStyle=or; c.fillText(t,x,y); });
+  /* error stickers falling across the bottom edge of the wall */
+  [['#SUM!',120,808,-.16],['#REF!',300,826,.08],['#VALUE!',480,800,-.1]].forEach(([t,x,y,r])=>{ c.save(); c.translate(x,y); c.rotate(r); c.font=MONO(26); const w=c.measureText(t).width+36; c.fillStyle=or; c.fillRect(-w/2,-26,w,52); c.fillStyle=bk; c.textAlign='center'; c.fillText(t,0,9); c.restore(); });
+  c.fillStyle=or; fitFont(c,'360',900,'expanded',170,330); c.fillText('360',38,1002);
+  c.fillStyle=wh; c.font=MONO(15); c.textAlign='right'; c.fillText('PULL FUND DATA',616,930); c.fillText('WITHOUT PULLING TEETH',616,956); c.fillStyle='#8a8a8a'; c.fillText('SAM OSH · SIDE A · C60',616,1000); c.textAlign='left';
+ } else if(L==='radar'){ /* the show art redrawn at poster scale: the sweep, the signal dot, the stacked name */
+  const bg='#262626', or='#F2875F', wh='#F2F2F2';
+  c.fillStyle=bg; c.fillRect(0,0,660,1040);
+  const ox=-40, oy=-60;
+  c.save(); c.beginPath(); c.rect(0,0,660,1040); c.clip();
+  c.fillStyle=or; c.beginPath(); c.moveTo(ox,oy); c.arc(ox,oy,760,Math.PI*.25,Math.PI*.42); c.closePath(); c.fill();
+  c.strokeStyle='rgba(242,242,242,.55)'; c.lineWidth=2;
+  [240,420,600,780].forEach(r=>{ c.beginPath(); c.arc(ox,oy,r,.05,Math.PI*.5); c.stroke(); });
+  c.setLineDash([8,10]); [330,510,690].forEach(r=>{ c.beginPath(); c.arc(ox,oy,r,.05,Math.PI*.5); c.stroke(); });
+  [.12,.2,.33,.47].forEach(a=>{ c.beginPath(); c.moveTo(ox,oy); c.lineTo(ox+Math.cos(a)*900,oy+Math.sin(a)*900); c.stroke(); }); c.setLineDash([]);
+  c.fillStyle='#555'; c.save(); c.translate(360,520); c.rotate(.62); c.beginPath(); c.ellipse(0,0,150,74,0,0,Math.PI*2); c.fill(); c.restore();
+  c.fillStyle=wh; c.beginPath(); c.arc(258,438,46,0,Math.PI*2); c.fill();
   c.restore();
-  c.fillStyle=wh; c.font=F(600,54); c.fillText('Pull fund data',44,800); c.font=SERIF(64); c.fillText('without',44,862); c.font=SERIF(64,1); c.fillText('pulling teeth',44,922);
-  c.fillStyle=or; c.fillRect(44,958,572,2); c.font=MONO(16); c.fillText('SAM OSH',44,996); c.textAlign='right'; c.fillText('SIDE A · C60',616,996); c.textAlign='left';
+  c.fillStyle=wh; c.textAlign='right';
+  c.font=F(700,120,'condensed'); fitFont(c,'MINUTE',800,'',150,560); const ms=parseFloat(c.font.match(/(\d+(\.\d+)?)px/)[1]);
+  c.fillText('MINUTE',616,950); c.fillStyle=or; c.fillText('DATA',616,950-ms*.86); c.fillStyle=wh; c.fillText('THE',616,950-ms*1.72);
+  c.strokeStyle=wh; c.lineWidth=3; const cy0=950-ms*2.62-34; c.strokeRect(520,cy0,96,36); c.font=F(600,22); c.textAlign='center'; c.fillText('carta',568,cy0+26);
+  c.textAlign='left'; c.font=MONO(15); c.fillStyle='#9a9a9a'; c.fillText('PODCAST IDENTITY  ·  '+n,44,1000); c.textAlign='right'; c.fillText('SIDE A · C60',616,1000); c.textAlign='left';
+  c.strokeStyle='#444'; c.lineWidth=2; c.strokeRect(24,24,612,992);
+ } else if(L==='reel'){ /* film strip running across the card, the archive listed like a tracklist */
+  const bk='#0E0E0E', or='#FF6A3D', wh='#F4F1EA';
+  c.fillStyle=bk; c.fillRect(0,0,660,1040);
+  c.fillStyle=or; c.font=MONO(16); c.fillText('SAM OSH',44,54); c.textAlign='right'; c.fillText(n+' / 2016–2026',616,54); c.textAlign='left';
+  c.fillStyle=wh; fitFont(c,'ARCHIVE',900,'expanded',120,572); const as=parseFloat(c.font.match(/(\d+(\.\d+)?)px/)[1]); c.fillText('MOTION',40,80+as*.8); c.fillText('ARCHIVE',40,80+as*1.65);
+  /* strip */
+  c.save(); c.translate(330,470); c.rotate(-.1);
+  const sw=820, sh=200; c.fillStyle='#1b1b1b'; c.fillRect(-sw/2,-sh/2,sw,sh);
+  c.fillStyle=bk; for(let x=-sw/2+10;x<sw/2;x+=30){ c.fillRect(x,-sh/2+10,16,12); c.fillRect(x,sh/2-22,16,12); }
+  const fw=228, fh=128; X.slice(0,4).forEach((im,i)=>{ const x=-sw/2+20+i*(fw+12); tile(c,im,x,-fh/2,fw,fh); c.fillStyle=or; c.font=MONO(12); c.fillText(String(i+1).padStart(2,'0')+'A',x,-fh/2-12); });
+  c.restore();
+  const T=(PROJECTS.find(q=>q.id==='motion').blocks||[]).find(b=>b.t==='grid'); const it=T?T.items.filter(x=>x.v):[];
+  c.font=MONO(17); it.slice(0,6).forEach((x,i)=>{ const y=660+i*40; c.fillStyle=or; c.fillText('A'+(i+1),44,y); c.fillStyle=wh; c.fillText(x.title.length>30?x.title.slice(0,29)+'…':x.title,96,y); c.fillStyle='#8a8a8a'; c.textAlign='right'; c.fillText(x.d,616,y); c.textAlign='left'; c.fillStyle='#262626'; c.fillRect(44,y+14,572,1); });
+  c.fillStyle=or; c.fillRect(44,958,572,2); c.font=MONO(15); c.fillStyle=wh; c.fillText('MOTION · ANIMATION · 3D',44,996); c.textAlign='right'; c.fillText('SIDE A · C60',616,996); c.textAlign='left';
  } else { /* framed print: corner labels, whole picture sitting in its own ruled frame */
   const ink=p.ink; c.strokeStyle=ink; c.lineWidth=3; c.strokeRect(28,28,604,984);
   c.fillStyle=ink; c.font=F(600,24); c.fillText(p.short.toUpperCase(),56,82); c.textAlign='right'; c.fillText(n,604,82); c.textAlign='left';
@@ -856,7 +896,7 @@ function buildCase(p,stand){
  const front=new THREE.Mesh(new THREE.PlaneGeometry(10.4,6.6).translate(0,-3.5,-.05),card); lid.add(front);
  const rear=new THREE.Mesh(new THREE.PlaneGeometry(10.4,6.6).rotateY(Math.PI).translate(0,-3.5,-.06),back); lid.add(rear);
  [clear,lidClear,edge,card,back].forEach(m=>mats.push({m,o:m.opacity}));
- if(COVERS[p.id]){ const img=new Image(); img.onload=()=>{ tex.image=jcard(p,img); tex.needsUpdate=true; }; img.src=COVERS[p.id]; }
+ if(COVERS[p.id]||JX[p.id]){ loadJ(p).then(([img,X])=>{ tex.image=jcard(p,img,X); tex.needsUpdate=true; }); }
  else setTimeout(()=>{ const pc=document.createElement('canvas'); pc.width=pc.height=660; plateDraw(pc,p,0,1.5); tex.image=jcard(p,pc); tex.needsUpdate=true; },0);
  stand.add(grp);
  return {grp,lid,mats,fade:1};
@@ -1230,7 +1270,22 @@ vec3 ripple(vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
  float line=1.-smoothstep(.0,.045,ln-.005);
  return mix(col,c2,line*smoothstep(2.2,.15,d)*.75);
 }
+float bay2(vec2 a){ a=floor(a); return fract(dot(a,vec2(.5,a.y*.75))); }
+float bay8(vec2 a){ return bay2(.25*a)*.0625+bay2(.5*a)*.25+bay2(a); }
+/* pixel dither: a slow marbled flow, quantised to the palette through an 8x8 ordered matrix, drawn as square pixels */
+vec3 dither(vec3 c0, vec3 c1, vec3 c2, vec3 c3){
+ float cs=5.*uS; vec2 cell=floor(gl_FragCoord.xy/cs), cc=(cell+.5)*cs;
+ vec2 p=(cc-.5*uR)/uR.y;
+ vec2 q=vec2(fbm(p*1.05+vec2(uT*.014,0.)),fbm(p*1.05+vec2(4.1,2.3)-uT*.011));
+ float f=.5+.5*sin((p.x*1.3+p.y*.8)*2.6+q.x*5.2+q.y*3.4+uT*.045);
+ f=f*.82+(fbm(p*.7+2.)-.5)*.45+.06;
+ float t=clamp(f,0.,1.)*3., l=floor(t), fr=t-l; l+=step(bay8(cell),fr);
+ vec3 col=l<.5?c0:(l<1.5?c1:(l<2.5?c2:c3));
+ vec2 g=fract(gl_FragCoord.xy/cs); float sq=step(.14,g.x)*step(.14,g.y);
+ return mix(c0,col,sq);
+}
 vec3 sty(float s, vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
+ if(s>9.5) return dither(c0,c1,c2,c3);
  if(s<.5) return halftone(uv,p,c0,c1,c2,c3,vec2(0.,-.82),3.1,0.,.78);
  if(s<1.5) return flame(uv,p,c0,c1,c2,c3);
  if(s<2.5) return beam(uv,p,c0,c1,c2,c3);
