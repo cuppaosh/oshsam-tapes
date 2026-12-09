@@ -1,0 +1,6 @@
+{
+  "name": "oshsam-tapes",
+  "compatibility_date": "2026-12-01",
+  // static site: serve the repo root as files, no Worker script
+  "assets": { "directory": "." }
+}
