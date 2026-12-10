@@ -348,12 +348,9 @@ const PROJECTS = [
   pal:['#1F7A4D','#F2EDE0','#D9F26B','#0F3D2A','#E9B44C'],
   images:['VzeGBNV62Xhvk1LUo4tF2l6Zb0.png','i9S6enthMUGAmwTzI6GWG3XN7I.png','xNYo7THwCN8Xz7Uw5F4s3bNlRrA.png','rvxeyChMcGitCS72yt8eeu4cwc.png','jIqYTrBulH2ekFC7gG1pvi5ud0.png'],
   blocks:[{t:'wide',src:['media/padel/padel-04.webp']},{t:'pair',src:['media/padel/padel-00.webp','media/padel/padel-02.webp']},{t:'wide',src:['media/padel/padel-05.webp']},
-   {t:'logos',src:['final','o1','o2','o3','o4','o5','n1','n2','n3','n4','n5','n6','n7'].map(n=>'media/padel/logos/'+n+'.svg'),
-    cap:['Final mark','Court H','Ball mark','Haus block','Roofline','Folded court','Court outline','Roof and court','Arches','Ball period','Club seal','Monogram','Roof construction']},
    {t:'trio',src:['media/padel/padel-01.webp','media/padel/padel-06.webp','media/padel/padel-08.webp']},{t:'pair',src:['media/padel/padel-03.webp','media/padel/padel-07.webp']}],
   secs:[{h:'Overview',l:["A brand identity for a new padel club in Indonesia,","across digital, physical and launch touchpoints."]},
    {h:'Scope',l:["Brand strategy, art direction, illustration,","signage, merchandise and visual system development,","with the founders, architects and interior team."]},
-   {h:'Logo process',l:["Courts, balls, arches and roofs,","before the roof line became the mark."]},
    {h:'Outcome',l:["The final direction balanced","a clean architectural feel","with the energy of padel."]}]},
  {id:'warriors', title:'Golden State Warriors × Carta', short:'GSW × Carta', sub:'Partnership Campaign',
   category:'Partnership Campaign / Experiential Design', role:'Visual Design, Art Direction, Production Design', duration:'2 weeks',
@@ -736,12 +733,12 @@ function spineTex(p){
 const COVERS={motion:'media/motion/anim-surfer.webp',carta:'media/carta/carta-01.webp','360':'media/360/pe-news.webp',padel:'media/padel/padel-04.webp',warriors:'media/warriors/warriors-04.webp',confirm:'media/confirm/confirm-hero.webp',podcast:'media/podcast/podcast-01.webp'};
 const JLAY={carta:'top','360':'ooh',padel:'collage',warriors:'court',motion:'reel',confirm:'side',podcast:'radar'};
 /* extra pictures some covers are built from */
-const JX={padel:['media/padel/padel-02.webp','media/padel/padel-08.webp','media/padel/padel-06.webp','media/padel/padel-01.webp'],
+const JX={padel:['media/padel/padel-00.webp','media/padel/padel-07.webp','media/padel/padel-05.webp','media/padel/padel-04.webp'],
  '360':['media/360/pe-news.webp','media/360/pe-04.webp','media/360/pe-00.webp','media/360/pe-03.webp'],
  motion:['media/motion/v125976939.webp','media/motion/v138827629.webp','media/motion/v1197855907.webp','media/motion/v1197857892.webp','media/motion/v129358166.webp']};
 const loadI=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; });
 const loadJ=p=>Promise.all([COVERS[p.id]?loadI(COVERS[p.id]):null, Promise.all((JX[p.id]||[]).map(loadI))]);
-function tile(c,img,x,y,w,h,fx=.5,fy=.5){ if(!img) return; const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height, k=Math.max(w/iw,h/ih), dw=iw*k, dh=ih*k;
+function tile(c,img,x,y,w,h,fx=.5,fy=.5,z=1){ if(!img) return; const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height, k=Math.max(w/iw,h/ih)*z, dw=iw*k, dh=ih*k;
  c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip(); c.drawImage(img,x-(dw-w)*fx,y-(dh-h)*fy,dw,dh); c.restore(); }
 const DUO={padel:['#123B25','#C6FD94','#F6F1E4','#1E5B37'],warriors:['#0B1A44','#FFC72C','#1D3C7A','#FFC72C']}; /* dark, light, ground, ink */
 function fitIn(img,x,y,w,h){ const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height, k=Math.min(w/iw,h/ih); return [x+(w-iw*k)/2,y+(h-ih*k)/2,iw*k,ih*k]; }
@@ -833,11 +830,11 @@ function jcard(p,img,X=[]){
   c.font=MONO(15); c.fillStyle=lime; c.fillText('PLAY · RELAX · REPEAT',330,316); c.textAlign='left';
   /* four-up */
   const gx=44, gy=362, g=14, tw=(572-g)/2, th=272;
-  tile(c,X[0],gx,gy,tw,th,.35,.7); tile(c,X[1],gx+tw+g,gy,tw,th,.5,.25);
+  tile(c,X[0],gx,gy,tw,th,.2,.75,1.25); c.fillStyle='#161616'; c.fillRect(gx+tw+g,gy,tw,th); tile(c,X[1],gx+tw+g,gy,tw,th,.5,.5,1.55);
   c.fillStyle=lime; c.fillRect(gx,gy+th+g,tw,th);
   c.fillStyle=dk; c.font='800 52px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif'; c.letterSpacing='-2px'; ['Serve.','Sip.','Repeat.'].forEach((t,i)=>c.fillText(t,gx+22,gy+th+g+78+i*58)); c.letterSpacing='0px';
   c.font=MONO(14); c.fillText('FROM THE CAFÉ CUPS',gx+22,gy+2*th+g-22);
-  tile(c,X[2],gx+tw+g,gy+th+g,tw,th,.5,.62);
+  tile(c,X[2],gx+tw+g,gy+th+g,tw,th,.3,.3,1.4);
   c.fillStyle=gr; c.font=F(800,24,'expanded'); c.fillText('PADEL CLUB · INDONESIA',44,968); c.font=MONO(15); c.textAlign='right'; c.fillText('SIDE A · C60',616,968); c.textAlign='left';
   c.fillRect(44,984,572,2); c.font=MONO(14); c.fillText('IDENTITY  ·  MERCH  ·  SOCIAL  ·  SIGNAGE',44,1010);
  } else if(L==='ooh'){ /* campaign wall: tagline, the out-of-home shots, the spreadsheet errors as stickers */
@@ -851,8 +848,8 @@ function jcard(p,img,X=[]){
   c.fillStyle=or; c.font=MONO(14); ['01','02','03','04'].forEach((t,i)=>{ const [x,y]=i?[44+lw+g+10,my+(i-1)*(rh+g)+24]:[54,my+24]; c.fillStyle=bk; c.fillRect(x-6,y-17,34,24); c.fillStyle=or; c.fillText(t,x,y); });
   /* error stickers falling across the bottom edge of the wall */
   [['#SUM!',120,808,-.16],['#REF!',300,826,.08],['#VALUE!',480,800,-.1]].forEach(([t,x,y,r])=>{ c.save(); c.translate(x,y); c.rotate(r); c.font=MONO(26); const w=c.measureText(t).width+36; c.fillStyle=or; c.fillRect(-w/2,-26,w,52); c.fillStyle=bk; c.textAlign='center'; c.fillText(t,0,9); c.restore(); });
-  c.fillStyle=or; fitFont(c,'360',900,'expanded',170,330); c.fillText('360',38,1002);
-  c.fillStyle=wh; c.font=MONO(15); c.textAlign='right'; c.fillText('PULL FUND DATA',616,930); c.fillText('WITHOUT PULLING TEETH',616,956); c.fillStyle='#8a8a8a'; c.fillText('SAM OSH · SIDE A · C60',616,1000); c.textAlign='left';
+  c.fillStyle=wh; c.font=F(600,44); c.fillText('Pull fund data',44,912); c.font=SERIF(48,1); c.fillText('without pulling teeth',44,960);
+  c.fillStyle=or; c.fillRect(44,982,572,2); c.font=MONO(14); c.fillText('SAM OSH',44,1012); c.textAlign='right'; c.fillText('SIDE A · C60',616,1012); c.textAlign='left';
  } else if(L==='radar'){ /* the show art redrawn at poster scale: the sweep, the signal dot, the stacked name */
   const bg='#262626', or='#F2875F', wh='#F2F2F2';
   c.fillStyle=bg; c.fillRect(0,0,660,1040);
@@ -863,7 +860,7 @@ function jcard(p,img,X=[]){
   [240,420,600,780].forEach(r=>{ c.beginPath(); c.arc(ox,oy,r,.05,Math.PI*.5); c.stroke(); });
   c.setLineDash([8,10]); [330,510,690].forEach(r=>{ c.beginPath(); c.arc(ox,oy,r,.05,Math.PI*.5); c.stroke(); });
   [.12,.2,.33,.47].forEach(a=>{ c.beginPath(); c.moveTo(ox,oy); c.lineTo(ox+Math.cos(a)*900,oy+Math.sin(a)*900); c.stroke(); }); c.setLineDash([]);
-  c.fillStyle='#555'; c.save(); c.translate(360,520); c.rotate(.62); c.beginPath(); c.ellipse(0,0,150,74,0,0,Math.PI*2); c.fill(); c.restore();
+  c.fillStyle=bg; c.save(); c.translate(360,520); c.rotate(.62); c.beginPath(); c.ellipse(0,0,150,74,0,0,Math.PI*2); c.fill(); c.restore();
   c.fillStyle=wh; c.beginPath(); c.arc(258,438,46,0,Math.PI*2); c.fill();
   c.restore();
   c.fillStyle=wh; c.textAlign='right';
@@ -878,13 +875,13 @@ function jcard(p,img,X=[]){
   c.fillStyle=or; c.font=MONO(16); c.fillText('SAM OSH',44,54); c.textAlign='right'; c.fillText(n+' / 2016–2026',616,54); c.textAlign='left';
   c.fillStyle=wh; fitFont(c,'ARCHIVE',900,'expanded',120,572); const as=parseFloat(c.font.match(/(\d+(\.\d+)?)px/)[1]); c.fillText('MOTION',40,80+as*.8); c.fillText('ARCHIVE',40,80+as*1.65);
   /* strip */
-  c.save(); c.translate(330,470); c.rotate(-.1);
-  const sw=820, sh=200; c.fillStyle='#1b1b1b'; c.fillRect(-sw/2,-sh/2,sw,sh);
-  c.fillStyle=bk; for(let x=-sw/2+10;x<sw/2;x+=30){ c.fillRect(x,-sh/2+10,16,12); c.fillRect(x,sh/2-22,16,12); }
-  const fw=228, fh=128; X.slice(0,4).forEach((im,i)=>{ const x=-sw/2+20+i*(fw+12); tile(c,im,x,-fh/2,fw,fh); c.fillStyle=or; c.font=MONO(12); c.fillText(String(i+1).padStart(2,'0')+'A',x,-fh/2-12); });
+  c.save(); c.translate(330,452); c.rotate(-.07);
+  const sw=980, sh=300; c.fillStyle='#1b1b1b'; c.fillRect(-sw/2,-sh/2,sw,sh);
+  c.fillStyle=bk; for(let x=-sw/2+10;x<sw/2;x+=30){ c.fillRect(x,-sh/2+12,18,14); c.fillRect(x,sh/2-26,18,14); }
+  const fw=400, fh=225; X.slice(0,3).forEach((im,i)=>{ const x=-sw/2-90+i*(fw+16); tile(c,im,x,-fh/2,fw,fh); c.fillStyle=or; c.font=MONO(14); c.fillText(String(i+1).padStart(2,'0')+'A',x+8,-fh/2-14); });
   c.restore();
   const T=(PROJECTS.find(q=>q.id==='motion').blocks||[]).find(b=>b.t==='grid'); const it=T?T.items.filter(x=>x.v):[];
-  c.font=MONO(17); it.slice(0,6).forEach((x,i)=>{ const y=660+i*40; c.fillStyle=or; c.fillText('A'+(i+1),44,y); c.fillStyle=wh; c.fillText(x.title.length>30?x.title.slice(0,29)+'…':x.title,96,y); c.fillStyle='#8a8a8a'; c.textAlign='right'; c.fillText(x.d,616,y); c.textAlign='left'; c.fillStyle='#262626'; c.fillRect(44,y+14,572,1); });
+  c.font=MONO(17); it.slice(0,6).forEach((x,i)=>{ const y=680+i*42; c.fillStyle=or; c.fillText('A'+(i+1),44,y); c.fillStyle=wh; c.fillText(x.title.length>30?x.title.slice(0,29)+'…':x.title,96,y); c.fillStyle='#8a8a8a'; c.textAlign='right'; c.fillText(x.d,616,y); c.textAlign='left'; c.fillStyle='#262626'; c.fillRect(44,y+14,572,1); });
   c.fillStyle=or; c.fillRect(44,958,572,2); c.font=MONO(15); c.fillStyle=wh; c.fillText('MOTION · ANIMATION · 3D',44,996); c.textAlign='right'; c.fillText('SIDE A · C60',616,996); c.textAlign='left';
  } else { /* framed print: corner labels, whole picture sitting in its own ruled frame */
   const ink=p.ink; c.strokeStyle=ink; c.lineWidth=3; c.strokeRect(28,28,604,984);
