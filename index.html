@@ -931,8 +931,11 @@ function buildCase(p,stand){
  const clear=new THREE.MeshPhysicalMaterial({color:cv==='smoke'?'#2a2a2e':'#ffffff', roughness:.05, metalness:0, transparent:true, opacity:cv==='smoke'?.42:cv==='holo'?.3:.2, clearcoat:1, clearcoatRoughness:.04, envMapIntensity:cv==='holo'?2.4:1.8, depthWrite:false, side:THREE.DoubleSide,
   iridescence:cv==='holo'?1:0, iridescenceIOR:1.75, iridescenceThicknessRange:[180,820]});
  const edge=new THREE.LineBasicMaterial({color:cv==='holo'?'#d9c8ff':'#ffffff', transparent:true, opacity:cv==='smoke'?.25:.45});
- const box=(w,h,d,x,y,z,par)=>{ const g=new THREE.BoxGeometry(w,h,d).translate(x,y,z); const m=new THREE.Mesh(g,clear); m.renderOrder=3; par.add(m); par.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge)); };
- box(10.9,7,.07,0,0,-.82,grp); box(10.9,.07,1.6,0,-3.47,0,grp); box(10.9,.07,1.6,0,3.47,0,grp); box(.07,7,1.6,-5.42,0,0,grp); box(.07,7,1.6,5.42,0,0,grp);
+ /* holographic cases: the walls are opaque holo-chrome, only the lid stays clear so the card reads */
+ const metal=cv==='holo'?holoMat(null,{base:'#d7d9de',metal:1,rough:.16,a:[.55,.52,.6],b:[.45,.45,.42],c:[1,1,1],d:[0,.33,.67],dir:[.5,.85],f:.11,l:.25,sp:.02,st:1.25}):null;
+ if(metal) metal.iridescence=1;
+ const box=(w,h,d,x,y,z,par)=>{ const g=new THREE.BoxGeometry(w,h,d).translate(x,y,z); const m=new THREE.Mesh(g,metal||clear); if(!metal){ m.renderOrder=3; par.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge)); } else { m.castShadow=true; } par.add(m); };
+ const t=metal?.16:.07; box(10.9,7,t,0,0,-.82,grp); box(10.9,t,1.6,0,-3.5+t/2,0,grp); box(10.9,t,1.6,0,3.5-t/2,0,grp); box(t,7,1.6,-5.45+t/2,0,0,grp); box(t,7,1.6,5.45-t/2,0,0,grp);
  lid.position.set(0,3.5,.85); grp.add(lid);
  const lidClear=clear.clone(); lidClear.opacity=cv==='holo'?.16:cv==='smoke'?.1:.08; { const g=new THREE.BoxGeometry(10.9,7,.07).translate(0,-3.5,0); const m=new THREE.Mesh(g,lidClear); m.renderOrder=3; lid.add(m); lid.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge)); }
  const tex=new THREE.CanvasTexture(jcard(p,null)); tex.encoding=THREE.sRGBEncoding; tex.anisotropy=ANISO;
@@ -941,6 +944,7 @@ function buildCase(p,stand){
  const front=new THREE.Mesh(new THREE.PlaneGeometry(10.4,6.6).translate(0,-3.5,-.05),card); lid.add(front);
  const rear=new THREE.Mesh(new THREE.PlaneGeometry(10.4,6.6).rotateY(Math.PI).translate(0,-3.5,-.06),back); lid.add(rear);
  [clear,lidClear,edge,card,back].forEach(m=>mats.push({m,o:m.opacity}));
+ if(metal){ metal.transparent=true; mats.push({m:metal,o:1}); }
  if(COVERS[p.id]||JX[p.id]){ loadJ(p).then(([img,X])=>{ tex.image=jcard(p,img,X); tex.needsUpdate=true; }); }
  else setTimeout(()=>{ const pc=document.createElement('canvas'); pc.width=pc.height=660; plateDraw(pc,p,0,1.5); tex.image=jcard(p,pc); tex.needsUpdate=true; },0);
  stand.add(grp);
