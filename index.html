@@ -383,7 +383,7 @@ const PROJECTS = [
    {m:'anim-app',title:'App session',d:'Loop',pos:'50% 46%'}]}],
   category:'Motion', role:'', duration:'2016–2026',
   url:'https://www.oshsam.com/work/motion', motif:'motion',
-  env:'#F3D7CD', fx:{s:10,fg:'light',c:['#24112A','#6E2647','#E9503A','#F49A55']}, grad:['#FFA987','#D6B3FF','#FFE5B5'], paper:'#F4F1EA', ink:'#141414', a:'#FF4A1C', b:'#FF9B2F', c:'#7A2BFF',
+  env:'#F3D7CD', fx:{s:12,fg:'light',c:['#120B10','#3A1A2A','#E9503A','#F4A45A']}, grad:['#FFA987','#D6B3FF','#FFE5B5'], paper:'#F4F1EA', ink:'#141414', a:'#FF4A1C', b:'#FF9B2F', c:'#7A2BFF',
   pal:['#141414','#F4F1EA','#FF4A1C','#FF9B2F','#7A2BFF'],
   images:['sInk4308OTCiWluuO4uveIFbdY.webp','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif','pivZUDSBzatg9iBwQdh5rna6gv4.gif','qjMTVUvspXPMOp8AGCWER4NWHFU.gif','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif'],
   secs:[{h:'',l:["A collection of motion design, animation","and visual experiments,","created across client work, personal projects and explorations."]}]},
@@ -581,7 +581,7 @@ const M = {
 
 /* holographic foil: thin-film iridescence plus a view-dependent rainbow that shifts as the tape turns */
 const HOLO={value:0};
-const SHELLSTYLE={'360':{v:'clear',tint:'#fff4ee'},motion:{v:'clear',tint:'#ffe1d2'},warriors:{v:'two',top:'#2A55C8',bot:'#151515'},podcast:{v:'two',top:'#FF5A1F',bot:'#151515'}};
+const SHELLSTYLE={confirm:{v:'clear',tint:'#efe8ff'},warriors:{v:'two',top:'#2A55C8',bot:'#151515'},podcast:{v:'two',top:'#FF5A1F',bot:'#151515'}};
 function shellMat(p,i){
  const st=SHELLSTYLE[p.id]||{v:'matte'}, Rh=HOLOS[i%HOLOS.length], two=st.v==='two';
  let m;
@@ -611,7 +611,7 @@ function shellMat(p,i){
  m.customProgramCacheKey=()=>'shell-'+st.v;
  return m;
 }
-const SHELL={carta:'#121212','carta-case':'#121212','360':'#D8D3CB',padel:'#E9E5DA',warriors:'#1D3C7A',motion:'#2B2B2E',confirm:'#E4E0EA',podcast:'#E2582F'};
+const SHELL={carta:'#121212','carta-case':'#121212','360':'#141414',padel:'#E9E5DA',warriors:'#1D3C7A',motion:'#1A1418',confirm:'#E4E0EA',podcast:'#E2582F'};
 /* per-tape foil recipes: base finish, colour palette (cosine palette a,b,c,d), band angle and scale, foil lines, sparkle, strength */
 const HOLOS=[
  {base:'#121214',metal:.55,rough:.24,a:[.62,.56,.58],b:[.38,.4,.42],c:[1,1,1],d:[0,.33,.67],dir:[.55,.83],f:.19,l:.25,sp:.018,st:1},
@@ -737,9 +737,9 @@ function spineTex(p){
 
 /* ---------- cassette case (Norelco box) with a printed J-card ---------- */
 const COVERS={motion:'media/motion/anim-surfer.webp',carta:'media/carta/carta-01.webp','360':'media/360/pe-news.webp',padel:'media/padel/padel-04.webp',warriors:'media/warriors/warriors-04.webp',confirm:'media/confirm/confirm-hero.webp',podcast:'media/podcast/podcast-01.webp'};
-const JLAY={carta:'top','360':'ooh',padel:'house',warriors:'court',motion:'reel',confirm:'side',podcast:'radar'};
+const JLAY={carta:'top','360':'ooh',padel:'sky',warriors:'court',motion:'reel',confirm:'side',podcast:'radar'};
 /* extra pictures some covers are built from */
-const JX={padel:['media/padel/padel-08.webp','media/padel/padel-04.webp'],
+const JX={padel:['media/padel/padel-04.webp'],
  '360':['media/360/pe-news.webp','media/360/pe-04.webp','media/360/pe-00.webp','media/360/pe-03.webp'],
  motion:['media/motion/v125976939.webp','media/motion/v138827629.webp','media/motion/v1197855907.webp','media/motion/v1197857892.webp','media/motion/v129358166.webp']};
 const loadI=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; });
@@ -825,6 +825,17 @@ function jcard(p,img,X=[]){
   tr.forEach((t,k)=>c.fillText(`A${k+1}  ${t}`,X,cy+82+k*30));
   badge(c,X+Wd-58,cy+110,56,nv,'No.',n);
   barcode(c,X,1000-28,150,28,nv,4); c.font=MONO(15); c.textAlign='right'; c.fillText('SIDE A',X+Wd,1000); c.textAlign='left';
+ } else if(L==='sky'){ /* the club itself is the cover: the white house under a tall sky, labels set quietly in the sky */
+  const dk='#123B25', cr='#F6F1E4', im=X[0];
+  const W=660, top=1040-110-W; /* picture sits on the credits band, full width, its sky carried up */
+  let skyT='#9fb3c8', skyB='#b9c6d3';
+  if(im){ const sc=document.createElement('canvas'); sc.width=8; sc.height=8; const sx=sc.getContext('2d'); sx.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*.06,0,0,8,8); const d=sx.getImageData(0,0,8,8).data; let r=0,g=0,b=0; for(let i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; } const n2=d.length/4; skyB=`rgb(${r/n2|0},${g/n2|0},${b/n2|0})`; skyT=`rgb(${(r/n2*.86)|0},${(g/n2*.9)|0},${(b/n2*.95)|0})`; }
+  const gsky=c.createLinearGradient(0,0,0,top+40); gsky.addColorStop(0,skyT); gsky.addColorStop(1,skyB); c.fillStyle=gsky; c.fillRect(0,0,W,top+40);
+  if(im){ c.drawImage(im,0,top,W,W); const gf=c.createLinearGradient(0,top,0,top+220); gf.addColorStop(0,skyB); gf.addColorStop(.35,skyB.replace('rgb','rgba').replace(')',',.55)')); gf.addColorStop(1,skyB.replace('rgb','rgba').replace(')',',0)')); c.fillStyle=gf; c.fillRect(0,top,W,220); }
+  c.fillStyle=dk; c.font=MONO(16); c.fillText('SAM OSH',44,58); c.textAlign='right'; c.fillText(n+' / BRAND IDENTITY',616,58); c.textAlign='left';
+  c.fillStyle='rgba(18,59,37,.85)'; c.font=SERIF(64,1); c.fillText('Play, relax,',44,170); c.fillText('repeat.',44,236);
+  c.fillStyle=cr; c.fillRect(0,1040-110,W,110); c.fillStyle=dk; c.fillRect(44,1040-110+28,572,2);
+  c.font=F(800,24,'expanded'); c.fillText('PADEL HAUS',44,1040-34); c.font=MONO(15); c.textAlign='right'; c.fillText('INDONESIA · SIDE A · C60',616,1040-36); c.textAlign='left';
  } else if(L==='house'){ /* the logo's roof becomes the window: the club seen through the mark */
   const gr='#1E5B37', dk='#123B25', lime='#C6FD94', cr='#F6F1E4';
   c.fillStyle=lime; c.fillRect(0,0,660,1040);
@@ -913,14 +924,17 @@ function jcard(p,img,X=[]){
  wrapSheen(c);
  return cv;
 }
+const CASEV={carta:'holo',motion:'holo','360':'smoke',podcast:'smoke'};
 function buildCase(p,stand){
  const grp=new THREE.Group(), lid=new THREE.Group(), mats=[];
- const clear=new THREE.MeshPhysicalMaterial({color:'#ffffff', roughness:.05, metalness:0, transparent:true, opacity:.2, clearcoat:1, clearcoatRoughness:.04, envMapIntensity:1.8, depthWrite:false, side:THREE.DoubleSide});
- const edge=new THREE.LineBasicMaterial({color:'#ffffff', transparent:true, opacity:.45});
+ const cv=CASEV[p.id]||'clear';
+ const clear=new THREE.MeshPhysicalMaterial({color:cv==='smoke'?'#2a2a2e':'#ffffff', roughness:.05, metalness:0, transparent:true, opacity:cv==='smoke'?.42:cv==='holo'?.3:.2, clearcoat:1, clearcoatRoughness:.04, envMapIntensity:cv==='holo'?2.4:1.8, depthWrite:false, side:THREE.DoubleSide,
+  iridescence:cv==='holo'?1:0, iridescenceIOR:1.75, iridescenceThicknessRange:[180,820]});
+ const edge=new THREE.LineBasicMaterial({color:cv==='holo'?'#d9c8ff':'#ffffff', transparent:true, opacity:cv==='smoke'?.25:.45});
  const box=(w,h,d,x,y,z,par)=>{ const g=new THREE.BoxGeometry(w,h,d).translate(x,y,z); const m=new THREE.Mesh(g,clear); m.renderOrder=3; par.add(m); par.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge)); };
  box(10.9,7,.07,0,0,-.82,grp); box(10.9,.07,1.6,0,-3.47,0,grp); box(10.9,.07,1.6,0,3.47,0,grp); box(.07,7,1.6,-5.42,0,0,grp); box(.07,7,1.6,5.42,0,0,grp);
  lid.position.set(0,3.5,.85); grp.add(lid);
- const lidClear=clear.clone(); lidClear.opacity=.08; { const g=new THREE.BoxGeometry(10.9,7,.07).translate(0,-3.5,0); const m=new THREE.Mesh(g,lidClear); m.renderOrder=3; lid.add(m); lid.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge)); }
+ const lidClear=clear.clone(); lidClear.opacity=cv==='holo'?.16:cv==='smoke'?.1:.08; { const g=new THREE.BoxGeometry(10.9,7,.07).translate(0,-3.5,0); const m=new THREE.Mesh(g,lidClear); m.renderOrder=3; lid.add(m); lid.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge)); }
  const tex=new THREE.CanvasTexture(jcard(p,null)); tex.encoding=THREE.sRGBEncoding; tex.anisotropy=ANISO;
  const card=new THREE.MeshBasicMaterial({map:tex, transparent:true, toneMapped:false});
  const back=new THREE.MeshStandardMaterial({color:'#EDEAE3', roughness:.9, transparent:true});
@@ -1327,7 +1341,23 @@ vec3 contour(vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
  col=mix(col,c2,line*(.08+.3*fade));
  return mix(col,c3,line*.08*fade);
 }
+/* film: dark stock with drifting light leaks, gate weave, coarse grain at 12 fps and the odd scratch */
+float h21(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }
+vec3 film(vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
+ float fr=floor(uT*12.);
+ vec2 w=p+vec2(0.,.0015*sin(fr*1.7));
+ vec3 col=mix(c0,c1,smoothstep(1.2,0.,length(w-vec2(-.2,.35))));
+ vec2 a=vec2(.75+.18*sin(uT*.07),-.15+.2*cos(uT*.05)), b=vec2(-.7+.2*cos(uT*.06),.45+.12*sin(uT*.09));
+ col+=c2*.55*exp(-3.2*dot(w-a,w-a))+c3*.35*exp(-5.*dot(w-b,w-b));
+ col*=.97+.03*h21(vec2(fr,3.));
+ float g=h21(floor(gl_FragCoord.xy/(2.*uS))+fr*.137)-.5; col+=g*.07;
+ float sx=h21(vec2(fr,9.)); float scr=step(.82,h21(vec2(fr,4.)))*(1.-smoothstep(0.,.0025,abs(uv.x-sx)))*(.5+.5*h21(vec2(floor(uv.y*40.),fr)));
+ col=mix(col,vec3(1.,.93,.85),scr*.35);
+ col*=1.-.55*smoothstep(.45,1.25,length(p*vec2(.9,1.2)));
+ return col;
+}
 vec3 sty(float s, vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
+ if(s>11.5) return film(uv,p,c0,c1,c2,c3);
  if(s>10.5) return contour(uv,p,c0,c1,c2,c3);
  if(s>9.5) return dither(c0,c1,c2,c3);
  if(s<.5) return halftone(uv,p,c0,c1,c2,c3,vec2(0.,-.82),3.1,0.,.78);
