@@ -247,6 +247,11 @@ body.seq .now,body.seq .nav{opacity:0;pointer-events:none}
 /* transport deck */
 .deck{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;padding:12px max(4vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));background:rgba(12,12,12,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid #242424;color:var(--paper);transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 body.proj .deck{transform:none}
+.back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(20px,env(safe-area-inset-left,0px));z-index:7;display:flex;align-items:center;gap:6px;font:500 14px/1 'Fragment Mono',ui-monospace,monospace;letter-spacing:.02em;color:#fff;background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px 10px 11px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .4s,transform .4s,background .2s}
+.back svg{width:16px;height:16px}
+.back:hover{background:rgba(40,40,40,.85)}
+.back:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+body.proj .back{opacity:1;pointer-events:auto;transform:none}
 .d-now{display:flex;align-items:center;gap:14px}
 .mini{width:62px;height:40px;flex:none}
 .mini .reel{transform-box:fill-box;transform-origin:center;animation:spin 1.8s linear infinite;animation-play-state:paused}
@@ -280,6 +285,7 @@ body.proj .deck{transform:none}
 <div class="vig"></div>
 <div class="loader" id="loader">Threading the tapes</div>
 
+<button class="back" id="backB" type="button" aria-label="Back to the tapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to tapes</button>
 <div class="corner brand"><b>Sam Osh</b><span>Brand, motion and visual systems</span></div>
 <button class="corner snd" id="snd" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="sndT">Sound on</span></button>
 
@@ -317,7 +323,7 @@ const PROJECTS = [
  {id:'carta', title:'Carta Brand Operating System', short:'Carta', sub:'Brand Operating System',
   category:'Brand Systems Design', role:'Brand Systems, Art Direction, Illustration', duration:'4 months',
   url:'https://www.oshsam.com/work/carta', motif:'system',
-  env:'#E8E5E0', fx:{s:0,fg:'dark',c:['#FF5A2A','#8FE6EA','#F2A6E4','#F28866']}, grad:['#FFC3AE','#D6D2CC','#FBEDE6'], paper:'#161616', ink:'#F2F0EC', a:'#FF6A3D', b:'#8C8C8C', c:'#FFC2AE',
+  env:'#E8E5E0', fx:{s:11,fg:'light',c:['#121212','#2A1A14','#FF6A3D','#F4E6DC']}, grad:['#FFC3AE','#D6D2CC','#FBEDE6'], paper:'#161616', ink:'#F2F0EC', a:'#FF6A3D', b:'#8C8C8C', c:'#FFC2AE',
   pal:['#141414','#F2F0EC','#FF6A3D','#8C8C8C','#FFC2AE'],
   blocks:[{t:'video',embed:'https://player.vimeo.com/video/1197844338?h=0c13d527a9&background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1',url:'https://vimeo.com/1197844338',poster:'media/carta/carta-01.webp'},
    {t:'wide',src:['media/carta/carta-01.webp']},{t:'pair',src:['media/carta/carta-03.webp','media/carta/carta-05.webp']},
@@ -731,9 +737,9 @@ function spineTex(p){
 
 /* ---------- cassette case (Norelco box) with a printed J-card ---------- */
 const COVERS={motion:'media/motion/anim-surfer.webp',carta:'media/carta/carta-01.webp','360':'media/360/pe-news.webp',padel:'media/padel/padel-04.webp',warriors:'media/warriors/warriors-04.webp',confirm:'media/confirm/confirm-hero.webp',podcast:'media/podcast/podcast-01.webp'};
-const JLAY={carta:'top','360':'ooh',padel:'collage',warriors:'court',motion:'reel',confirm:'side',podcast:'radar'};
+const JLAY={carta:'top','360':'ooh',padel:'house',warriors:'court',motion:'reel',confirm:'side',podcast:'radar'};
 /* extra pictures some covers are built from */
-const JX={padel:['media/padel/padel-00.webp','media/padel/padel-07.webp','media/padel/padel-05.webp','media/padel/padel-04.webp'],
+const JX={padel:['media/padel/padel-08.webp','media/padel/padel-04.webp'],
  '360':['media/360/pe-news.webp','media/360/pe-04.webp','media/360/pe-00.webp','media/360/pe-03.webp'],
  motion:['media/motion/v125976939.webp','media/motion/v138827629.webp','media/motion/v1197855907.webp','media/motion/v1197857892.webp','media/motion/v129358166.webp']};
 const loadI=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; });
@@ -819,6 +825,20 @@ function jcard(p,img,X=[]){
   tr.forEach((t,k)=>c.fillText(`A${k+1}  ${t}`,X,cy+82+k*30));
   badge(c,X+Wd-58,cy+110,56,nv,'No.',n);
   barcode(c,X,1000-28,150,28,nv,4); c.font=MONO(15); c.textAlign='right'; c.fillText('SIDE A',X+Wd,1000); c.textAlign='left';
+ } else if(L==='house'){ /* the logo's roof becomes the window: the club seen through the mark */
+  const gr='#1E5B37', dk='#123B25', lime='#C6FD94', cr='#F6F1E4';
+  c.fillStyle=lime; c.fillRect(0,0,660,1040);
+  c.fillStyle=dk; c.font=MONO(16); c.fillText('SAM OSH',44,54); c.textAlign='right'; c.fillText(n+' / BRAND IDENTITY',616,54); c.textAlign='left';
+  const k=572/364, X0=44, Y0=104, P=(x,y)=>[X0+(x-118)*k, Y0+(y-184)*k], base=760;
+  const [ax,ay]=P(118,270), [bx,by]=P(214,184), [cx2,cy2]=P(482,270);
+  c.save(); c.beginPath(); c.moveTo(ax,base); c.lineTo(ax,ay); c.lineTo(bx,by); c.lineTo(cx2,cy2); c.lineTo(cx2,base); c.closePath(); c.clip();
+  c.fillStyle=gr; c.fillRect(0,0,660,1040); tile(c,X[0],ax,by,cx2-ax,base-by,.5,.35); c.restore();
+  /* the roof line itself, lifted off the picture like the mark */
+  const o=26; c.strokeStyle=dk; c.lineWidth=14; c.lineJoin='miter'; c.beginPath(); c.moveTo(ax-o*.0,ay-o+40); c.lineTo(ax,ay-o); c.lineTo(bx,by-o); c.lineTo(cx2,cy2-o); c.lineTo(cx2,cy2-o+40); c.stroke();
+  c.fillStyle=dk; c.letterSpacing='-5px'; c.font='700 112px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif'; const ww=c.measureText('padel haus.').width; c.font=`700 ${112*Math.min(1,572/ww)}px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif`; c.fillText('padel haus.',40,872); c.letterSpacing='0px';
+  c.fillRect(44,906,572,3);
+  c.font=MONO(16); c.fillText('PLAY · RELAX · REPEAT',44,944); c.textAlign='right'; c.fillText('PADEL CLUB · INDONESIA',616,944);
+  c.fillText('SIDE A · C60',616,1000); c.textAlign='left'; c.fillText('IDENTITY · MERCH · SIGNAGE',44,1000);
  } else if(L==='collage'){ /* brand book page: the lockup, a four-up of the roll-out, a slogan tile */
   const gr='#1E5B37', dk='#123B25', lime='#C6FD94', cr='#F6F1E4';
   c.fillStyle=cr; c.fillRect(0,0,660,1040);
@@ -1211,7 +1231,8 @@ function swapSeated(ni){
 }
 
 /* ---------- shader backgrounds: one style per tape, blended as the carousel turns ---------- */
-const FRAG=`precision highp float;
+const FRAG=`#extension GL_OES_standard_derivatives : enable
+precision highp float;
 uniform vec2 uR; uniform float uT,uK,uD,uSA,uSB,uS;
 uniform vec3 uA0,uA1,uA2,uA3,uB0,uB1,uB2,uB3;
 float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -1295,7 +1316,19 @@ vec3 dither(vec3 c0, vec3 c1, vec3 c2, vec3 c3){
  vec2 g=fract(gl_FragCoord.xy/cs); float sq=step(.14,g.x)*step(.14,g.y);
  return mix(c0,col,sq);
 }
+/* topographic contours: a slow field drawn as fine isolines over a soft glow */
+vec3 contour(vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
+ vec2 q=p*1.15+vec2(fbm(p*.6+uT*.01),fbm(p*.6+vec2(3.1,1.7)-uT*.008))*.9;
+ float f=fbm(q+uT*.006)*1.3+.35*length(p-vec2(.55,-.25));
+ vec3 col=mix(c0,c1,smoothstep(.95,.1,length(p-vec2(.45,-.2))));
+ float k=f*8., w=max(fwidth(k),1e-4), d=.5-abs(fract(k)-.5);
+ float line=1.-smoothstep(w*.35,w*1.25,d);
+ float fade=smoothstep(1.25,.2,length(p-vec2(.5,-.25)));
+ col=mix(col,c2,line*(.08+.3*fade));
+ return mix(col,c3,line*.08*fade);
+}
 vec3 sty(float s, vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
+ if(s>10.5) return contour(uv,p,c0,c1,c2,c3);
  if(s>9.5) return dither(c0,c1,c2,c3);
  if(s<.5) return halftone(uv,p,c0,c1,c2,c3,vec2(0.,-.82),3.1,0.,.78);
  if(s<1.5) return flame(uv,p,c0,c1,c2,c3);
@@ -1317,7 +1350,7 @@ void main(){
  gl_FragColor=vec4(mix(col,vec3(0.),uD),1.);
 }`;
 const BG=(()=>{
- const cv=$('#bgfx'), gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,powerPreference:'high-performance'}); if(!gl) return null;
+ const cv=$('#bgfx'), gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,powerPreference:'high-performance'}); if(!gl) return null; gl.getExtension('OES_standard_derivatives');
  const sh=(t,src)=>{ const o=gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
  let pr; try{ pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG)); gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); }catch(e){ console.warn('Background shader off:',e.message); return null; }
  gl.useProgram(pr); const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
@@ -1598,6 +1631,7 @@ function enterProject(){
 }
 const press=id=>{ const b=$(id); b.classList.add('down'); setTimeout(()=>b.classList.remove('down'),120); };
 $('#kPlay').addEventListener('click',()=>startPlay());
+$('#backB').addEventListener('click',()=>eject());
 $('#kStop').addEventListener('click',()=>{ press('#kStop'); stopPlay(); });
 $('#kRew').addEventListener('click',()=>{ press('#kRew'); goTrack(sel-1,-1); });
 $('#kFf').addEventListener('click',()=>{ press('#kFf'); goTrack(sel+1,1); });
