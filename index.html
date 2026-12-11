@@ -50,6 +50,8 @@ body.seq .brand span{font-size:14px;font-weight:400;opacity:.7;max-width:none}
 body.seq .wm{opacity:0;transform:scale(1.14)}
 .pt{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-weight:900;font-stretch:125%;line-height:.8;letter-spacing:-.05em;white-space:nowrap;color:var(--ptc,#1c1c1c);visibility:hidden}
 .pt.on{visibility:visible}
+.pt.tall{flex-direction:column;justify-content:flex-start;align-items:center!important;text-align:center;gap:.06em}
+.pt span{display:block}
 .pt i{display:inline-block;font-style:normal;transform:translateY(70%);opacity:0;transition:transform 1s cubic-bezier(.16,.84,.2,1),opacity .5s}
 .pt.on i{transform:none;opacity:1}
 @media(max-aspect-ratio:4/5){.wm{flex-direction:column;align-items:flex-start;justify-content:space-between;font-size:min(34vw,26vh);padding:calc(env(safe-area-inset-top,0px) + 9vh) 4vw 15vh}.wm span:last-child{align-self:flex-end}.pt{align-items:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 17vh)}}
@@ -1413,11 +1415,13 @@ function wmUpdate(){
 function showTitle(i){
  setDisplay(i,'play');
  const p=PROJECTS[i], pt=$('#pt'), t=p.short.toUpperCase();
- pt.classList.remove('on'); pt.innerHTML=`<span>${[...t].map((ch,k)=>`<i style="transition-delay:${k*50}ms">${ch===' '?'&nbsp;':esc(ch)}</i>`).join('')}</span>`;
+ const tall=innerWidth<innerHeight*.8, words=tall?t.split(' '):[t]; let k0=0;
+ pt.classList.remove('on'); pt.classList.toggle('tall',tall);
+ pt.innerHTML=words.map(wd=>`<span>${[...wd].map(ch=>`<i style="transition-delay:${(k0++)*50}ms">${ch===' '?'&nbsp;':esc(ch)}</i>`).join('')}</span>`).join('');
  let col=hexRGB(p.a); if(Math.max(...col)-Math.min(...col)<40) col=hexRGB(p.c);
  pt.style.setProperty('--ptc',`rgb(${mixRGB(col,[0,0,0],.7).map(Math.round).join(',')})`);
- pt.style.fontSize='100px'; const w=pt.firstChild.getBoundingClientRect().width||1;
- pt.style.fontSize=Math.min(100*innerWidth*.94/w, innerHeight*(innerWidth<innerHeight*.8?.2:.62))+'px';
+ pt.style.fontSize='100px'; const w=Math.max(...[...pt.children].map(s=>s.getBoundingClientRect().width))||1;
+ pt.style.fontSize=Math.min(100*innerWidth*.9/w, innerHeight*(tall?.12:.62))+'px';
  requestAnimationFrame(()=>requestAnimationFrame(()=>pt.classList.add('on')));
 }
 
@@ -1654,14 +1658,14 @@ function windowRect(pose){
 }
 function enterProject(){
  state='project'; renderTrack(sel); playing=false;
- if(RM){ document.body.classList.add('proj'); proj.classList.add('show'); proj.focus({preventScroll:true}); setTimeout(()=>{ if(state==='project') paused=true; },800); startPlay(); return; }
+ if(RM){ document.body.classList.add('proj'); proj.classList.add('show'); proj.focus({preventScroll:true}); setTimeout(()=>{ if(state==='project') paused=true; },800); return; }
  const dv=divePose(), D=1.25, st={k:0};
  proj.classList.add('show','iris','in'); irisFrame(0);
  gsap.to(cam.pos,{x:dv.pos.x,y:dv.pos.y,z:dv.pos.z,duration:D,ease:'power2.inOut'});
  gsap.to(cam.tgt,{x:dv.tgt.x,y:dv.tgt.y,z:dv.tgt.z,duration:D,ease:'power2.inOut'});
  gsap.to(st,{k:1,duration:D,ease:'none',onUpdate:()=>{ if(state==='project') irisFrame(st.k); },onComplete:()=>{
   proj.style.clipPath=''; proj.style.opacity=''; proj.classList.remove('iris','in');
-  if(state!=='project') return; document.body.classList.add('proj'); proj.focus({preventScroll:true}); paused=true; startPlay(); }});
+  if(state!=='project') return; document.body.classList.add('proj'); proj.focus({preventScroll:true}); paused=true; }});
 }
 const press=id=>{ const b=$(id); b.classList.add('down'); setTimeout(()=>b.classList.remove('down'),120); };
 $('#kPlay').addEventListener('click',()=>startPlay());
