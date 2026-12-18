@@ -225,6 +225,8 @@ body.seq .now,body.seq .nav{opacity:0;pointer-events:none}
 .sbx-frame:hover video{transform:scale(1.03)}
 .sbx-frame.phone{background:radial-gradient(120% 90% at 50% 40%,#2a2340,#0c0b10)}
 .sbx-frame.phone video{object-fit:contain;padding:18px 0}
+.sbx-frame.emb{aspect-ratio:16/9}
+.sbx-frame.emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .sbx-frame.empty{display:grid;place-items:center;border:1px dashed rgba(255,255,255,.22);background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px)}
 .sbx-frame.empty span{font-family:'Fragment Mono',ui-monospace,monospace;font-size:14px;color:#8a8a8a}
 .sbx-row.soon h3{color:#8a8a8a}
@@ -446,7 +448,7 @@ const PROJECTS = [
   apps:[
    {name:'Holo omikuji', url:'https://omikuji.cuppaosh.workers.dev/', v:'media/sandbox/omikuji.mp4', poster:'media/sandbox/omikuji.webp',
     desc:'A daily fortune draw at a holographic shrine. Shake the can, pull a stick, then keep, tie or share your fortune, and trade luck with friends.', tags:['3D web','Daily ritual','Cloudflare Workers']},
-   {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', phone:true,
+   {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', embed:'https://passport.cuppaosh.workers.dev/showcase', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', phone:true,
     desc:'A travel diary shaped like a passport. Every trip becomes a pixel-art stamp, with a countdown to the next one and room to plan the trip with friends.', tags:['Mobile-first','Pixel art','Holographic UI']},
    {soon:true},{soon:true}],
   secs:[{h:'Overview',l:["A running shelf of small apps,","built with AI as a design partner","to test ideas quickly in the browser."]},
@@ -1615,7 +1617,7 @@ function sandboxHTML(p,copy){
   return `<article class="sbx-row"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>
    <ul class="sbx-tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
    <a class="sbx-go" href="${esc(a.url)}" target="_blank" rel="noopener">Open the app ${OUT}</a></div>
-   <div class="sbx-vis"><a class="sbx-frame${a.phone?' phone':''}" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(a.name)}"><video src="${esc(a.v)}" poster="${esc(a.poster)}" muted loop playsinline ${RM?'':'autoplay'} preload="metadata"></video></a></div></article>`; }).join('');
+   <div class="sbx-vis">${a.embed&&CAN_EMBED?`<div class="sbx-frame emb"><iframe src="${esc(a.embed)}" title="${esc(a.name)}" loading="lazy"></iframe></div>`:`<a class="sbx-frame${a.phone?' phone':''}" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(a.name)}"><video src="${esc(a.v)}" poster="${esc(a.poster)}" muted loop playsinline ${RM?'':'autoplay'} preload="metadata"></video></a>`}</div></article>`; }).join('');
  return `<section class="sbx-intro"><div class="cs-in">${copy}</div></section><section class="sbx">${rows}</section>`;
 }
 function flat(B){ const out=[];
