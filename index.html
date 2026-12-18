@@ -206,6 +206,34 @@ body.seq .now,body.seq .nav{opacity:0;pointer-events:none}
 .cs-media .lg.fin{grid-column:span 2;grid-row:auto}
 .cs-media .lg.fin img{aspect-ratio:16/10;height:auto}
 .cs+.outro{border-top:0}
+.sbx-intro{border-bottom:1px solid rgba(187,187,187,.2)}
+.sbx-intro .cs-in{position:static;max-width:760px}
+.sbx-row{display:grid;grid-template-columns:minmax(300px,38.6%) minmax(0,1fr);border-bottom:1px solid rgba(187,187,187,.2)}
+.sbx-txt{padding:40px 24px 40px max(24px,env(safe-area-inset-left,0px));border-right:1px solid rgba(187,187,187,.2);font-family:'Fragment Mono',ui-monospace,monospace;color:#999;font-size:16px;line-height:1.4;min-width:0}
+.sbx-n{display:block;color:var(--org);font-size:14px;margin-bottom:14px}
+.sbx-txt h3{font-family:Inter,'Archivo',sans-serif;font-size:clamp(30px,3.2vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.02;color:#fff;margin:0 0 16px}
+.sbx-txt p{margin:0 0 20px;max-width:44ch;text-wrap:pretty}
+.sbx-tags{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sbx-tags li{font-size:13px;color:#cfcfcf;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px}
+.sbx-go{display:inline-flex;align-items:center;gap:8px;color:#120600;background:var(--org);border-radius:999px;padding:11px 18px;font-size:14px;text-decoration:none;transition:transform .2s}
+.sbx-go:hover{transform:translateY(-2px)}
+.sbx-go svg{width:16px;height:16px}
+.sbx-go:focus-visible,.sbx-frame:focus-visible{outline:2px solid var(--org);outline-offset:4px}
+.sbx-vis{padding:24px max(24px,env(safe-area-inset-right,0px)) 24px 24px;min-width:0}
+.sbx-frame{position:relative;display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#0c0b10}
+.sbx-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.sbx-frame:hover video{transform:scale(1.03)}
+.sbx-frame.phone{background:radial-gradient(120% 90% at 50% 40%,#2a2340,#0c0b10)}
+.sbx-frame.phone video{object-fit:contain;padding:18px 0}
+.sbx-frame.empty{display:grid;place-items:center;border:1px dashed rgba(255,255,255,.22);background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px)}
+.sbx-frame.empty span{font-family:'Fragment Mono',ui-monospace,monospace;font-size:14px;color:#8a8a8a}
+.sbx-row.soon h3{color:#8a8a8a}
+@media(max-width:860px){
+ .sbx-row{grid-template-columns:1fr}
+ .sbx-txt{border-right:0;padding:32px 20px 8px}
+ .sbx-vis{padding:16px 20px 32px}
+ .sbx-frame.phone{aspect-ratio:4/5}
+}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 16px}
 .mt{display:block;width:100%;padding:0;margin:0;border:0;background:none;text-align:left;font:inherit;color:inherit;text-decoration:none;cursor:zoom-in}
 .mt[href]{cursor:pointer}
@@ -409,7 +437,20 @@ const PROJECTS = [
   secs:[{h:'Overview',l:["Carta wanted a podcast","to share industry insights","in a more editorial, accessible format."]},
    {h:'My role',l:["Defining the look and feel,","building a flexible visual system","and creating motion graphics for the opening title."]},
    {h:'Collaboration',l:["With Peter Walker, the video team and the social team,","across thumbnails, episode graphics,","motion assets and promotional content."]},
-   {h:'Outcome',l:["A consistent, scalable identity","for future episodes."]}]}
+   {h:'Outcome',l:["A consistent, scalable identity","for future episodes."]}]},
+ {id:'sandbox', title:'AI Sandbox', short:'AI Sandbox', sub:'Vibe-coded apps', wip:true,
+  category:'Side projects · In progress', role:'Concept, design and build, with AI', duration:'Ongoing',
+  url:'', motif:'grid',
+  env:'#DCD6EA', fx:{s:4,fg:'light',c:['#140F26','#5B3BB8','#FF7AC8','#8FE6EA']}, grad:['#C6A8FF','#1B1626','#F2EEF8'], paper:'#121018', ink:'#F2EEF8', a:'#C6A8FF', b:'#F2EEF8', c:'#8FE6EA',
+  pal:['#121018','#F2EEF8','#C6A8FF','#FF7AC8','#8FE6EA'], images:[],
+  apps:[
+   {name:'Holo omikuji', url:'https://omikuji.cuppaosh.workers.dev/', v:'media/sandbox/omikuji.mp4', poster:'media/sandbox/omikuji.webp',
+    desc:'A daily fortune draw at a holographic shrine. Shake the can, pull a stick, then keep, tie or share your fortune, and trade luck with friends.', tags:['3D web','Daily ritual','Cloudflare Workers']},
+   {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', phone:true,
+    desc:'A travel diary shaped like a passport. Every trip becomes a pixel-art stamp, with a countdown to the next one and room to plan the trip with friends.', tags:['Mobile-first','Pixel art','Holographic UI']},
+   {soon:true},{soon:true}],
+  secs:[{h:'Overview',l:["A running shelf of small apps,","built with AI as a design partner","to test ideas quickly in the browser."]},
+   {h:'Status',l:["Work in progress.","New tracks get added as they ship."]}]}
 ];
 
 /* ---------- utilities ---------- */
@@ -613,7 +654,7 @@ function shellMat(p,i){
  m.customProgramCacheKey=()=>'shell-'+st.v;
  return m;
 }
-const SHELL={carta:'#121212','carta-case':'#121212','360':'#141414',padel:'#E9E5DA',warriors:'#1D3C7A',motion:'#1A1418',confirm:'#E4E0EA',podcast:'#E2582F'};
+const SHELL={sandbox:'#1B1626',carta:'#121212','carta-case':'#121212','360':'#141414',padel:'#E9E5DA',warriors:'#1D3C7A',motion:'#1A1418',confirm:'#E4E0EA',podcast:'#E2582F'};
 /* per-tape foil recipes: base finish, colour palette (cosine palette a,b,c,d), band angle and scale, foil lines, sparkle, strength */
 const HOLOS=[
  {base:'#121214',metal:.55,rough:.24,a:[.62,.56,.58],b:[.38,.4,.42],c:[1,1,1],d:[0,.33,.67],dir:[.55,.83],f:.19,l:.25,sp:.018,st:1},
@@ -652,7 +693,7 @@ function holoMat(env,R){
 
 /* ---------- printed labels ---------- */
 /* label iconography: four line icons per case study, drawn in a 100-unit box */
-const ICONSETS={'carta-case':['type','swatch','grid','pen'],carta:['type','swatch','grid','pen'],'360':['ring','building','cup','aframe'],padel:['racket','ball','roof','court'],warriors:['bball','bridge','flag','trophy'],motion:['play','curve','frames','bounce'],confirm:['bubble','star','heart','user'],podcast:['mic','wave','phones','play']};
+const ICONSETS={sandbox:['grid','star','play','pen'],'carta-case':['type','swatch','grid','pen'],carta:['type','swatch','grid','pen'],'360':['ring','building','cup','aframe'],padel:['racket','ball','roof','court'],warriors:['bball','bridge','flag','trophy'],motion:['play','curve','frames','bounce'],confirm:['bubble','star','heart','user'],podcast:['mic','wave','phones','play']};
 function icon(c,n){
  const P=()=>c.beginPath(), S=()=>c.stroke(), Fl=()=>c.fill(), rr2=(x,y,w,h,r)=>{ rrect(c,x,y,w,h,r); };
  switch(n){
@@ -739,10 +780,11 @@ function spineTex(p){
 
 /* ---------- cassette case (Norelco box) with a printed J-card ---------- */
 const COVERS={motion:'media/motion/anim-surfer.webp',carta:'media/carta/carta-01.webp','360':'media/360/pe-news.webp',padel:'media/padel/padel-04.webp',warriors:'media/warriors/warriors-04.webp',confirm:'media/confirm/confirm-hero.webp',podcast:'media/podcast/podcast-01.webp'};
-const JLAY={carta:'top','360':'ooh',padel:'sky',warriors:'court',motion:'reel',confirm:'side',podcast:'radar'};
+const JLAY={sandbox:'sandbox',carta:'top','360':'ooh',padel:'sky',warriors:'court',motion:'reel',confirm:'side',podcast:'radar'};
 /* extra pictures some covers are built from */
 const JX={padel:['media/padel/padel-04.webp'],
  '360':['media/360/pe-news.webp','media/360/pe-04.webp','media/360/pe-00.webp','media/360/pe-03.webp'],
+ sandbox:['media/sandbox/omikuji.webp','media/sandbox/passport.webp'],
  motion:['media/motion/v125976939.webp','media/motion/v138827629.webp','media/motion/v1197855907.webp','media/motion/v1197857892.webp','media/motion/v129358166.webp']};
 const loadI=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; });
 const loadJ=p=>Promise.all([COVERS[p.id]?loadI(COVERS[p.id]):null, Promise.all((JX[p.id]||[]).map(loadI))]);
@@ -827,6 +869,20 @@ function jcard(p,img,X=[]){
   tr.forEach((t,k)=>c.fillText(`A${k+1}  ${t}`,X,cy+82+k*30));
   badge(c,X+Wd-58,cy+110,56,nv,'No.',n);
   barcode(c,X,1000-28,150,28,nv,4); c.font=MONO(15); c.textAlign='right'; c.fillText('SIDE A',X+Wd,1000); c.textAlign='left';
+ } else if(L==='sandbox'){ /* the shelf: title, a 2x2 of apps with two empty slots, and a work-in-progress stamp */
+  const bg='#121018', lav='#C6A8FF', pk='#FF7AC8', wh='#F2EEF8';
+  c.fillStyle=bg; c.fillRect(0,0,660,1040);
+  c.fillStyle=lav; c.font=MONO(16); c.fillText('SAM OSH',44,58); c.textAlign='right'; c.fillText(n+' / SIDE PROJECTS',616,58); c.textAlign='left';
+  c.fillStyle=wh; fitFont(c,'SANDBOX',900,'expanded',120,572); const ss=parseFloat(c.font.match(/(\d+(\.\d+)?)px/)[1]); c.fillText('AI',40,88+ss*.8); c.fillText('SANDBOX',40,88+ss*1.65);
+  c.fillStyle=lav; c.font=MONO(16); c.fillText('VIBE-CODED APPS, BUILT WITH AI',44,120+ss*1.65);
+  const gy=170+ss*1.65, g=14, tw=(572-g)/2, th=Math.min(260,(960-gy-g)/2);
+  [[0,0],[1,0],[0,1],[1,1]].forEach(([cx,cy],i)=>{ const x=44+cx*(tw+g), y=gy+cy*(th+g);
+   if(X[i]){ tile(c,X[i],x,y,tw,th,.5,i===1?.35:.5,i===1?1:1.05); c.strokeStyle='rgba(242,238,248,.25)'; c.lineWidth=2; c.strokeRect(x+1,y+1,tw-2,th-2); }
+   else { c.save(); c.setLineDash([8,8]); c.strokeStyle='rgba(242,238,248,.35)'; c.lineWidth=2; c.strokeRect(x+1,y+1,tw-2,th-2); c.restore(); c.fillStyle='rgba(242,238,248,.5)'; c.font=MONO(16); c.textAlign='center'; c.fillText('A'+(i+1)+' · SOON',x+tw/2,y+th/2+6); c.textAlign='left'; }
+   c.fillStyle=pk; c.font=MONO(14); if(X[i]){ c.fillStyle='rgba(18,16,24,.8)'; c.fillRect(x+10,y+10,40,24); c.fillStyle=pk; c.fillText('A'+(i+1),x+18,y+27); } });
+  /* stamp */
+  c.save(); c.translate(512,gy-52); c.rotate(-.1); c.strokeStyle=pk; c.lineWidth=3; c.strokeRect(-104,-24,208,48); c.fillStyle=pk; c.font=F(800,20,'expanded'); c.textAlign='center'; c.fillText('IN PROGRESS',0,8); c.restore();
+  c.fillStyle=lav; c.fillRect(44,984,572,2); c.font=MONO(14); c.fillText('OMIKUJI · PASSPORT · +2',44,1014); c.textAlign='right'; c.fillText('SIDE A · C60',616,1014); c.textAlign='left';
  } else if(L==='sky'){ /* the club itself is the cover: the white house under a tall sky, labels set quietly in the sky */
   const dk='#123B25', cr='#F6F1E4', im=X[0];
   const W=660, top=1040-110-W; /* picture sits on the credits band, full width, its sky carried up */
@@ -926,7 +982,7 @@ function jcard(p,img,X=[]){
  wrapSheen(c);
  return cv;
 }
-const CASEV={carta:'holo',motion:'holo','360':'smoke',podcast:'smoke'};
+const CASEV={sandbox:'holo',carta:'holo',motion:'holo','360':'smoke',podcast:'smoke'};
 function buildCase(p,stand){
  const grp=new THREE.Group(), lid=new THREE.Group(), mats=[];
  const cv=CASEV[p.id]||'clear';
@@ -1552,6 +1608,16 @@ function mtile(it){
  if(it.v) return `<a class="mt" href="https://vimeo.com/${it.v}" target="_blank" rel="noopener" data-embed="https://player.vimeo.com/video/${it.v}?h=${it.h}&autoplay=1&title=0&byline=0&portrait=0&dnt=1" aria-label="Play ${esc(it.title)}"><span class="fr"><img src="media/motion/v${it.v}.webp" alt="" loading="lazy"><i class="pb">${PLAYI}</i></span>${cap}</a>`;
  return `<button type="button" class="mt a" aria-label="Enlarge ${esc(it.title)}"><span class="fr"><video src="media/motion/${it.m}.mp4" poster="media/motion/${it.m}.webp" muted loop playsinline ${RM?'':'autoplay'} preload="auto" style="object-position:${it.pos||'50% 50%'}"></video></span>${cap}</button>`;
 }
+function sandboxHTML(p,copy){
+ const OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+ const rows=p.apps.map((a,i)=>{ const n='A'+(i+1);
+  if(a.soon) return `<article class="sbx-row soon"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>In production</h3><p>Another experiment is on the way. This slot fills when it ships.</p></div><div class="sbx-vis"><div class="sbx-frame empty"><span>${n} · Coming soon</span></div></div></article>`;
+  return `<article class="sbx-row"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>
+   <ul class="sbx-tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+   <a class="sbx-go" href="${esc(a.url)}" target="_blank" rel="noopener">Open the app ${OUT}</a></div>
+   <div class="sbx-vis"><a class="sbx-frame${a.phone?' phone':''}" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(a.name)}"><video src="${esc(a.v)}" poster="${esc(a.poster)}" muted loop playsinline ${RM?'':'autoplay'} preload="metadata"></video></a></div></article>`; }).join('');
+ return `<section class="sbx-intro"><div class="cs-in">${copy}</div></section><section class="sbx">${rows}</section>`;
+}
 function flat(B){ const out=[];
  B.forEach(b=>{ if(b.t==='pair'||b.t==='trio') b.src.forEach((x,n)=>out.push({t:'wide',src:[x],r:b.r||'1/1',k:(b.k||1)+n})); else out.push(b); });
  return out.map(block).join(''); }
@@ -1564,7 +1630,7 @@ function renderTrack(i){
  let copy=p.secs.map(sec).join('');
  if(p.team) copy+=`<div class="cs-team"><h3>Team</h3>${p.team.map(([r,n,d])=>`<p><b>${esc(r)}</b>${n?' '+esc(n):''} &mdash; ${esc(d)}</p>`).join('')}</div>`;
  if(meta.length) copy+=`<dl class="cs-meta">${meta.map(([k,v])=>`<div><dt>${k}:</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
- h+=`<section class="cs"><aside class="cs-copy"><div class="cs-in">${copy}</div></aside><div class="cs-media">${flat([...(p.lead?[p.lead]:[]),...(p.blocks||genBlocks(p))])}</div></section>`;
+ if(p.apps){ h+=sandboxHTML(p,copy); } else h+=`<section class="cs"><aside class="cs-copy"><div class="cs-in">${copy}</div></aside><div class="cs-media">${flat([...(p.lead?[p.lead]:[]),...(p.blocks||genBlocks(p))])}</div></section>`;
  const nx=PROJECTS[(i+1)%N];
  h+=`<section class="outro wrap"><button class="next" data-go="${(i+1)%N}"><small>Next track</small><strong>${esc(nx.title)}</strong></button>
   <footer class="foot"><span>oshsamco@gmail.com</span><a href="mailto:oshsamco@gmail.com">Email</a><a href="https://www.instagram.com/cuppaosh/">Instagram</a><a href="https://linkedin.com/in/samuel-osh-0546108b">LinkedIn</a><a href="https://drive.google.com/file/d/11wD22cWhOMRHMv-TcjB63vSG7kF3cFfC/view?usp=sharing">Resume</a><span class="cp">©2026</span></footer></section>`;
@@ -1687,7 +1753,7 @@ let rT; addEventListener('resize',()=>{ resize(); clearTimeout(rT); rT=setTimeou
 (async()=>{
  try{ await Promise.race([Promise.all([document.fonts.load(F(800,100,'expanded')),document.fonts.load(F(500,40)),document.fonts.load('40px "Instrument Serif"'),document.fonts.load('italic 40px "Instrument Serif"'),document.fonts.load('20px "Fragment Mono"')]),new Promise(r=>setTimeout(r,2500))]); }catch(e){}
  // redraw label textures once the face is ready, so the type on the tapes is right
- const LIMG={carta:'media/carta/carta-03.webp','360':'media/360/pe-05.webp',padel:'media/padel/logos/final.svg',warriors:'media/warriors/warriors-04.webp',confirm:'media/confirm/confirm-04.webp',podcast:'media/podcast/podcast-01.webp'};
+ const LIMG={sandbox:'media/sandbox/omikuji.webp',carta:'media/carta/carta-03.webp','360':'media/360/pe-05.webp',padel:'media/padel/logos/final.svg',warriors:'media/warriors/warriors-04.webp',confirm:'media/confirm/confirm-04.webp',podcast:'media/podcast/podcast-01.webp'};
  const loadImg=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; setTimeout(()=>r(null),4000); });
  const LBL=PROJECTS.map(()=>null);
  H.forEach((h,i)=>{ const meshes=h.model.children.filter(o=>o.isMesh&&o.material.map), old=meshes.slice(0,3).map(m=>m.material.map); meshes[0].material.map=labelTex(h.p,'A',LBL[i]); meshes[1].material.map=labelTex(h.p,'B'); meshes[2].material.map=spineTex(h.p); meshes.slice(0,3).forEach(m=>m.material.needsUpdate=true); old.forEach(t=>t.dispose()); });
