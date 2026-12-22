@@ -33,6 +33,7 @@ button{font:inherit;color:inherit}
 #stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
 #stage.grabbing{cursor:grabbing}
 .vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(150% 120% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.16));transition:opacity .8s}
+#bg2{position:absolute;inset:0;width:100%;height:100%}
 #bgfx{position:absolute;inset:0;width:100%;height:100%;display:none}
 .bg.fx #bgfx{display:block}
 .bg.fx i{display:none}
@@ -63,6 +64,7 @@ body.dark .brand,body.dark .snd{color:var(--paper)}
 .now{left:max(4vw,16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 26px);max-width:min(560px,60vw)}
 .now .n{font-weight:800;font-stretch:125%;font-size:15px;font-variant-numeric:tabular-nums}
 .now h2{margin:4px 0 2px;font-size:clamp(24px,3.2vw,40px);line-height:1.02;letter-spacing:-.025em;font-weight:750;font-stretch:110%;text-wrap:balance}
+body:not(.fg-light) .snd{background:rgba(255,255,255,.9)}
 .now p{margin:0;text-wrap:balance;font-size:15px;opacity:.72}
 .now.swap{opacity:0}
 .nav{right:max(4vw,16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 26px);display:flex;align-items:center;gap:14px}
@@ -310,7 +312,7 @@ body.proj .back{opacity:1;pointer-events:auto;transform:none}
 @media(prefers-reduced-motion:reduce){.ly{transform:none;transition:opacity .3s}#track{transition:opacity .2s}.mini .reel{animation:none}}
 </style>
 
-<div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><canvas id="bg2"></canvas><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="wm" id="wm" aria-hidden="true"><span>Sam</span><span>Osh</span></div>
 <div class="pt" id="pt" aria-hidden="true"></div>
 <canvas id="stage" tabindex="0" aria-label="Cassette carousel. Drag or use arrow keys to browse, Enter to play the centre tape."></canvas>
@@ -355,7 +357,7 @@ const PROJECTS = [
  {id:'carta', title:'Carta Brand Operating System', short:'Carta', sub:'Brand Operating System',
   category:'Brand Systems Design', role:'Brand Systems, Art Direction, Illustration', duration:'4 months',
   url:'https://www.oshsam.com/work/carta', motif:'system',
-  env:'#E8E5E0', fx:{s:0,fg:'light',c:['#141512','#24211d','#FF6A3D','#F4E6DC']}, grad:['#FFC3AE','#D6D2CC','#FBEDE6'], paper:'#161616', ink:'#F2F0EC', a:'#FF6A3D', b:'#8C8C8C', c:'#FFC2AE',
+  env:'#E8E5E0', fx:{s:0,fg:'light',c:['#161615','#1F1F1E','#FF7F55','#F6F1EB']}, grad:['#FFC3AE','#D6D2CC','#FBEDE6'], paper:'#161616', ink:'#F2F0EC', a:'#FF6A3D', b:'#8C8C8C', c:'#FFC2AE',
   pal:['#141414','#F2F0EC','#FF6A3D','#8C8C8C','#FFC2AE'],
   blocks:[{t:'video',embed:'https://player.vimeo.com/video/1197844338?h=0c13d527a9&background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1',url:'https://vimeo.com/1197844338',poster:'media/carta/carta-01.webp'},
    {t:'wide',src:['media/carta/carta-01.webp']},{t:'pair',src:['media/carta/carta-03.webp','media/carta/carta-05.webp']},
@@ -370,7 +372,7 @@ const PROJECTS = [
  {id:'360', title:'360 Private Equity Campaign', short:'Carta 360', sub:'Private Equity Campaign',
   category:'Carta Campaign', role:'Campaign Lead, Visual Design, Art Direction', duration:'3 weeks',
   url:'https://www.oshsam.com/work/360campaign', motif:'campaign',
-  env:'#ECE3DC', fx:{s:1,fg:'dark',c:['#F4794F','#FF9468','#1A1614','#FFF1E6']}, grad:['#FFB08F','#D6D2CC','#F6ECE4'], paper:'#FF6A3D', ink:'#141414', a:'#141414', b:'#F4F1EA', c:'#F4F1EA',
+  env:'#ECE3DC', fx:{s:0,fg:'dark',c:['#EDE7DD','#F7F3EC','#171615','#FF7043']}, grad:['#FFB08F','#D6D2CC','#F6ECE4'], paper:'#FF6A3D', ink:'#141414', a:'#141414', b:'#F4F1EA', c:'#F4F1EA',
   pal:['#F7B500','#111111','#FFFFFF','#E8452C','#2B2B2B'],
   images:['NFY8FPRwFxjvwTyshYNPnn23gk.png','hePDrQnys9N8hGph7qvbN7TPc.png','rLnoJOM8ZLozJbWDTD85OFP7k.png','8YzoUNy8v3Dhg0K31xwSD4YPQdA.png','Oi36h9raLLaHGW35hSeFeBtLLM.png'],
   blocks:[{t:'video',r:'1/1',embed:'https://player.vimeo.com/video/1198850108?h=c6941b76d8&background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1',url:'https://vimeo.com/1198850108',poster:'media/360/pe-main.webp'},{t:'wide',src:['media/360/pe-main.webp']},{t:'pair',src:['media/360/pe-05.webp','media/360/pe-04.webp']},{t:'pair',src:['media/360/pe-00.webp','media/360/pe-03.webp']},{t:'trio',src:['media/360/pe-02.webp','media/360/pe-06.webp','media/360/pe-01.webp']},{t:'wide',src:['media/360/pe-news.webp']}],
@@ -415,7 +417,7 @@ const PROJECTS = [
    {m:'anim-app',title:'App session',d:'Loop',pos:'50% 46%'}]}],
   category:'Motion', role:'', duration:'2016–2026',
   url:'https://www.oshsam.com/work/motion', motif:'motion',
-  env:'#F3D7CD', fx:{s:4,fg:'light',c:['#170D16','#46203A','#E9503A','#F7B267']}, grad:['#FFA987','#D6B3FF','#FFE5B5'], paper:'#F4F1EA', ink:'#141414', a:'#FF4A1C', b:'#FF9B2F', c:'#7A2BFF',
+  env:'#F3D7CD', fx:{s:0,fg:'dark',c:['#9FD6CC','#B4E2D8','#143230','#F0532D']}, grad:['#FFA987','#D6B3FF','#FFE5B5'], paper:'#F4F1EA', ink:'#141414', a:'#FF4A1C', b:'#FF9B2F', c:'#7A2BFF',
   pal:['#141414','#F4F1EA','#FF4A1C','#FF9B2F','#7A2BFF'],
   images:['sInk4308OTCiWluuO4uveIFbdY.webp','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif','pivZUDSBzatg9iBwQdh5rna6gv4.gif','qjMTVUvspXPMOp8AGCWER4NWHFU.gif','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif'],
   secs:[{h:'',l:["A collection of motion design, animation","and visual experiments,","created across client work, personal projects and explorations."]}]},
@@ -432,7 +434,7 @@ const PROJECTS = [
  {id:'podcast', title:'Data Minute Podcast', short:'Data Minute', sub:'Podcast Identity',
   category:'Podcast Identity', role:'Visual system, Motion', duration:'', noMeta:true,
   url:'https://www.oshsam.com/work/podcast', motif:'wave',
-  env:'#E6DDD8', fx:{s:6,fg:'light',c:['#06262A','#0E4C50','#4FD3C6','#FFE9DC']}, grad:['#FF8A5C','#3A2622','#F4E6DC'], paper:'#141516', ink:'#F2F2F2', a:'#FF6A3D', b:'#F2F2F2', c:'#FF6A3D',
+  env:'#E6DDD8', fx:{s:0,fg:'light',c:['#131415','#1B1C1D','#FF7350','#F5F2EE']}, grad:['#FF8A5C','#3A2622','#F4E6DC'], paper:'#141516', ink:'#F2F2F2', a:'#FF6A3D', b:'#F2F2F2', c:'#FF6A3D',
   pal:['#0F1112','#F2F2F2','#2FD3C6','#FF5A1F','#3A3F44'],
   images:['w3LV5E9TD4AkUiBz7jRc8ZaqWOg.gif','cTVzWxxReuMvABxhNmdk6EqQ8o.png','TQqlgZfJiqBfEmL15sxIsi4.png','RFPZ72IqFeYf2j2TWOyaEmAgkE.png','QMCfIA1ptQWmxsUeTX0jKTMqFk.png'],
   blocks:[{t:'wide',src:['media/podcast/podcast-01.webp']},{t:'pair',src:['media/podcast/podcast-00.webp','media/podcast/podcast-03.webp']},{t:'wide',src:['media/podcast/podcast-02.webp']}],
@@ -1327,71 +1329,8 @@ float quiet(vec2 p){ float W=halfW(); float b=smoothstep(-.27,-.37,p.y), t=smoot
 float px(){ return max(2.,floor(4.*uS+.5)); }
 
 /* 0 CARTA  the dot grid from the brand film, with connections routing themselves across it */
-vec3 nodes(vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
- float G=.088; vec2 g=p/G, id=floor(g+.5), f=g-id;
- vec3 col=mix(c0,c1,smoothstep(1.1,.0,length(p-vec2(.35,.1))));
- float W=floor(halfW()/G), glow=0., ln=0., tag=0., wt=0.;
- for(int i=0;i<6;i++){
-  float fi=float(i), P=9.+fi*.7, tt=uT/P+fi*.37, k=floor(tt), u=fract(tt);
-  float r1=h(vec2(k,fi)), r2=h(vec2(k+3.,fi+7.)), r3=h(vec2(k+9.,fi+2.));
-  float dir=r3<.5?-1.:1.;
-  float ya=floor(mix(-2.,4.99,fract(r1+fi/6.))), yb=clamp(ya+floor(mix(-3.,3.99,r2)),-3.,4.);
-  float xa=-dir*floor(W*mix(.45,.95,r2)), xm=xa+dir*floor(mix(2.,W*.9,r1)), xb=xm+dir*floor(mix(3.,W*.9+1.,r3));
-  float L1=abs(xm-xa), L2=abs(yb-ya), L3=abs(xb-xm), L=L1+L2+L3;
-  float hd=ease(u/.45)*L, tl=ease((u-.62)/.34)*L;
-  float s=1e3, d=1e3; vec2 q=g;
-  float a1=clamp((q.x-xa)*dir,0.,L1), d1=length(q-vec2(xa+dir*a1,ya));
-  float vy=sign(yb-ya+.001), a2=clamp((q.y-ya)*vy,0.,L2), d2=length(q-vec2(xm,ya+vy*a2));
-  float a3=clamp((q.x-xm)*dir,0.,L3), d3=length(q-vec2(xm+dir*a3,yb));
-  d=d1; s=a1; if(d2<d){ d=d2; s=L1+a2; } if(d3<d){ d=d3; s=L1+L2+a3; }
-  float on=step(tl,s)*step(s,hd);
-  ln=max(ln,on*aa(d-.022));
-  vec2 H=hd<L1?vec2(xa+dir*hd,ya):(hd<L1+L2?vec2(xm,ya+vy*(hd-L1)):vec2(xm+dir*(hd-L1-L2),yb));
-  float vis=smoothstep(0.,.03,u)*(1.-smoothstep(.93,.96,u));
-  vec2 b=abs(q-vec2(xa,ya)); float open=1.-smoothstep(.62,.68,u);
-  tag=max(tag,vis*open*aa(max(b.x-.62,b.y-.27)));
-  b=abs(q-H); wt=max(wt,vis*aa(max(b.x,b.y)-.17));
-  glow+=vis*exp(-dot(g-H,g-H)*.16);
- }
- float big=step(.86,h(id+3.)), sz=mix(.045,.085,big);
- float dt=aa(max(abs(f.x),abs(f.y))-sz);
- col=mix(col,c3,dt*(.16+.12*big+.6*min(glow,1.))*(1.-.6*quiet(p)));
- vec2 C=vec2(floor(halfW()*.5/G)*G,-1.*G); float R=G*7.;
- col=mix(col,c2,.5*aa(abs(length(p-C)-R)-.0011));
- col=mix(col,c2,ln*.95); col=mix(col,c2,tag); col=mix(col,c3,wt);
- return col;
-}
 
 /* 1 CARTA 360  the campaign's spreadsheet, seen in perspective, with the broken cells popping out of it */
-vec3 sheet(vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
- vec2 U=vec2(.205,-.085), V=vec2(.10,.125); float det=U.x*V.y-U.y*V.x;
- vec2 o=p-vec2(-.1+mod(uT*.012,1.)*0.,-.02);
- vec2 g=vec2(o.x*V.y-o.y*V.x, U.x*o.y-U.y*o.x)/det; g.y-=uT*.05;
- vec2 id=floor(g), f=fract(g);
- vec3 col=mix(c0,c1,smoothstep(-.6,.6,p.y-p.x*.4));
- vec2 fw=max(fwidth(g),1e-4); vec2 e=min(f,1.-f)/fw; float line=1.-smoothstep(.5,1.4,min(e.x,e.y));
- col=mix(col,c2,line*.34*(1.-.7*quiet(p)));
- vec2 up=vec2(-V.x,U.x)/det;           /* change of cell coords per unit of screen height */
- float best=1e3; vec3 pop=col; float hit=0.;
- for(int j=0;j<=4;j++) for(int i=-1;i<=1;i++){
-  vec2 c=id+vec2(float(i),-float(j)); float r=h(c+11.);
-  if(r>.20) continue;
-  vec2 cw=U*(c.x+.5)+V*(c.y+.5+uT*.05)+vec2(-.1,-.02); float ed=smoothstep(-.20,-.12,cw.y)*(1.-smoothstep(.30,.36,cw.y)*smoothstep(halfW()-.6,halfW()-.45,abs(cw.x)));
-  float ph=fract(uT/7.+h(c+5.)), H=.15*ease(ph/.14)*(1.-ease((ph-.62)/.16))*(.6+.4*h(c+2.))*ed;
-  if(H<.002) continue;
-  vec2 a=g-c; /* cell coords at base; at height t they are a - up*t */
-  vec2 t0=(a-1.)/up, t1=a/up; vec2 lo=min(t0,t1), hi=max(t0,t1);
-  float en=max(max(lo.x,lo.y),0.), ex=min(min(hi.x,hi.y),H);
-  if(en>ex) continue;
-  float key=c.y*10.-c.x; if(key>best) continue; best=key; hit=1.;
-  vec2 top=a-up*H; float isTop=step(H-.0005,ex);
-  float kind=h(c+21.); vec3 face=kind<.4?c2:c3;
-  vec2 et=min(top,1.-top);
-  if(isTop>.5){ pop=face; float bar=step(.2,top.x)*step(top.x,mix(.45,.8,h(c+8.)))*step(.4,top.y)*step(top.y,.58); pop=mix(pop,kind<.4?c0:c2,bar); }
-  else pop=hi.x<hi.y?mix(face,c2,kind<.4?0.:.28)*(kind<.4?1.6:1.):mix(face,c2,kind<.4?0.:.5)*(kind<.4?2.2:1.);
- }
- return mix(col,pop,hit);
-}
 
 /* 2 PADEL  one slow swing, ordered-dithered in square pixels */
 float swing(float t){
@@ -1415,6 +1354,7 @@ float racket(vec2 q){
  if(hn<0.&&q.y<-1.62) return .5+.16*step(.5,fract((q.y+q.x*.6)*5.));
  return b>-.10&&max(d,-1.)>-.10*step(-.6,q.y)-2.*step(q.y,-.6)&&min(abs(q.x)-hw+2.*step(-.6,q.y),9.)>-.10?1.:.7;
 }
+vec3 ground(vec2 p, vec3 c0, vec3 c1){ return mix(c0,c1,smoothstep(.75,.0,length(p*vec2(.62,1.)-vec2(0.,.06)))); } /* flat stage for the scenes drawn in #bg2 */
 vec3 padel(vec3 c0, vec3 c1, vec3 c2, vec3 c3){
  float cs=px(); vec2 cell=floor(gl_FragCoord.xy/cs), p=((cell+.5)*cs-.5*uR)/uR.y;
  float W=halfW(), R=W<.45?.155:min(.27,W*.86), L=W<.45?.42:R*2.55, sk=W<.45?.42:1.; vec2 O=vec2(0.,(W<.45?.425:.47)-L-R);
@@ -1483,19 +1423,6 @@ float key(vec2 p, float t, float W, out float m){
  m=e; vec2 q=rot(p-C,-e*TAU*.75); float r=mix(.02,S,smoothstep(.15,.85,e));
  vec2 b=abs(q)-S+r; return length(max(b,0.))+min(max(b.x,b.y),0.)-r;
 }
-vec3 film(vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
- float fr=floor(uT*12.), W=halfW(), m; vec2 w=p+vec2(0.,.0016*sin(fr*1.7));
- vec3 col=mix(c0,c1,smoothstep(1.1,0.,length(w-vec2(-.25,.3))));
- vec2 a=vec2(.75+.18*sin(uT*.07),-.2+.2*cos(uT*.05)); col+=c2*.42*exp(-3.2*dot(w-a,w-a));
- vec2 cg=abs(w-vec2(0.,0.)); float hair=min(abs(w.y+.0),abs(w.x)); 
- for(int i=9;i>=1;i--){ float fi=float(i), d=key(w,uT-fi*.17,W,m); vec3 g=mix(c2,c3,m); col=mix(col,g,.05*aa(d)*(1.-fi/11.)); col=mix(col,g,(1.-smoothstep(.0008,.0026,abs(d)))*(.62-.055*fi)); }
- float d=key(w,uT,W,m); vec3 f=mix(c2,c3,m); f*=.9+.18*smoothstep(-.2,.2,w.y); col=mix(col,f,aa(d));
- col*=.97+.03*h21(vec2(fr,3.));
- col+=(h(floor(gl_FragCoord.xy/max(1.,1.5*uS))+mod(fr,97.)*vec2(17.,31.))-.5)*.10;
- float sx=h21(vec2(fr,9.)), scr=step(.86,h21(vec2(fr,4.)))*(1.-smoothstep(0.,.002,abs(uv.x-sx)))*(.5+.5*h21(vec2(floor(uv.y*40.),fr)));
- col=mix(col,vec3(1.,.93,.85),scr*.35);
- return col*(1.-.45*smoothstep(.45,1.25,length(p*vec2(.8,1.2))));
-}
 
 /* 5 CONFIRM  paper cut-outs from the illustration set, moved by hand at eight frames a second */
 float flower(vec2 q, float R){ float a=atan(q.y,q.x); return length(q)-R*(.74+.26*abs(cos(a*2.5))); }
@@ -1518,21 +1445,6 @@ vec3 paper(vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
 }
 
 /* 6 DATA MINUTE  the show's radar as a phosphor screen: the sweep lights each reading, then it decays */
-vec3 radar(vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
- float W=halfW(); vec2 O=vec2(-W*1.02,.56), q=p-O; float r=length(q), a=atan(-q.y,q.x); /* 0 along the top edge, growing downwards */
- float M=1.57, sw=mod(uT*.30,M+.75), beh=sw-a; float lag=beh<0.?beh+M+.75:beh;
- vec3 col=mix(c0,c1,.55*exp(-r*.7));
- float st=.17, ring=abs(fract(r/st)-.5)*st, k=floor(r/st);
- float w=1.25/uR.y; float da=mod(k,2.)<.5?1.:step(.45,fract(a*r*18.));
- float rl=(1.-smoothstep(w*.6,w*1.8,.5*st-ring))*da;
- float sp=abs(fract(a/M*9.)-.5)*M/9.*r; float sl=(1.-smoothstep(w*.6,w*1.8,.5*M/9.*r-sp))*step(.45,fract(r*22.));
- col=mix(col,c2,rl*.34); col=mix(col,c2,sl*.18);
- float beam=beh>0.?exp(-beh*3.2):0.; col+=c2*beam*.24*step(sw,M+.1); col=mix(col,c3,(1.-smoothstep(.0,.004/max(r,.1),abs(beh)))*.55);
- float tl=step(W,.45); for(int i=0;i<13;i++){ float fi=float(i); float br=mix(.3+2.*W*h(vec2(fi,4.)),.22+.75*h(vec2(fi,4.)),tl), ba=mix(.1,1.42,h(vec2(fi,8.))); vec2 b=O+br*vec2(cos(ba),-sin(ba));
-  float l=sw-ba; if(l<0.) l+=M+.75; float e=exp(-l*1.7)*mix(1.,.8,tl), R=(.012+.03*h(vec2(fi,3.)))*mix(1.,.45,tl); float d=length(p-b);
-  col=mix(col,c3,aa(d-R)*(.12+.88*e)); col+=c2*exp(-d*d*mix(260.,900.,tl))*e*.55; col=mix(col,c2,(1.-smoothstep(w*.7,w*2.,abs(d-R-(.05*(1.-e)+.012)*mix(1.,.55,tl))))*e*.8); }
- float sc=.5+.5*sin(gl_FragCoord.y/uS*2.1); return col*(.90+.13*sc);
-}
 
 /* 7 AI SANDBOX  an actual sandbox: wind-blown dunes, stippled grain by grain */
 float dune(float x, float i){ return .10*sin(x*(1.5+i*.35)+i*2.1+uT*(.018+.012*i))+.05*sin(x*(3.4+i*.5)-i*1.3+uT*.02)+.02*n(vec2(x*5.+uT*.03,i)); }
@@ -1554,13 +1466,10 @@ vec3 sand(vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
 }
 
 vec3 sty(float s, vec2 uv, vec2 p, vec3 c0, vec3 c1, vec3 c2, vec3 c3){
- if(s<.5) return nodes(p,c0,c1,c2,c3);
- if(s<1.5) return sheet(p,c0,c1,c2,c3);
+ if(s<.5) return ground(p,c0,c1);
  if(s<2.5) return padel(c0,c1,c2,c3);
  if(s<3.5) return dribble(p,c0,c1,c2,c3);
- if(s<4.5) return film(uv,p,c0,c1,c2,c3);
  if(s<5.5) return paper(p,c0,c1,c2,c3);
- if(s<6.5) return radar(p,c0,c1,c2,c3);
  return sand(uv,p,c0,c1,c2,c3);
 }
 void main(){
@@ -1588,6 +1497,154 @@ const BG=(()=>{
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  }};
 })();
+/*BG2*/
+/* Drawn scenes: each one follows the motion language of its own project.
+   carta   the carta.com hero: a node travels the dot grid, connectors draw, dots open into tags, the coral field swells
+   360     the newsstand film: errors light up in the sheet, get pulled out as blocks, fall away, clean data stays
+   motion  the surfer walk cycle, walked back through the archive (2026 to 2016) on an animator's timeline with onion skins
+   podcast the opening title: the white ball swings along its arc between host and guest; whoever has it, speaks */
+const BG2=(()=>{
+ const cv=$('#bg2'); if(!cv||!BG) return null; const c=cv.getContext('2d');
+ let W=0,H=0,dp=1,tall=false,used=false;
+ const size=()=>{ dp=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; tall=W<H*.8; cv.width=Math.round(W*dp); cv.height=Math.round(H*dp); };
+ size(); addEventListener('resize',size);
+ const cl=x=>x<0?0:x>1?1:x, seg=(t,a,b)=>cl((t-a)/(b-a)), out=x=>x>=1?1:1-Math.pow(2,-10*x), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2), TAU2=Math.PI*2;
+ const mono=(px,w)=>c.font=`${w||400} ${px}px 'Fragment Mono',ui-monospace,Menlo,monospace`;
+ const box=(x,y,w,h,f)=>{ c.fillStyle=f; c.fillRect(x,y,w,h); };
+
+ /* ---- Carta ---- */
+ function carta(t,al){
+  const g=Math.max(30,Math.min(46,H*.05)), ox=W/2, oy=H/2, P=(p)=>[ox+p[0]*g,oy-p[1]*g], CO='#FF7F55', WH='#F6F1EB', INK='#1B1B1A', fs=tall?11.5:14;
+  t%=15;
+  /* the grid itself, always there */
+  c.fillStyle='rgba(246,241,235,.26)'; const nx=Math.ceil(W/2/g), ny=Math.ceil(H/2/g), d=2.4;
+  for(let i=-nx;i<=nx;i++) for(let j=-ny;j<=ny;j++) c.fillRect(ox+i*g-d/2,oy+j*g-d/2,d,d);
+  /* one route round all the tapes. tag: [node, label, value, format, start] */
+  const R=tall?[[-6,8],[-4,8],[-1,8],[0,7],[4,7],[4,-6],[0,-6],[-4,-6],[-4,8]]:[[-20,7],[-11,7],[-6,7],[-5,8],[1,8],[2,7],[8,7],[9,8],[15,8],[15,-7],[3,-7],[-3,-7],[-4,-6],[-15,-6],[-15,7],[-11,7]];
+  const TG=tall?[[1,'CAP TABLE'],[3,'FOUNDERS',70.6,v=>v.toFixed(1)+'%'],[6,'LPS',125000,v=>Math.round(v).toLocaleString('en-US')]]
+              :[[1,'CAP TABLE'],[3,'FOUNDERS',70.6,v=>v.toFixed(1)+'%'],[5,'INVESTORS',19.24,v=>'$'+v.toFixed(2)],[7,'SERIES A'],[10,'LPS',125000,v=>Math.round(v).toLocaleString('en-US')]];
+  const Q=R.map(P), L=[0]; for(let i=1;i<Q.length;i++) L.push(L[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]));
+  /* the node stops at every tag, so progress is a chain of eased hops */
+  const stops=[0,...TG.map(q=>q[0]),Q.length-1], hop=tall?.95:.8, pause=.18; let len=0, at=[]; let tt=.4;
+  for(let i=1;i<stops.length;i++){ const a=L[stops[i-1]], b=L[stops[i]], du=hop*Math.max(.75,Math.min(1.9,(b-a)/(g*9))); at.push(tt+du*.8); if(t>=tt) len=a+(b-a)*io(seg(t,tt,tt+du)); tt+=du+pause; }
+  const end=tt, fold=seg(t,9.1,9.9), tail=L[L.length-1]*io(seg(t,9.3,10.5));
+  /* connectors: dotted, trimmed at both ends */
+  c.strokeStyle=CO; c.lineWidth=1.3; c.setLineDash([2,3.5]); c.beginPath(); let hx=0,hy=0,on=false;
+  for(let i=1;i<Q.length;i++){ const a=Math.max(tail,L[i-1]), b=Math.min(len,L[i]); if(b<=a) { if(len<=L[i]) break; continue; } const s=L[i]-L[i-1], f=(k)=>[Q[i-1][0]+(Q[i][0]-Q[i-1][0])*k,Q[i-1][1]+(Q[i][1]-Q[i-1][1])*k], A=f((a-L[i-1])/s), B=f((b-L[i-1])/s); if(!on) c.moveTo(A[0],A[1]); on=true; c.lineTo(B[0],B[1]); hx=B[0]; hy=B[1]; }
+  c.stroke(); c.setLineDash([]);
+  /* corners the line has passed become small coral nodes */
+  for(let i=1;i<Q.length-1;i++) if(len>L[i]+1&&tail<L[i]&&!TG.some(q=>q[0]===i)) box(Q[i][0]-3,Q[i][1]-3,6,6,CO);
+  if(len>0&&t<end+.25&&tail===0){ const s=tall?12:16, k=1-seg(t,end,end+.25); box(hx-s*k/2,hy-s*k/2,s*k,s*k,WH); }
+  mono(fs); c.textBaseline='middle'; c.textAlign='left';
+  TG.forEach((q,i)=>{ const t0=at[i], u=t-t0; if(u<0||fold>=1) return; const [x,y]=Q[q[0]], h=fs*2, sq=h*back(seg(u,0,.3))*(1-seg(t,9.7,9.95)), lead=i===0;
+   const lw=h+c.measureText(q[1]).width+fs*.7, un=out(seg(u,.22,.95))*(1-io(seg(t,9.05,9.6))), w=sq+(lw-h)*un, col=lead?WH:mix2([246,241,235],[255,127,85],seg(u,.05,.4)), X=x-h/2, Y=y-sq/2;
+   if(q[2]!==undefined){ const vt=q[3](q[2]*out(seg(u,.7,2.1))), vw=c.measureText(q[3](q[2])).width+fs*1.3, vu=out(seg(u,.6,1.2))*(1-io(seg(t,9.0,9.35)));
+    c.save(); c.beginPath(); c.rect(X+w-1,Y,vw*vu+1,sq); c.clip(); box(X+w-1,Y,vw*vu+1,sq,WH); c.fillStyle=INK; c.fillText(vt,X+w+fs*.65,y+1); c.restore(); }
+   box(X+(h-sq)/2*(un<.02?1:0),Y,w,sq,col); const m=fs*.62*(sq/h); box(x-m/2,y-m/2,m,m,lead?INK:WH);
+   if(un>.02){ c.save(); c.beginPath(); c.rect(X,Y,w,sq); c.clip(); c.fillStyle=INK; c.fillText(q[1],X+h+(1-un)*fs*2,y+1); c.restore(); } });
+  /* finale: the coral dot field swells from below and passes through */
+  const sw=t-10.1; if(sw>0&&sw<4.7){ const gg=g/2, R0=H*(.2+.95*out(seg(sw,0,3.6))), amp=Math.min(io(seg(sw,0,.9)),1-io(seg(sw,1.7,4.6))), cy=H*1.02, mx=gg*.5; c.fillStyle=CO;
+   for(let x=ox%gg-gg;x<W+gg;x+=gg) for(let y=oy%gg;y<H+gg;y+=gg){ const dx=(x-ox)/(tall?1.1:1.55), dy=(y-cy)*1.05, r=Math.sqrt(dx*dx+dy*dy)/R0; if(r>1) continue; let s=mx*amp*Math.pow(1-r,.75)*(1-.55*r); if(y>H*(tall?.835:.84)) s*=.3; if(s>.45) c.fillRect(x-s/2,y-s/2,s,s); } }
+ }
+ const mix2=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
+
+ /* ---- Carta 360 ---- */
+ const ERR=['#REF!','#SUM!','#VALUE!','#N/A','#DIV/0!'], FIX=['$115.1M','70.6%','11.3%','$208M','4.7 yrs'];
+ const YAW=.70, PIT=.49, MV=mulM(rotX(PIT),rotY(YAW));
+ function rotX(a){ const s=Math.sin(a),k=Math.cos(a); return [1,0,0,0,k,-s,0,s,k]; } function rotY(a){ const s=Math.sin(a),k=Math.cos(a); return [k,0,s,0,1,0,-s,0,k]; } function rotZ(a){ const s=Math.sin(a),k=Math.cos(a); return [k,-s,0,s,k,0,0,0,1]; }
+ function mulM(a,b){ const r=[]; for(let i=0;i<3;i++) for(let j=0;j<3;j++) r.push(a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j]); return r; }
+ function sheet(t,al){
+  const INK='#171615', CO='#FF7043', k=tall?.8:Math.max(.85,Math.min(1.35,H/800)), cw=150*k, ch=54*k, dep=ch*1.05;
+  const loop=12.5, set=Math.floor(t/loop)%2; t%=loop;
+  /* sheet axes on screen: U along the row, V down the column, D out of the sheet. y is down */
+  const U=[MV[0],-MV[3]], V=[-MV[1],MV[4]], O=[W/2,H*(tall?.095:.07)];
+  const at=(x,y)=>[O[0]+U[0]*x+V[0]*y,O[1]+U[1]*x+V[1]*y];
+  const c0=-Math.ceil(W/2/(cw*U[0]))-2, c1=-c0+1, r1=Math.ceil((H+W*.5)/(ch*V[1]));
+  const cells=tall?(set?[[0,1],[1,2],[-1,12],[1,1]]:[[1,1],[0,1],[1,2],[0,13]]):(set?[[2,3],[3,4],[2,1],[4,5],[-5,1],[-3,12]]:[[3,4],[2,2],[4,6],[3,2],[-5,2],[1,12]]);
+  const cA=Math.floor(-W/2/(cw*U[0])+.35);
+  /* grid */
+  c.strokeStyle='rgba(23,22,21,.2)'; c.lineWidth=1; c.beginPath();
+  for(let i=c0;i<=c1;i++){ const a=at(i*cw,0), b=at(i*cw,r1*ch); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); }
+  for(let j=1;j<=r1;j++){ const a=at(c0*cw,j*ch), b=at(c1*cw,j*ch); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); } c.stroke();
+  const T0=i=>.5+i*.3, TP=i=>3+i*.42; /* error lights up, error is pulled */
+  /* header: the tab over a pulled column gives, then springs back, as in the film */
+  for(let i=c0;i<c1;i++){ let dip=0; cells.forEach((q,n)=>{ if(q[0]===i){ const u=t-TP(n); if(u>0&&u<1.6) dip=Math.max(dip,Math.sin(u*7)*Math.exp(-u*2.6)*ch*.42); } });
+   const a=at(i*cw,-ch+dip); c.setTransform(dp*U[0],dp*U[1],dp*V[0],dp*V[1],dp*a[0],dp*a[1]); box(0,0,cw-1.5,ch,INK); c.fillStyle='#F4EFE7'; mono(ch*.4); c.textAlign='center'; c.textBaseline='middle'; c.fillText(String.fromCharCode(65+((i-cA+26)%26)),cw/2,ch*.53); }
+  /* clean values that replace the errors */
+  mono(ch*.36); cells.forEach((q,n)=>{ const u=seg(t,TP(n)+.75,TP(n)+1.25)*(1-seg(t,loop-.9,loop-.2)); if(u<=0) return; const a=at(q[0]*cw,q[1]*ch); c.setTransform(dp*U[0],dp*U[1],dp*V[0],dp*V[1],dp*a[0],dp*a[1]); c.globalAlpha=al*u; c.fillStyle=INK; c.textAlign='center'; c.fillText(FIX[(n+set*2)%5],cw/2,ch*.54); });
+  c.globalAlpha=al; c.setTransform(dp,0,0,dp,0,0);
+  /* errors */
+  cells.map((q,n)=>n).sort((a,b)=>cells[a][1]-cells[b][1]).forEach(n=>{ const q=cells[n], u=t-T0(n); if(u<0) return; const f=t-TP(n), pull=f<0?0:back(seg(f,0,.5)), fall=Math.max(0,f-.55);
+   const a=at((q[0]+.5)*cw,(q[1]+.5)*ch), y=a[1]+H*1.15*fall*fall, x=a[0]+fall*(n%2?26:-34)*k; if(y>H+cw) return;
+   const sp=(n%2?1:-1), M=mulM(MV,mulM(rotZ(-fall*.95*sp),mulM(rotX(fall*(1.5+n*.22)),rotY(fall*.8*sp)))); 
+   block(x,y,M,cw-1.5,ch-1,dep*pull,ERR[(n+set*2)%5],u<.12?'#FFC2AC':CO,INK,ch*.38); });
+ }
+ function block(x,y,M,w,h,d,label,col,ink,fs){
+  /* box centred on its front face when flush, growing towards us */
+  const pr=(a,b,z)=>[x+M[0]*a-M[1]*b+M[2]*z, y-(M[3]*a-M[4]*b+M[5]*z)], w2=w/2,h2=h/2;
+  const F=[ {n:[0,0,1],o:[-w2,-h2,d],u:[1,0,0],v:[0,1,0],a:w,b:h,f:col,t:1},{n:[0,0,-1],o:[w2,-h2,0],u:[-1,0,0],v:[0,1,0],a:w,b:h,f:col},
+   {n:[-1,0,0],o:[-w2,-h2,0],u:[0,0,1],v:[0,1,0],a:d,b:h,f:'#FFFDF9'},{n:[1,0,0],o:[w2,-h2,d],u:[0,0,-1],v:[0,1,0],a:d,b:h,f:'#FFFDF9'},
+   {n:[0,-1,0],o:[-w2,-h2,0],u:[1,0,0],v:[0,0,1],a:w,b:d,f:ink},{n:[0,1,0],o:[-w2,h2,d],u:[1,0,0],v:[0,0,-1],a:w,b:d,f:ink} ];
+  for(const f of F){ if(f.a<.5||f.b<.5) continue; const nz=M[6]*f.n[0]-M[7]*f.n[1]+M[8]*f.n[2]; if(nz<=.001) continue;
+   const o=pr(...f.o), pu=pr(f.o[0]+f.u[0],f.o[1]+f.u[1],f.o[2]+f.u[2]), pv=pr(f.o[0]+f.v[0],f.o[1]+f.v[1],f.o[2]+f.v[2]);
+   c.setTransform(dp*(pu[0]-o[0]),dp*(pu[1]-o[1]),dp*(pv[0]-o[0]),dp*(pv[1]-o[1]),dp*o[0],dp*o[1]); box(0,0,f.a,f.b,f.f);
+   if(d>1){ c.strokeStyle=ink; c.lineWidth=1.4; c.lineJoin='round'; c.strokeRect(0,0,f.a,f.b); }
+   if(f.t){ c.fillStyle=ink; mono(fs); c.textAlign='center'; c.textBaseline='middle'; c.fillText(label,f.a/2,f.b*.54); } }
+  c.setTransform(dp,0,0,dp,0,0);
+ }
+
+ /* ---- Motion Archive ---- */
+ let WK=null, asked=false;
+ function motion(t,al){
+  if(!asked){ asked=true; fetch('media/motion/walk.json').then(r=>r.json()).then(j=>{ WK={w:j.w*2,h:j.h*2,f:j.f.map(p=>p.map(s=>new Path2D(s)))}; }).catch(()=>{}); }
+  const INK='#143230', CO='#F0532D', loop=13; t%=loop;
+  const y0=H*(tall?.80:.802), m=W*(tall?.07:.05), hh=H*(tall?.72:.755), s=WK?hh/WK.h:0, wf=WK?WK.w*s:0;
+  /* the walk: 28 drawings, 55 source frames, 21 source px of travel per frame */
+  const rate=9.2, step=42*(55/56)*2*s, sx=W/2-wf*.42+19*step, i0=Math.max(0,Math.floor((sx-W)/step)||0), i=i0+Math.max(0,Math.floor((t-.25)*rate)), X=k=>sx-k*step, gone=X(i)<-wf*1.15;
+  /* timeline: one tick per drawing, a year for every section of the archive */
+  c.strokeStyle=INK; c.lineWidth=1.5; c.beginPath(); c.moveTo(0,y0); c.lineTo(W,y0); c.stroke();
+  const n=10, sub=tall?4:12; c.lineWidth=1; c.beginPath(); for(let a=0;a<=n*sub;a++){ const x=m+(W-2*m)*a/(n*sub), L=a%sub?5:11; c.moveTo(x,y0); c.lineTo(x,y0+L); } c.stroke();
+  const px=gone?-1:X(i)+wf*.45; mono(tall?10.5:12.5); c.textAlign='center'; c.textBaseline='top';
+  for(let a=0;a<=n;a++){ if(tall&&a%2) continue; const x=m+(W-2*m)*a/n; c.fillStyle=INK; c.globalAlpha=al*(!gone&&Math.abs(x-px)<(W-2*m)/n*(tall?1:.5)?1:.62); c.fillText(2016+a,x,y0+15); }
+  c.globalAlpha=al; if(!WK) return;
+  const at=(k,x,fn)=>{ c.setTransform(dp*s,0,0,dp*s,dp*x,dp*(y0-hh+1)); fn(WK.f[k%28]); c.setTransform(dp,0,0,dp,0,0); };
+  /* key poses stay behind as onion skins, each pinned to a keyframe on the line */
+  const fade=1-io(seg(t,loop-2.6,loop-.5));
+  for(let k=5;k<=i;k+=7){ const x=X(k); if(x<-wf*1.05||x>W) continue; const age=(i-k)/rate, on=seg(age,.1,.35); if(on<=0) continue; const key=((k-5)/7)%2===0;
+   c.globalAlpha=al*fade*on*(key?.8:.55); c.fillStyle=key?CO:'#F4FBF8'; at(k,x,f=>c.fill(f[1],'evenodd'));
+   c.globalAlpha=al*fade*on; const dx=x+wf*.45, r=(key?6.5:4)*back(on); c.save(); c.translate(dx,y0); c.rotate(Math.PI/4); box(-r,-r,2*r,2*r,key?CO:INK); c.restore(); }
+  c.globalAlpha=al; if(!gone&&t>.25) at(i,X(i),f=>{ c.fillStyle='#FFFEFA'; c.fill(f[0],'evenodd'); c.fillStyle=INK; c.fill(f[1],'evenodd'); });
+ }
+
+ /* ---- The Data Minute ---- */
+ const hs=n=>{ const x=Math.sin(n*127.1+3.7)*43758.5453; return x-Math.floor(x); };
+ const say=(t,i)=>{ const f=t*7.5, a=Math.floor(f), k=f-a, q=k*k*(3-2*k); return hs(a*13.7+i*3.1)*(1-q)+hs((a+1)*13.7+i*3.1)*q; };
+ function podcast(t,al){
+  const CO='#FF7350', WH='#F5F2EE', IDLE='#2B2D2F', loop=12; t%=loop;
+  /* whose turn it is: host until 4.2, the ball swings over, guest until 10.2, it swings back */
+  const go=io(seg(t,4,5.5)), rt=io(seg(t,10,11.5)), pos=go-rt, vel=(io(seg(t+.06,4,5.5))-io(seg(t+.06,10,11.5)))-pos;
+  const talk=[Math.max(1-seg(t,3.7,4.3),seg(t,11.3,11.9)),seg(t,5.3,5.9)*(1-seg(t,9.7,10.3))];
+  /* voices: a level meter that is also a bar chart. it steps like the title's bars do */
+  const n=tall?7:14, pitch=W/(2*n), bw=pitch*.46, base=H*(tall?.8:.815), st=H*.022, top=[H*(tall?.60:.56)];
+  for(let sd=0;sd<2;sd++) for(let i=0;i<n;i++){ const x=sd?W/2+(i+.5)*pitch:W/2-(i+.5)*pitch, u=(i+.5)/n, env=.28+.72*Math.exp(-Math.pow((u-.5)/.3,2)), phrase=.55+.45*Math.sin(t*1.9+sd*2+Math.sin(t*.9)*1.4);
+   const lv=talk[sd]*Math.min(1,env*(.22+1.05*say(t,i+sd*40))*(.55+.55*phrase)), h=st*Math.max(1.2,Math.round(top[0]*lv/st)); box(x-bw/2,base-h,bw,h,talk[sd]>.02?(sd?CO:WH):IDLE); if(talk[sd]>0&&talk[sd]<1){ c.globalAlpha=al*(1-talk[sd]); box(x-bw/2,base-h,bw,h,IDLE); c.globalAlpha=al; } }
+  /* the arc from the opening title, hung between the two speakers */
+  const ax=W*(tall?.31:.33), y1=H*(tall?.105:.098), sag=H*(tall?.025:.034), R=(ax*ax+sag*sag)/(2*sag), cx=W/2, cy=y1+sag-R, am=Math.asin(ax/R), r=H*(tall?.026:.034);
+  c.strokeStyle=CO; c.lineWidth=1.6; c.beginPath(); c.arc(cx,cy,R,Math.PI/2-am*(tall?1.6:1.1),Math.PI/2+am*(tall?1.6:1.1)); c.stroke();
+  const an=am*(1-2*pos), bx=cx-R*Math.sin(an), side=pos>.5?1:0, tk=talk[side], bob=tk*say(t,90)*r*.28, by=cy+R*Math.cos(an)-bob;
+  /* the cover's dashed arcs: the voice leaving the speaker */
+  if(tk>.01) for(let q=0;q<4;q++){ const ph=(t*.42+q/4)%1, rr=r*(1.9+ph*(tall?5.5:9)); c.globalAlpha=al*tk*.95*Math.sin(Math.PI*Math.min(1,ph*1.05)); c.setLineDash([5,6]); c.strokeStyle=side?CO:WH; c.lineWidth=1.3; const dir=side?Math.PI*.82:Math.PI*.18; c.beginPath(); c.arc(bx,by,rr,dir-.62,dir+.62); c.stroke(); } c.setLineDash([]); c.globalAlpha=al;
+  /* ball and its flat coral shadow, which stretches with speed */
+  const sp=Math.min(1,Math.abs(vel)*13), tilt=an, dr=vel>=0?-1:1; c.save(); c.translate(bx,by); c.rotate(tilt); c.fillStyle='#E9603D'; c.beginPath(); c.ellipse(dr*r*(.35+1.5*sp),0,r*(1+.75*sp),r*(.96-.12*sp),0,0,TAU2); c.fill(); c.restore();
+  c.fillStyle='#FFFFFF'; c.beginPath(); c.arc(bx,by,r,0,TAU2); c.fill();
+ }
+
+ const DO={carta,'360':sheet,motion,podcast}, born={}; let frame=0;
+ const STILL={carta:7.6,'360':2.7,motion:3.4,podcast:2.2};
+ const one=(i,al,now)=>{ const id=PROJECTS[i].id, f=DO[id]; if(!f||al<.004) return; const b=born[id]; if(!b||frame-b.f>2) born[id]={t:now,f:frame}; else b.f=frame; c.save(); c.globalAlpha=al; f(RM?STILL[id]:now-born[id].t,al); c.restore(); used=true; };
+ return { draw(now,A,B,K,D){ frame++; if(used){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); used=false; } if(D>.995) return; c.setTransform(dp,0,0,dp,0,0); one(A,(1-K)*(1-D),now); if(B!==A) one(B,K*(1-D),now); }, at(id,t){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.setTransform(dp,0,0,dp,0,0); c.save(); DO[id](t,1); c.restore(); }, ready:()=>!!WK };
+})();
+/*BG2 end*/
 
 /* ---------- display type: wordmark behind the tapes, title behind the player ---------- */
 const wm=$('#wm'), wmS=[...wm.children]; let wmX=0, wmW=125;
@@ -1622,7 +1679,7 @@ function setEnv(){
  let A=a,B=b,K=ks;
  if(sel>=0){ if(sel===a) K=ks*(1-env.selK); else if(sel===b) K=ks+(1-ks)*env.selK; else { A=ks<.5?a:b; B=sel; K=env.selK; } }
  const near=K<.5?A:B, fgl=PROJECTS[near].fx.fg==='light'; if(fgl!==setEnv.fg){ setEnv.fg=fgl; document.body.classList.toggle('fg-light',fgl); }
- if(BG) BG.draw(RM?12:T,A,B,K,env.dark);
+ if(BG) BG.draw(RM?12:T,A,B,K,env.dark); if(BG2) BG2.draw(T,A,B,K,env.dark);
 }
 function tick(){
  requestAnimationFrame(tick);
