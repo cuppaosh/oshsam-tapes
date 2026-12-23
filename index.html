@@ -57,6 +57,8 @@ body.dark .top{color:var(--paper)}
 .band p{margin:0;font-weight:500;font-size:clamp(28px,4.6vw,76px);line-height:1.04;letter-spacing:-.05em;transition:opacity .45s;white-space:nowrap}
 .band br{display:none}
 body.seq .band p{opacity:0}
+body.seq .band{border-color:transparent}
+body.seq .top{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s linear .35s}
 .bg,.vig{top:var(--band,0px)}
 body .wm{display:none} /* the logo in the header says it now */
 /* about: the black band simply opens to fill the screen */
@@ -365,8 +367,8 @@ body.proj .back{opacity:1;pointer-events:auto;transform:none}
 
 <div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><canvas id="bg2"></canvas><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="wm" id="wm" aria-hidden="true"><span>Sam</span><span>Osh</span></div>
-<div class="pt" id="pt" aria-hidden="true"></div>
 <div class="band" id="band"><p>Brand, Motion, <br>Visual Systems, and AI</p></div>
+<div class="pt" id="pt" aria-hidden="true"></div>
 <canvas id="stage" tabindex="0" aria-label="Cassette carousel. Drag or use arrow keys to browse, Enter to play the centre tape."></canvas>
 <div class="vig"></div>
 <div class="loader" id="loader">Threading the tapes</div>
@@ -428,7 +430,7 @@ const PROJECTS = [
    {h:'My role',l:["Turning the system into templates,","illustration systems, motion storyboards,","mockups and production-ready asset libraries."]},
    {h:'Outcome',l:["A single source of truth","that reduced repetitive production work","and freed the creative team for higher-value initiatives."]}],
   team:[['Creative Director','Dave Breckon','Vision & creative'],['Brand Designer','Sam Osh','Systems design, illustration, templates & asset libraries'],['Brand Designer','Darby Nelson','Implementation & documentation']]},
- {id:'summit', title:'Creative Summit', short:'Summit', sub:'New York, event identity',
+ {id:'summit', title:'Creative Summit', short:'Creative Summit', sub:'New York, event identity',
   category:'Event Identity', role:'Visual Design, Illustration, Print Design', duration:'',
   url:'', motif:'campaign',
   env:'#D9DFEF', fx:{s:0,fg:'light',c:['#0B36A0','#0F43BC','#F4651E','#F3EADB']}, grad:['#9DB6F2','#F5C518','#F3EADB'], paper:'#F5C518', ink:'#141414', a:'#1141B5', b:'#F3EADB', c:'#EF3E23',
@@ -455,7 +457,7 @@ const PROJECTS = [
  {id:'padel', title:'Padel Haus', short:'Padel Haus', sub:'Brand Identity',
   category:'Brand Identity', role:'Brand Strategy, Art Direction, Visual Identity', duration:'2 weeks',
   url:'https://www.oshsam.com/work/padelhaus', motif:'court',
-  env:'#D4E6D1', fx:{s:2,fg:'light',c:['#0F3B27','#1D6A44','#BDF27F','#F6F8E6']}, grad:['#C6FD94','#93CFAD','#F6F1E4'], paper:'#F6F1E4', ink:'#1E5B37', a:'#1E5B37', b:'#C6FD94', c:'#111111',
+  env:'#D4E6D1', fx:{s:0,fg:'light',c:['#1B5A35','#3C9A5C','#BDF27F','#F6F8E6']}, grad:['#C6FD94','#93CFAD','#F6F1E4'], paper:'#F6F1E4', ink:'#1E5B37', a:'#1E5B37', b:'#C6FD94', c:'#111111',
   pal:['#1F7A4D','#F2EDE0','#D9F26B','#0F3D2A','#E9B44C'],
   images:['VzeGBNV62Xhvk1LUo4tF2l6Zb0.png','i9S6enthMUGAmwTzI6GWG3XN7I.png','xNYo7THwCN8Xz7Uw5F4s3bNlRrA.png','rvxeyChMcGitCS72yt8eeu4cwc.png','jIqYTrBulH2ekFC7gG1pvi5ud0.png'],
   blocks:[{t:'wide',src:['media/padel/padel-04.webp']},{t:'pair',src:['media/padel/padel-00.webp','media/padel/padel-02.webp']},{t:'wide',src:['media/padel/padel-05.webp']},
@@ -1257,6 +1259,7 @@ const env={dark:0, selK:0};
 const envRGB=PROJECTS.map(p=>hexRGB(p.env)), gradRGB=PROJECTS.map(p=>(p.grad||[p.env,p.env,p.env]).map(hexRGB)), lastCss={};
 const wrapX = i => ((i*S - offset) % TOTAL + TOTAL*1.5) % TOTAL - TOTAL/2;
 const centerIdx = () => ((Math.round(offset/S)%N)+N)%N;
+const PART={carta:2.6,'360':4.2,podcast:2.2}, PIDX=Object.fromEntries(PROJECTS.map((p,i)=>[p.id,i]));
 let shownIdx=-1;
 function updateNow(force){
  const i=centerIdx(); if(i===shownIdx && !force) return; shownIdx=i; const p=PROJECTS[i], el=$('#now');
@@ -1275,9 +1278,11 @@ function updateCarousel(dt,t,now){
   sv += (target-sv)*(1-Math.exp(-6*dt));
   updateNow();
  } else sv*=Math.exp(-4*dt);
+ /* on wide screens the neighbours step aside for the scenes that need the room */
+ let part=0; if(camera.aspect>=.8) for(const id in PART){ const k=Math.max(0,1-Math.abs(wrapX(PIDX[id]))/S); part+=PART[id]*k*k*(3-2*k); }
  H.forEach((h,i)=>{
   if(i===sel) return;
-  const x=wrapX(i), c=Math.max(0,1-Math.abs(x)/S), cs=c*c*(3-2*c);
+  const x0=wrapX(i), x=x0+Math.sign(x0)*Math.min(1,Math.abs(x0)/S)*part, c=Math.max(0,1-Math.abs(x)/S), cs=c*c*(3-2*c);
   h.bobAmp=Math.min(1,h.bobAmp+dt*.7);
   const push=(x>=0?1:-1)*h.away*36, k=RM?.15:1;
   h.root.position.set(x+push, .25+Math.sin(t*h.bobF+h.bobP)*.24*h.bobAmp*k, -x*x*.011+cs*1.5);
@@ -1375,7 +1380,7 @@ function select(i){
  tl.to(PL.door.rotation,{x:0,duration:.15,ease:'power4.in'},T0+1.57);
  tl.call(()=>{ sfx.clack(); document.body.classList.add('dark'); showTitle(i); },null,T0+1.72);
  tl.to(PL.g.position,{y:PY-.06,duration:.05,yoyo:true,repeat:1},T0+1.72);
- tl.to(env,{dark:1,duration:.6,ease:'power2.out'},T0+1.6);
+ tl.to(env,{dark:1,duration:.75,ease:'power1.inOut'},.05);
  tl.call(()=>sfx.key(),null,T0+1.82);
  tl.to(PL.keys.play.position,{y:PL.keys.play.userData.y-.2,duration:.08,ease:'power2.out'},T0+1.82);
  tl.call(()=>{ reelsOn=true; PL.led.material.emissiveIntensity=4; },null,T0+1.9);
@@ -1605,9 +1610,9 @@ const BG=(()=>{
 })();
 /*BG2*/
 /* Drawn scenes: each one follows the artwork or motion of its own project.
-   carta   a coral panel opens behind the tape, its connectors run out and open into tags (carta.com hero), then it breaks into brand dots
+   carta   the gradient quarter-circles from the brand system turn behind the tape, connectors run out and open into tags (carta.com hero)
    summit  poster 02, the wide eye, looking around
-   360     the newsstand: black, fine white grid, small coral error cells that lift out as blocks and drop away
+   360     the newsstand sheet as an isometric block, A to F: coral errors light up at random, are pulled out and drop away, endlessly
    motion  the surfer walk cycle with onion skins
    podcast the episode thumbnails: title, coral label with handles, line diagram */
 const BG2=(()=>{
@@ -1621,60 +1626,64 @@ const BG2=(()=>{
 
 /* ---- Carta ---- */
  function carta(t,al){
-  /* the tape is the system: a coral panel opens behind it, then its lines run out and open into tags */
+  /* the brand system at work: its shapes turn behind the tape while the connectors run out and open into tags */
   const g=H*.05, ox=W/2, oy=H*(tall?.485:.5), CO='#FF7F55', WH='#F6F1EB', INK='#1B1B1A', fs=tall?11.5:14, X=i=>ox+i*g, Y=j=>oy-j*g; t%=14;
   c.fillStyle='rgba(246,241,235,.24)'; const nx=Math.ceil(W/2/g), ny=Math.ceil(H/2/g)+1, d=2.4;
   for(let i=-nx;i<=nx;i++) for(let j=-ny;j<=ny;j++) c.fillRect(X(i)-d/2,Y(j)-d/2,d,d);
-  const PW=tall?5:6, PH=7, PB=tall?6.1:7, w=PW*out(seg(t,.35,1.15)), hk=Math.max(.03,out(seg(t,.75,1.7))), h=PH*hk, hb=PB*hk, fo=t-9.6;
-  /* panel: whole at first; on the way out it breaks up into the brand's dots, centre first */
-  if(fo<0) box(X(-w),Y(h),2*w*g,(h+hb)*g,CO);
-  else { c.fillStyle=CO; const q=g/2; for(let i=0;i<PW*4;i++) for(let j=0;j<Math.round((PH+PB)*2);j++){ const x=X(-PW)+(i+.5)*q, y=Y(PH)+(j+.5)*q, r=Math.hypot((x-ox)/(PW*g),(y-oy)/(PH*g)); const k=1-io(seg(fo,.1+(1.4-r)*.9,1.5+(1.4-r)*.9)); if(k>.02){ const z=q*k+(k>.98?.6:0); c.fillRect(x-z/2,y-z/2,z,z); } } }
-  /* handles sit on its corners, the way a selected frame does */
-  const hs=(tall?8:10)*back(seg(t,1.5,1.85))*(1-seg(t,9.7,10)); if(hs>.4) for(const a of [-1,1]) for(const b of [-1,1]){ box(X(a*w)-hs/2,Y(b>0?h:-hb)-hs/2,hs,hs,WH); }
+  /* middle: the system's gradient quarter-circles, coral and grey, turning on their own corners into new marks */
+  const PW=tall?4.7:6, S0=(tall?4.3:7.4)*g, rows=tall?3:2, my=oy-(tall?g*.62:0), TOP=(oy-my+rows*S0/2)/g, turns=[2.6,4.2,5.8,7.4,9];
+  const START=tall?[2,3,1,0,2,3]:[2,3,1,0], PROG=tall?[[2,0,1,0,1],[0,2,1,2,-1],[1,2,-2,1,2],[2,0,1,-1,2],[0,1,2,1,0],[1,-1,0,2,2]]:[[2,0,1,2,-1],[0,2,1,0,1],[0,2,-1,0,3],[2,0,1,-2,-1]];
+  for(let q=0;q<rows*2;q++){ const cxq=ox+(q%2?.5:-.5)*S0, cyq=my+(Math.floor(q/2)-(rows-1)/2)*S0, inn=out(seg(t,.2+q*.12,1.1+q*.12)), ou=1-io(seg(t,11.6+q*.08,12.4+q*.08)), sc=inn*ou; if(sc<.004) continue;
+   let an=START[q]; turns.forEach((tt,n)=>{ an+=PROG[q][n]*io(seg(t,tt+q*.07,tt+.85+q*.07)); });
+   const h=S0/2, dk=(q%2)!==(Math.floor(q/2)%2); c.save(); c.translate(cxq,cyq); c.rotate(an*Math.PI/2); let f; const st=dk?['#2C3233','#596061','#E9E8E4']:['#FF6B3D','#FF9C7C','#FFF1EA'];
+   if(c.createConicGradient){ f=c.createConicGradient(0,-h,-h); f.addColorStop(0,st[0]); f.addColorStop(.11,st[1]); f.addColorStop(.25,st[2]); f.addColorStop(.2501,st[0]); } else { f=c.createLinearGradient(h,-h,-h,h); st.forEach((v,n)=>f.addColorStop(n/2,v)); }
+   c.fillStyle=f; c.beginPath(); c.moveTo(-h,-h); c.arc(-h,-h,S0*sc,0,Math.PI/2); c.closePath(); c.fill(); c.restore(); }
+  /* handles mark the grid the pieces turn on */
+  const hs=(tall?7:9)*back(seg(t,1.3,1.65))*(1-seg(t,11.4,11.8)); if(hs>.4) for(let a=-1;a<=1;a++) for(let b=0;b<=rows;b++) if(tall||b<rows||a>=0) box(ox+a*S0-hs/2,my+(b-rows/2)*S0-hs/2,hs,hs,(a+b)%2?WH:CO);
   /* branches: [points], [node, label, value, format] */
   const pc=v=>v.toFixed(1)+'%', us=v=>'$'+v.toFixed(2), th=v=>Math.round(v).toLocaleString('en-US');
-  const BR=tall?[[[[0,PH],[0,8],[-5,8]],[[2,'CAP TABLE']],1.7],[[[0,8],[1,8]],[[1,'FOUNDERS',70.6,pc]],2.5]]
-   :[[[[-PW,6],[-8,6],[-9,7],[-12,7],[-14,7],[-15,8],[-18,8]],[[3,'FOUNDERS',70.6,pc],[6,'CAP TABLE']],1.7],
-     [[[PW,6],[8,6],[9,7],[15,7],[16,6],[24,6]],[[2,'INVESTORS',19.24,us],[4,'SERIES A']],2.0],
-     [[[PW,-6],[8,-6],[14,-6],[15,-5],[24,-5]],[[1,'LPS',125000,th]],2.4]];
+  const BR=tall?[[[[0,TOP],[0,8.1],[-5,8.1]],[[2,'CAP TABLE']],1.7],[[[0,8.1],[1,8.1]],[[1,'FOUNDERS',70.6,pc]],2.5]]
+   :[[[[-7.4,6],[-8,6],[-9,7],[-12,7],[-14,7],[-15,8],[-18,8]],[[3,'FOUNDERS',70.6,pc],[6,'CAP TABLE']],1.7],
+     [[[7.4,6],[8,6],[9,7],[15,7],[16,6],[24,6]],[[2,'INVESTORS',19.24,us],[4,'SERIES A']],2.0],
+     [[[7.4,-6],[8,-6],[14,-6],[15,-5],[24,-5]],[[1,'LPS',125000,th]],2.4]];
   mono(fs); c.textBaseline='middle'; c.textAlign='left'; const TGS=[];
   BR.forEach(([pts,tg,t0])=>{ const Q=pts.map(q=>[X(q[0]),Y(q[1])]), L=[0]; for(let i=1;i<Q.length;i++) L.push(L[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]));
-   const du=Math.max(.7,L[L.length-1]/(g*7)), head=L[L.length-1]*io(seg(t,t0,t0+du)), tail=L[L.length-1]*io(seg(t,9.5,10.6)); if(head<=0||tail>=head) return;
+   const du=Math.max(.7,L[L.length-1]/(g*7)), head=L[L.length-1]*io(seg(t,t0,t0+du)), tail=L[L.length-1]*io(seg(t,11,12)); if(head<=0||tail>=head) return;
    c.strokeStyle=CO; c.lineWidth=1.3; c.setLineDash([2,3.5]); c.beginPath(); let on=0, hx=Q[0][0], hy=Q[0][1];
    for(let i=1;i<Q.length;i++){ const a=Math.max(tail,L[i-1]), b=Math.min(head,L[i]); if(b<=a) continue; const l=L[i]-L[i-1], f=k=>[Q[i-1][0]+(Q[i][0]-Q[i-1][0])*k,Q[i-1][1]+(Q[i][1]-Q[i-1][1])*k], A=f((a-L[i-1])/l), B=f((b-L[i-1])/l); if(!on) c.moveTo(A[0],A[1]); on=1; c.lineTo(B[0],B[1]); hx=B[0]; hy=B[1]; }
    c.stroke(); c.setLineDash([]); if(head<L[L.length-1]) box(hx-5,hy-5,10,10,WH);
    tg.forEach(q=>{ let k=0; const f=L[q[0]]/L[L.length-1]; while(io(k)<f&&k<1) k+=.01; TGS.push([q,Q[q[0]],t0+du*k]); }); });
-  TGS.forEach(([q,[x,y],t0])=>{ const u=t-t0; if(u<0||t>10.2) return; const hh=fs*2, lead=q[1]==='CAP TABLE', sq=hh*back(seg(u,0,.3))*(1-seg(t,9.9,10.15)), lw=hh+c.measureText(q[1]).width+fs*.7, un=out(seg(u,.2,.9))*(1-io(seg(t,9.3,9.8))), ww=sq+(lw-hh)*un, col=lead?WH:mix2([246,241,235],[255,127,85],seg(u,.05,.4)), L0=x-hh/2, T0=y-sq/2;
-   if(q[2]!==undefined){ const vt=q[3](q[2]*out(seg(u,.6,2))), vw=c.measureText(q[3](q[2])).width+fs*1.3, vu=out(seg(u,.5,1.1))*(1-io(seg(t,9.2,9.55))); c.save(); c.beginPath(); c.rect(L0+ww-1,T0,vw*vu+1,sq); c.clip(); box(L0+ww-1,T0,vw*vu+1,sq,WH); c.fillStyle=INK; c.fillText(vt,L0+ww+fs*.65,y+1); c.restore(); }
+  TGS.forEach(([q,[x,y],t0])=>{ const u=t-t0; if(u<0||t>11.8) return; const hh=fs*2, lead=q[1]==='CAP TABLE', sq=hh*back(seg(u,0,.3))*(1-seg(t,11.5,11.75)), lw=hh+c.measureText(q[1]).width+fs*.7, un=out(seg(u,.2,.9))*(1-io(seg(t,10.9,11.4))), ww=sq+(lw-hh)*un, col=lead?WH:mix2([246,241,235],[255,127,85],seg(u,.05,.4)), L0=x-hh/2, T0=y-sq/2;
+   if(q[2]!==undefined){ const vt=q[3](q[2]*out(seg(u,.6,2))), vw=c.measureText(q[3](q[2])).width+fs*1.3, vu=out(seg(u,.5,1.1))*(1-io(seg(t,10.8,11.15))); c.save(); c.beginPath(); c.rect(L0+ww-1,T0,vw*vu+1,sq); c.clip(); box(L0+ww-1,T0,vw*vu+1,sq,WH); c.fillStyle=INK; c.fillText(vt,L0+ww+fs*.65,y+1); c.restore(); }
    box(L0,T0,ww,sq,col); const m=fs*.62*(sq/hh); box(x-m/2,y-m/2,m,m,lead?INK:WH); if(un>.02){ c.save(); c.beginPath(); c.rect(L0,T0,ww,sq); c.clip(); c.fillStyle=INK; c.fillText(q[1],L0+hh+(1-un)*fs*2,y+1); c.restore(); } });
  }
  const mix2=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
 
  /* ---- Carta 360 ---- */
  const ERR=['#REF!','#SUM!','#VALUE!','#N/A','#DIV/0!'], FIX=['$115.1M','70.6%','11.3%','$208M','4.7 yrs'];
- const YAW=.70, PIT=.49, MV=mulM(rotX(PIT),rotY(YAW));
+ const YAW=Math.PI/4, PIT=.6155, MV=mulM(rotX(PIT),rotY(YAW));
  function rotX(a){ const s=Math.sin(a),k=Math.cos(a); return [1,0,0,0,k,-s,0,s,k]; } function rotY(a){ const s=Math.sin(a),k=Math.cos(a); return [k,0,s,0,1,0,-s,0,k]; } function rotZ(a){ const s=Math.sin(a),k=Math.cos(a); return [k,-s,0,s,k,0,0,0,1]; }
  function mulM(a,b){ const r=[]; for(let i=0;i<3;i++) for(let j=0;j<3;j++) r.push(a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j]); return r; }
-function sheet(t,al){
-  const BK='#0B0B0B', WH='#F4F1EC', CO='#FF7043', k=tall?.5:Math.max(.5,Math.min(.72,H/1080)), cw=150*k, ch=62*k, dep=ch*.9, loop=11; const set=Math.floor(t/loop)%2; t%=loop;
-  const U=[MV[0],-MV[3]], V=[-MV[1],MV[4]], O=[W*(tall?.3:.28),H*(tall?.235:.29)], at=(x,y)=>[O[0]+U[0]*x+V[0]*y,O[1]+U[1]*x+V[1]*y], cell=(x,y)=>{ const D=U[0]*V[1]-U[1]*V[0], a=x-O[0], b=y-O[1]; return [Math.floor((a*V[1]-b*V[0])/D/cw),Math.floor((b*U[0]-a*U[1])/D/ch)]; };
-  const skew=(i,j,dy)=>{ const a=at(i*cw,j*ch+(dy||0)); c.setTransform(dp*U[0],dp*U[1],dp*V[0],dp*V[1],dp*a[0],dp*a[1]); }, flat=()=>c.setTransform(dp,0,0,dp,0,0);
-  const c0=-Math.ceil(O[0]/(cw*U[0]))-1, c1=Math.ceil((W-O[0])/(cw*U[0]))+1, r1=Math.ceil((H+W*Math.abs(U[1]/U[0]))/(ch*V[1]))+1;
-  /* the sheet draws itself in, then stays put */
-  const dr=RM?1:out(seg(t,0,1.4)), fr=t>loop-.01?1:1; c.strokeStyle='rgba(244,241,236,.24)'; c.lineWidth=1; c.beginPath();
-  for(let i=c0;i<=c1;i++){ const a=at(i*cw,0), b=at(i*cw,r1*ch); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); } for(let j=1;j<=r1;j++){ const a=at(c0*cw,j*ch), b=at(c1*cw,j*ch); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); } c.stroke();
-  /* targets are places on screen left free by the tapes */
-  const TX=tall?(set?[[.2,.2],[.62,.13],[.9,.09],[.4,.17]]:[[.12,.22],[.5,.16],[.82,.12],[.3,.24]]):(set?[[.13,.52],[.27,.33],[.42,.17],[.6,.19],[.735,.1],[.9,.17],[.335,.6],[.665,.42]]:[[.06,.4],[.2,.41],[.345,.3],[.5,.14],[.655,.13],[.8,.2],[.94,.08],[.665,.66]]);
-  const used={}, cells=TX.map(q=>cell(q[0]*W,q[1]*H)).map(q=>[q[0],Math.max(0,q[1])]).filter(q=>{ const z=q.join(); return used[z]?0:used[z]=1; });
-  const T0=i=>.4+i*.22, TP=i=>2.7+i*.5;
-  for(let i=c0;i<c1;i++){ let dip=0; cells.forEach((q,n)=>{ if(q[0]===i){ const u=t-TP(n); if(u>0&&u<1.6) dip=Math.max(dip,Math.sin(u*7)*Math.exp(-u*2.8)*ch*.3); } });
-   skew(i,-1,dip); box(1,0,cw-2,ch,WH); c.fillStyle=BK; mono(ch*.4); c.textAlign='center'; c.textBaseline='middle'; c.fillText(String.fromCharCode(65+((i-c0)%26)),cw/2,ch*.53); }
-  mono(ch*.36); cells.forEach((q,n)=>{ const u=seg(t,TP(n)+.6,TP(n)+1.1)*(1-seg(t,loop-.9,loop-.2)); if(u<=0) return; skew(q[0],q[1]); c.globalAlpha=al*u*.85; c.fillStyle=WH; c.fillText(FIX[(n+set*2)%5],cw/2,ch*.54); });
-  c.globalAlpha=al; flat();
-  cells.map((q,n)=>n).sort((a,b)=>cells[a][1]-cells[b][1]).forEach(n=>{ const q=cells[n], u=t-T0(n); if(u<0) return; const f=t-TP(n), pull=f<0?0:back(seg(f,0,.45)), fall=Math.max(0,f-.7), a=at((q[0]+.5)*cw,(q[1]+.5)*ch), y=a[1]+H*1.05*fall*fall, x=a[0]+fall*(n%2?22:-26)*k; if(y>H+cw) return; const sp=n%2?1:-1;
-   block(x,y,mulM(MV,mulM(rotZ(-fall*.9*sp),mulM(rotX(fall*(1.3+(n%3)*.25)),rotY(fall*.7*sp)))),cw-1,ch-1,dep*pull,ERR[(n+set*2)%5],u<.12?'#FFC2AC':CO,BK,ch*.4); });
+ function sheet(t,al){
+  /* the newsstand sheet: an isometric block, columns A to F, white lettered edge in front of a black top. errors light up anywhere on it, get pulled, drop away */
+  const BK='#0B0B0B', WH='#F7F4EE', CO='#F58A66', LN='rgba(247,244,238,.62)', NC=6, NR=tall?8:9, q=tall?W*.205:H*.225, cw=q, ch=q*.52, dep=q*.55;
+  const U=[MV[0],-MV[3]], V=[-MV[1],MV[4]], Z=[MV[2],-MV[5]], tw=(NC*cw+dep)*U[0], O=[W/2-tw/2+dep*Z[0]+(tall?0:H*.04),0]; O[1]=(tall?H*.075:H*.045)+dep*Z[1]-NC*cw*U[1]; /* front, top-left corner */
+  const at=(x,y,z)=>[O[0]+U[0]*x+V[0]*y+Z[0]*(z||0),O[1]+U[1]*x+V[1]*y+Z[1]*(z||0)], ln=(...p)=>{ p.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1])); };
+  const skew=(x,y,z)=>{ const a=at(x,y,z); c.setTransform(dp*U[0],dp*U[1],dp*V[0],dp*V[1],dp*a[0],dp*a[1]); }, flat=()=>c.setTransform(dp,0,0,dp,0,0);
+  const X1=NC*cw, Y1=NR*ch; c.fillStyle=BK; c.beginPath(); ln(at(0,0),at(X1,0),at(X1,Y1),at(0,Y1)); c.fill(); c.beginPath(); ln(at(0,0),at(X1,0),at(X1,0,-dep),at(0,0,-dep)); c.fill(); c.beginPath(); ln(at(0,0),at(0,Y1),at(0,Y1,-dep),at(0,0,-dep)); c.fill();
+  c.strokeStyle=LN; c.lineWidth=tall?1:1.25; c.lineJoin='round'; c.beginPath(); for(let i=0;i<=NC;i++){ ln(at(i*cw,0),at(i*cw,Y1)); ln(at(i*cw,0),at(i*cw,0,-dep)); } for(let j=1;j<=NR;j++) ln(at(0,j*ch),at(X1,j*ch)); ln(at(0,0,-dep),at(X1,0,-dep)); ln(at(0,0,-dep),at(0,Y1,-dep),at(0,Y1)); c.stroke();
+  /* which cells can be seen past the tapes */
+  const u=H*.56/10*(tall?1.04:1), seen=[]; for(let j=1;j<NR;j++) for(let i=0;i<NC;i++){ const p=at((i+.5)*cw,(j+.5)*ch,dep*.5), dx=Math.abs(p[0]-W/2), dy=p[1]-H/2; if(p[1]>H*(tall?.8:.84)||(!tall&&p[0]<W*.3&&p[1]>H*.74)) continue; if(dx<(tall?W*.27:u*3.7)&&Math.abs(dy)<(tall?H*.27:u*5.6)) continue; if(!tall&&dx>u*9.6) continue; seen.push([i,j]); }
+  const NS=Math.min(tall?4:6,seen.length), PD=5.4, act=[]; const pull={};
+  for(let n=0;n<NS;n++){ const tt=t+n*PD/NS+(RM?1.5:0), cyc=Math.floor(tt/PD), k=tt%PD, pool=seen.filter((_,i)=>i%NS===n); if(!pool.length) continue; const pickC=z=>{ let i=Math.floor(hs(z*7.3+n*19.1)*pool.length)%pool.length; const pr=Math.floor(hs((z-1)*7.3+n*19.1)*pool.length)%pool.length; if(i===pr&&pool.length>1) i=(i+1)%pool.length; return pool[i]; }; const q0=pickC(cyc); act.push({q:q0,k,e:Math.floor(hs(cyc*3.7+n*5.9)*5)}); }
+  /* header: front edge, each letter gives a little when its column is pulled */
+  for(let i=0;i<NC;i++){ let dz=0; act.forEach(a=>{ if(a.q[0]===i){ const f=a.k-1.7; if(f>0&&f<1.4) dz=Math.max(dz,Math.sin(f*8)*Math.exp(-f*3)*dep*.35); } }); skew(i*cw,0,dz); box(.5,0,cw-1,ch,WH); c.strokeStyle=BK; c.lineWidth=1; c.strokeRect(.5,0,cw-1,ch); c.fillStyle=BK; c.font=`500 ${ch*.52}px Inter,Archivo,sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.fillText('ABCDEF'[i],cw/2,ch*.54); } flat();
+  act.forEach(a=>{ const f=a.k-1.7, v=seg(f,1.5,2)*(1-seg(a.k,PD-.5,PD)); if(v<=0) return; skew(a.q[0]*cw,a.q[1]*ch,0); c.globalAlpha=al*v; c.fillStyle=WH; c.font=`500 ${ch*.36}px Inter,Archivo,sans-serif`; c.fillText(FIX[a.e],cw/2,ch*.54); c.globalAlpha=al; flat(); });
+  act.sort((a,b)=>(a.q[0]-a.q[1])-(b.q[0]-b.q[1])).reverse().forEach(a=>{ const [i,j]=a.q, k=a.k, f=k-1.7, fall=Math.max(0,f-1.35), out_=f<0?0:back(seg(f,0,.5));
+   const p=at((i+.5)*cw,(j+.5)*ch,dep*.9*fall*2), x=p[0], y=p[1]+H*1.1*fall*fall; if(y>H+cw) return; const on=seg(k,0,.22); if(on<=0) return; const s1=hs(i*3+j)<.5?1:-1; c.globalAlpha=al*on;
+   block(x,y,mulM(MV,mulM(rotZ(-fall*.8*s1),mulM(rotX(fall*1.5),rotY(fall*.6*s1)))),cw,ch,dep*out_,ERR[a.e],k<.3?'#FFD2C2':CO,BK,ch*.4); c.globalAlpha=al; });
  }
-  function block(x,y,M,w,h,d,label,col,ink,fs){
+ function block(x,y,M,w,h,d,label,col,ink,fs){
   /* box centred on its front face when flush, growing towards us */
   const pr=(a,b,z)=>[x+M[0]*a-M[1]*b+M[2]*z, y-(M[3]*a-M[4]*b+M[5]*z)], w2=w/2,h2=h/2;
   const F=[ {n:[0,0,1],o:[-w2,-h2,d],u:[1,0,0],v:[0,1,0],a:w,b:h,f:col,t:1},{n:[0,0,-1],o:[w2,-h2,0],u:[-1,0,0],v:[0,1,0],a:w,b:h,f:col},
@@ -1683,8 +1692,8 @@ function sheet(t,al){
   for(const f of F){ if(f.a<.5||f.b<.5) continue; const nz=M[6]*f.n[0]-M[7]*f.n[1]+M[8]*f.n[2]; if(nz<=.001) continue;
    const o=pr(...f.o), pu=pr(f.o[0]+f.u[0],f.o[1]+f.u[1],f.o[2]+f.u[2]), pv=pr(f.o[0]+f.v[0],f.o[1]+f.v[1],f.o[2]+f.v[2]);
    c.setTransform(dp*(pu[0]-o[0]),dp*(pu[1]-o[1]),dp*(pv[0]-o[0]),dp*(pv[1]-o[1]),dp*o[0],dp*o[1]); box(0,0,f.a,f.b,f.f);
-   if(d>1){ c.strokeStyle=ink; c.lineWidth=1.4; c.lineJoin='round'; c.strokeRect(0,0,f.a,f.b); }
-   if(f.t){ c.fillStyle=ink; mono(fs); c.textAlign='center'; c.textBaseline='middle'; c.fillText(label,f.a/2,f.b*.54); } }
+   if(d>1){ c.strokeStyle=f.f===ink?'#F7F4EE':ink; c.lineWidth=1.2; c.lineJoin='round'; c.strokeRect(0,0,f.a,f.b); }
+   if(f.t){ c.fillStyle=ink; c.font=`500 ${fs}px Inter,Archivo,sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(label,f.a/2,f.b*.54); } }
   c.setTransform(dp,0,0,dp,0,0);
  }
 
@@ -1708,6 +1717,7 @@ function sheet(t,al){
 
  /* ---- The Data Minute ---- */
 /* the show's own episode thumbnails: thin capitals, one phrase in a coral label with handles, a line diagram underneath */
+ const hs=n=>{ const x=Math.sin(n*127.1+3.7)*43758.5453; return x-Math.floor(x); };
  const EPS=[['THE FUTURE OF','VC-BACKED FINTECH'],['THE','AI-FIRST VC'],['HOW PE FUNDS REALLY','GET STARTED'],['THE','AUTOMATED VC'],['AI, LPS, AND THE','NEW ERA OF VENTURE']];
  function podcast(t,al){
   const CO='#FF7350', WH='#F5F2EE', BK='#131415', D=5.2, n=Math.floor(t/D)%EPS.length, u=t%D, [A,B]=EPS[n], cx=W/2, cy=H*(tall?.485:.5), end=1-io(seg(u,D-.55,D-.05));
@@ -1773,6 +1783,69 @@ function showTitle(i){
  requestAnimationFrame(()=>requestAnimationFrame(()=>pt.classList.add('on')));
 }
 
+/*P3*/
+/* A real padel racket and ball, modelled and lit in the same 3D scene as the tapes. Proportions follow the real thing: 45.5 cm long, 26 cm head, 6.5 cm ball */
+const P3=(()=>{
+ const pi=PROJECTS.findIndex(p=>p.id==='padel'); if(pi<0) return null; let G=null, W0=-1;
+ const cvs=(w,h,f,rep)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; f(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.anisotropy=ANISO; if(rep){ t.wrapS=t.wrapT=THREE.RepeatWrapping; } return t; };
+ const srgb=t=>{ t.encoding=THREE.sRGBEncoding; return t; };
+ function build(){
+  const root=new THREE.Group(), rk=new THREE.Group(), R=rng(77);
+  /* ---- racket ---- */
+  const head=(k,oy)=>{ const s=new THREE.Shape(), X=x=>x*k, Y=y=>(y-3)*k+3+(oy||0); s.moveTo(X(-.72),Y(-3.5)); s.bezierCurveTo(X(-1.3),Y(-2.5),X(-4.5),Y(-1.3),X(-4.55),Y(3)); s.bezierCurveTo(X(-4.6),Y(6.3),X(-2.5),Y(8),0,Y(8)); s.bezierCurveTo(X(2.5),Y(8),X(4.6),Y(6.3),X(4.55),Y(3)); s.bezierCurveTo(X(4.5),Y(-1.3),X(1.3),Y(-2.5),X(.72),Y(-3.5)); s.closePath(); return s; };
+  const throat=()=>{ const p=new THREE.Path(); p.moveTo(0,-2.75); p.bezierCurveTo(.35,-2.5,1.3,-1.5,1.45,-1.15); p.bezierCurveTo(1.5,-.85,.6,-.72,0,-.72); p.bezierCurveTo(-.6,-.72,-1.5,-.85,-1.45,-1.15); p.bezierCurveTo(-1.3,-1.5,-.35,-2.5,0,-2.75); return p; };
+  const face=head(.945); face.holes.push(throat()); const hs=LITE?10:16;
+  for(let j=-4;j<=4;j++) for(let i=-4;i<=4;i++){ const x=(i+(j%2?.5:0))*.92, y=4.05+j*.8; if(Math.pow(x/3.15,2)+Math.pow((y-4.05)/3.05,2)>1) continue; const p=new THREE.Path(); p.absarc(x,y,.25,0,TAU,true); face.holes.push(p); }
+  const fg=new THREE.ExtrudeGeometry(face,{depth:1.0,bevelEnabled:true,bevelThickness:.07,bevelSize:.05,bevelSegments:2,curveSegments:hs}); fg.translate(0,0,-.5);
+  const art=srgb(cvs(1024,1228,(c,w,h)=>{ const u=w/10, X=x=>(x+5)*u, Y=y=>h-(y+4)*u;
+   /* 3K carbon twill */
+   c.fillStyle='#16181a'; c.fillRect(0,0,w,h); const q=8; for(let y=0;y<h;y+=q) for(let x=0;x<w;x+=q){ const k=((x+y)/q)%4; c.fillStyle=k<2?'rgba(255,255,255,'+(.05+.03*((x/q)%2))+')':'rgba(0,0,0,.22)'; c.fillRect(x,y,q,q); }
+   /* brand: the roof line and the wordmark */
+   c.strokeStyle='#F6F1E4'; c.lineWidth=.13*u; c.lineJoin='miter'; c.beginPath(); c.moveTo(X(-1.95),Y(-.02)); c.lineTo(X(-1.95),Y(.42)); c.lineTo(X(-.6),Y(.98)); c.lineTo(X(1.95),Y(.42)); c.lineTo(X(1.95),Y(-.02)); c.stroke();
+   c.fillStyle='#F6F1E4'; c.font=`600 ${.72*u}px Inter,Helvetica,Arial,sans-serif`; c.textAlign='center'; try{ c.letterSpacing=(-.03*u)+'px'; }catch(e){} c.fillText('padel haus.',X(0),Y(-.02),3.6*u);
+   c.fillStyle='#C6FD94'; c.beginPath(); c.moveTo(X(-5),Y(-4)); c.lineTo(X(-2.6),Y(-4)); c.lineTo(X(-4.2),Y(2.2)); c.lineTo(X(-5),Y(2.2)); c.fill(); c.beginPath(); c.moveTo(X(5),Y(-4)); c.lineTo(X(2.6),Y(-4)); c.lineTo(X(4.2),Y(2.2)); c.lineTo(X(5),Y(2.2)); c.fill(); }));
+  art.wrapS=art.wrapT=THREE.ClampToEdgeWrapping; art.repeat.set(1/10,1/12); art.offset.set(.5,4/12);
+  const carbon=new THREE.MeshPhysicalMaterial({map:art,roughness:.42,metalness:.1,clearcoat:.9,clearcoatRoughness:.16,envMapIntensity:1.1}), side=new THREE.MeshStandardMaterial({color:'#101112',roughness:.7});
+  const add=(g,m,par=rk)=>{ const o=new THREE.Mesh(g,m); o.castShadow=true; o.receiveShadow=true; par.add(o); return o; };
+  add(fg,[carbon,side]);
+  const rim=head(1); rim.holes.push(new THREE.Path(head(.925).getPoints(28).reverse())); const rg=new THREE.ExtrudeGeometry(rim,{depth:1.16,bevelEnabled:true,bevelThickness:.12,bevelSize:.1,bevelSegments:4,curveSegments:hs*2}); rg.translate(0,0,-.58);
+  add(rg,new THREE.MeshPhysicalMaterial({color:'#F1ECDD',roughness:.32,clearcoat:.8,clearcoatRoughness:.12,envMapIntensity:.9}));
+  /* handle: wrapped grip with its overlap ridges, butt cap, wrist cord */
+  const wrap=cvs(64,512,(c,w,h)=>{ c.fillStyle='#8a8a8a'; c.fillRect(0,0,w,h); for(let y=-64;y<h+64;y+=64){ const g=c.createLinearGradient(0,y,0,y+64); g.addColorStop(0,'#000'); g.addColorStop(.12,'#ddd'); g.addColorStop(.85,'#a8a8a8'); g.addColorStop(1,'#555'); c.fillStyle=g; c.save(); c.transform(1,1,0,1,0,0); c.fillRect(0,y-64,w,64); c.restore(); } for(let i=0;i<260;i++){ c.fillStyle='rgba(0,0,0,.35)'; c.fillRect(R()*w,R()*h,1.6,1.6); } },true);
+  const grip=add(new THREE.CylinderGeometry(.66,.72,4.7,28,1).scale(1.08,1,.86),new THREE.MeshStandardMaterial({color:'#EDE7D8',roughness:.86,bumpMap:wrap,bumpScale:.05,map:srgb(cvs(64,512,(c,w,h)=>{ c.fillStyle='#fff'; c.fillRect(0,0,w,h); c.strokeStyle='rgba(60,50,30,.35)'; c.lineWidth=3; for(let y=-64;y<h+64;y+=64){ c.beginPath(); c.moveTo(0,y); c.lineTo(w,y+64); c.stroke(); } },true))})); grip.position.y=-5.9;
+  add(new THREE.CylinderGeometry(.74,.7,.5,28).scale(1.08,1,.9),side).position.y=-3.55; add(new THREE.CylinderGeometry(.82,.86,.42,28).scale(1.08,1,.92),new THREE.MeshPhysicalMaterial({color:'#1E5B37',roughness:.35,clearcoat:.6})).position.y=-8.4;
+  const cord=new THREE.CatmullRomCurve3([[0,-8.6,0],[.9,-9.6,.5],[.7,-11.2,.8],[-.2,-11.9,.5],[-.9,-10.9,.1],[-.5,-9.4,-.1]].map(a=>new THREE.Vector3(...a)),true); add(new THREE.TubeGeometry(cord,40,.1,8,true),new THREE.MeshStandardMaterial({color:'#1c1c1c',roughness:.9}));
+  /* ---- ball: felt with the real seam curve ---- */
+  const felt=(base,seam,n)=>(c,w,h)=>{ c.fillStyle=base; c.fillRect(0,0,w,h); for(let i=0;i<n;i++){ const x=R()*w,y=R()*h,a=R()*TAU,l=3+R()*6; c.strokeStyle=R()<.5?'rgba(255,255,200,.20)':'rgba(70,95,0,.20)'; c.lineWidth=1; c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l); c.stroke(); } c.fillStyle=seam; for(let i=0;i<2600;i++){ const t=i/2600*TAU, x=.75*Math.cos(t)+.25*Math.cos(3*t), y=.75*Math.sin(t)-.25*Math.sin(3*t), z=.866*Math.sin(2*t), la=Math.asin(Math.max(-1,Math.min(1,z))), lo=Math.atan2(y,x); const px=(lo/TAU+.5)*w, py=(.5-la/Math.PI)*h, r=h*.014; for(const o of [-w,0,w]){ c.beginPath(); c.ellipse(px+o,py,Math.min(w*.2,r/Math.max(.12,Math.cos(la))),r,0,0,TAU); c.fill(); } } };
+  const bw=LITE?1024:2048, ball=new THREE.Mesh(new THREE.SphereGeometry(1.14,48,32),new THREE.MeshPhysicalMaterial({map:srgb(cvs(bw,bw/2,felt('#CBE63A','#F7F6E8',LITE?14000:42000))),bumpMap:cvs(bw,bw/2,felt('#909090','#2a2a2a',LITE?14000:42000)),bumpScale:.035,roughness:.96,sheen:1,sheenRoughness:.55,sheenColor:new THREE.Color('#E9FF7A'),envMapIntensity:.55})); ball.castShadow=true;
+  /* ---- the court: turf with its white lines, and the wire fence behind ---- */
+  const turf=new THREE.Mesh(new THREE.PlaneGeometry(150,64),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false,map:srgb(cvs(2048,1024,(c,w,h)=>{ c.fillStyle='#2C7F49'; c.fillRect(0,0,w,h); for(let i=0;i<60000;i++){ c.fillStyle=R()<.5?'rgba(120,200,120,.22)':'rgba(4,50,24,.26)'; c.fillRect(R()*w,R()*h,1.5,2+R()*4); } c.fillStyle='rgba(247,245,232,.92)'; c.fillRect(0,h*.30,w,13); c.fillRect(w*.655,h*.30,12,h*.7); const g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.16,'rgba(0,0,0,1)'); g.addColorStop(1,'rgba(0,0,0,1)'); c.globalCompositeOperation='destination-in'; c.fillStyle=g; c.fillRect(0,0,w,h); }))})); turf.rotation.x=-Math.PI/2; turf.position.set(0,-7.2,-6); turf.renderOrder=-3;
+  const fence=new THREE.Mesh(new THREE.PlaneGeometry(130,44),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false,color:'#0B2A19',alphaMap:cvs(2048,694,(c,w,h)=>{ c.fillStyle='#000'; c.fillRect(0,0,w,h); c.fillStyle='#8a8a8a'; const s=w/58; for(let x=0;x<w;x+=s) c.fillRect(x,0,3,h); for(let y=0;y<h;y+=s) c.fillRect(0,y,w,3); c.fillStyle='#fff'; for(let x=s*6;x<w;x+=s*15.3) c.fillRect(x,0,15,h); c.fillRect(0,h*.62,w,11); })})); fence.position.set(0,8,-34); fence.renderOrder=-4;
+  /* the court stops where the black header starts */
+  const top={value:1e5}; [turf,fence].forEach(m=>m.material.onBeforeCompile=sh=>{ sh.uniforms.uTop=top; sh.fragmentShader='uniform float uTop;\n'+sh.fragmentShader.replace('void main() {','void main() {\n if(gl_FragCoord.y>uTop) discard;'); });
+  root.add(rk,ball,turf,fence); scene.add(root); return {root,rk,ball,turf,fence,top};
+ }
+ /* the stroke, in seconds of a 4 s loop. pose: [time, x, y, z, roll, face turn, pitch] relative to the point of contact */
+ const HIT=1.72, L=4.2, K=[[0,3.2,-1.6,-1,-.62,-.5,.1],[.7,3.4,-1.3,-1.2,-.7,-.75,.12],[1.35,5.4,-.3,-4.4,-1.18,-1.25,.25],[HIT,0,0,0,-.86,.08,.0],[2.05,-4.4,1.7,1.6,-.12,1.0,-.18],[2.55,-4.0,1.9,1.0,-.05,1.12,-.15],[3.5,2.2,-1.2,-.6,-.56,-.3,.06],[L,3.2,-1.6,-1,-.62,-.5,.1]];
+ const pose=t=>{ let i=0; while(i<K.length-2&&t>K[i+1][0]) i++; const a=K[i], b=K[i+1], p=K[Math.max(0,i-1)], n=K[Math.min(K.length-1,i+2)], u=(t-a[0])/(b[0]-a[0]), u2=u*u, u3=u2*u, dt=b[0]-a[0]; return [1,2,3,4,5,6].map(j=>{ const m0=i?(b[j]-p[j])/(b[0]-p[0])*dt:0, m1=i<K.length-2?(n[j]-a[j])/(n[0]-a[0])*dt:0; return (2*u3-3*u2+1)*a[j]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[j]+(u3-u2)*m1; }); };
+ let t0=0;
+ function pre(){ if(!G){ G=build(); G.root.visible=false; } }
+ function update(T,w){
+  if(w<.012){ if(G&&G.root.visible) G.root.visible=false; W0=-1; return; } pre(); if(W0<0) t0=T; W0=w; G.root.visible=true;
+  const up=camera.aspect<.8, e=w*w*(3-2*w), s=up?.54:.8, hw=Math.tan(camera.fov*Math.PI/360)*camera.aspect*(CAM.land.d+7), C=up?[.9,7.0,-4]:[Math.min(14.6,hw-5.2),6.7,-7], lift=up?.35:.7, t=RM?HIT-.06:(T-t0+.5)%L, P=pose(t); G.turf.material.opacity=e; G.fence.material.opacity=e*.6;
+  const out=(1-e)*16; G.rk.scale.setScalar(s); G.rk.rotation.set(P[5],P[4],P[3],'ZYX');
+  /* the sweet spot meets the ball: head centre sits 4 units up the racket */
+  const off=new THREE.Vector3(0,4,0).applyEuler(G.rk.rotation).multiplyScalar(s); G.top.value=(innerHeight-bandH())*renderer.getPixelRatio(); G.rk.position.set(C[0]+P[0]*s*(up?1:.7)-off.x+out,C[1]+P[1]*s*lift-off.y,C[2]+P[2]*s-off.z);
+  /* ball: in from the left with a bounce off the turf, a squash on the strings, and away, high and close to the lens */
+  const r=1.14*s, cz=C[2]+.62*s+r, B=G.ball, k=t-HIT; let x,y,z,q=1; const fl=-7.15+r;
+  if(k<0){ const v=(up?13:26), tb=-.62, xb=C[0]-v*.62; x=C[0]+k*v; z=cz+k*2; if(k>tb){ const u=(k-tb)/-tb; y=fl+(C[1]-fl)*(1-(1-u)*(1-u)); } else { const u=(tb-k)/.9; y=fl+(up?9:11)*(1-(1-Math.min(1,u))*(1-Math.min(1,u))); } }
+  else { const v=up?[-11,1.6,9]:[-31,1.8,11]; x=C[0]+v[0]*k; y=C[1]+v[1]*k-4.2*k*k; z=cz+v[2]*k; }
+  if(Math.abs(k)<.07) q=1-.3*(1-Math.abs(k)/.07); B.visible=k<1.25&&k>-1.6; B.position.set(x-out*.6,y,z); B.scale.set(s*(2-q),s*(2-q),s*q); B.rotation.set(t*7,t*4,t*2);
+ }
+ return {update,pre,pi};
+})();
+/*P3 end*/
+
 /* ---------- render loop ---------- */
 const clock=new THREE.Clock(); let T=0, frames=0, ftime=0, tuned=false;
 function setEnv(){
@@ -1786,7 +1859,7 @@ function setEnv(){
  let A=a,B=b,K=ks;
  if(sel>=0){ if(sel===a) K=ks*(1-env.selK); else if(sel===b) K=ks+(1-ks)*env.selK; else { A=ks<.5?a:b; B=sel; K=env.selK; } }
  const near=K<.5?A:B, fgl=PROJECTS[near].fx.fg==='light'; if(fgl!==setEnv.fg){ setEnv.fg=fgl; document.body.classList.toggle('fg-light',fgl); }
- if(BG) BG.draw(RM?12:T,A,B,K,DK); if(BG2) BG2.draw(T,A,B,K,DK);
+ if(BG) BG.draw(RM?12:T,A,B,K,DK); if(BG2) BG2.draw(T,A,B,K,DK); if(P3) P3.update(T,((A===P3.pi?1-K:0)+(B===P3.pi?K:0))*(1-DK));
 }
 function tick(){
  requestAnimationFrame(tick);
@@ -2066,7 +2139,7 @@ let rT; addEventListener('resize',()=>{ resize(); clearTimeout(rT); rT=setTimeou
   cam.pos.copy(CAM.land.pos).add(new THREE.Vector3(0,2,16)); cam.tgt.copy(CAM.land.tgt); updateNow(true);
  gsap.to(cam.pos,{x:CAM.land.pos.x,y:CAM.land.pos.y,z:CAM.land.pos.z,duration:RM?.01:2.2,ease:'power3.out',onComplete:()=>{ if(state==='intro') state='carousel'; }});
  setTimeout(()=>{ if(state==='intro') state='carousel'; },RM?50:900);
- tick();
+ tick(); if(P3) setTimeout(()=>P3.pre(),1500);
 })();
 })();
 </script>
