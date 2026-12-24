@@ -233,7 +233,7 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
 .next{display:flex;flex-direction:column;align-items:center;gap:22px;margin:0 auto;background:none;border:0;padding:8px 16px;cursor:pointer;color:#fff;text-align:center;perspective:900px}
 .stk{position:relative;display:block;max-width:78vw;transform:rotate(-4deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.6)) drop-shadow(0 14px 22px rgba(0,0,0,.45));transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
 .stk img{display:block;width:100%;height:100%}
-.stk .foil{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(115deg,#ff7ac8,#ffe27a 20%,#7dffb8 40%,#7ad0ff 60%,#c79bff 80%,#ff7ac8) var(--fx,0px) var(--fy,0px)/260px 260px;mix-blend-mode:soft-light;opacity:.35;transition:opacity .3s}
+.stk .foil{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;--o:calc(var(--fx,0px) + var(--fy,0px));background:repeating-linear-gradient(115deg,#ff7ac8 var(--o),#ffe27a calc(var(--o) + 64px),#7dffb8 calc(var(--o) + 128px),#7ad0ff calc(var(--o) + 192px),#c79bff calc(var(--o) + 256px),#ff7ac8 calc(var(--o) + 320px));mix-blend-mode:soft-light;opacity:.35;transition:opacity .3s}
 .next:hover .stk,.next:focus-visible .stk{transform:rotate(-1deg) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.03);filter:drop-shadow(0 4px 3px rgba(0,0,0,.45)) drop-shadow(0 34px 40px rgba(0,0,0,.6))}
 .next:hover .foil{opacity:.8}
 .next:active .stk{transform:rotate(-4deg) scale(.985)}
