@@ -1501,7 +1501,8 @@ function updateCarousel(dt,t,now){
   else if(now-lastInteract<1000 || snapTarget!==null && Math.abs(snapTarget-offset)>.02){
    vel=0; autoF=0; const tg=snapTarget!==null?snapTarget:Math.round(offset/S)*S; offset+=(tg-offset)*(1-Math.exp(-7*dt));
    if(snapTarget!==null && Math.abs(snapTarget-offset)<.02) { snapTarget=null; lastInteract=now; }
-  } else { autoF=Math.min(1,autoF+dt*.9); offset-=AUTO*autoF*dt; }
+  } else if(camera.aspect<.8){ autoF=0; offset+=(Math.round(offset/S)*S-offset)*(1-Math.exp(-7*dt)); } /* one tape at a time on a phone: it stays in the middle */
+  else { autoF=Math.min(1,autoF+dt*.9); offset-=AUTO*autoF*dt; }
   const target = drag ? drag.v : (Math.abs(vel)>.01 ? vel : -AUTO*autoF);
   sv += (target-sv)*(1-Math.exp(-6*dt));
   updateNow();
