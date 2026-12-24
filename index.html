@@ -265,7 +265,7 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
 .cs{display:grid;grid-template-columns:minmax(300px,38.6%) minmax(0,1fr);border-bottom:1px solid rgba(187,187,187,.2)}
 .cs-copy{border-right:1px solid rgba(187,187,187,.2);min-width:0}
 .cs-in{position:sticky;top:24px;padding:48px 24px 40px max(24px,env(safe-area-inset-left,0px));max-width:560px;font-family:'Fragment Mono',ui-monospace,monospace;font-size:18px;line-height:1.42;color:#a6a6a6}
-.cs-in h3{font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;color:#fff;margin:0 0 12px;letter-spacing:0}
+.cs-in h2{font-family:Inter,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;color:#fff;margin:0 0 12px;letter-spacing:0}
 .cs-sec{margin:0 0 30px}
 .cs-sec p{margin:0;text-wrap:pretty}
 .lw{color:#7c7c7c;transition:color .6s}
@@ -2256,9 +2256,9 @@ function renderTrack(i){
  const t=esc(p.title)+' &mdash;';
  let h=`<header class="cs-top"><div class="cs-row"><span><b>${pad(i+1)}</b> / ${pad(N)}</span><span>${esc(p.category||'')}</span></div><h1 class="sr">${esc(p.title)}</h1>
   <div class="cs-mq" aria-hidden="true"><div class="cs-mq-in">${('<span>'+t+'</span>').repeat(4)}</div></div></header>`;
- const sec=s=>`<div class="cs-sec">${s.h?`<h3>${esc(s.h)}</h3>`:''}<p>${s.l.map(l=>`<span class="lw">${esc(l)}</span>`).join(' ')}</p></div>`;
+ const sec=s=>`<div class="cs-sec">${s.h?`<h2>${esc(s.h)}</h2>`:''}<p>${s.l.map(l=>`<span class="lw">${esc(l)}</span>`).join(' ')}</p></div>`;
  let copy=p.secs.map(sec).join('');
- if(p.team) copy+=`<div class="cs-team"><h3>Team</h3>${p.team.map(([r,n,d])=>`<p><b>${esc(r)}</b>${n?' '+esc(n):''} &mdash; ${esc(d)}</p>`).join('')}</div>`;
+ if(p.team) copy+=`<div class="cs-team"><h2>Team</h2>${p.team.map(([r,n,d])=>`<p><b>${esc(r)}</b>${n?' '+esc(n):''} &mdash; ${esc(d)}</p>`).join('')}</div>`;
  if(meta.length) copy+=`<dl class="cs-meta">${meta.map(([k,v])=>`<div><dt>${k}:</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
  if(p.apps){ h+=sandboxHTML(p,copy); } else h+=`<section class="cs"><aside class="cs-copy"><div class="cs-in">${copy}</div></aside><div class="cs-media">${flat([...(p.lead?[p.lead]:[]),...(p.blocks||genBlocks(p))])}</div></section>`;
  const nx=PROJECTS[(i+1)%N];
