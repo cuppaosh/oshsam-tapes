@@ -2221,9 +2221,9 @@ function block(b){
 }
 const genBlocks=p=>{ const u=k=>p.images[k]?IMG+p.images[k]:''; return [{t:'wide',src:[u(0)],anim:1},{t:'pair',src:[u(1),u(2)],r:'4/5'},{t:'wide',src:[u(4)],r:'21/9',anim:1,k:4},{t:'wide',src:[u(3)],k:3}]; };
 /* keep the still up until the film has a picture: Vimeo reports its first progress, and a timer covers a player that never does */
-function whenPlaying(f,fn){ let done=false; const go=()=>{ if(done) return; done=true; removeEventListener('message',on); fn(); };
- const on=e=>{ if(e.source!==f.contentWindow||!/vimeo\.com$/.test(new URL(e.origin).hostname)) return; let d; try{ d=typeof e.data==='string'?JSON.parse(e.data):e.data; }catch(_){ return; } if(d.event==='ready') ['timeupdate','playProgress'].forEach(v=>f.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:v}),'https://player.vimeo.com')); if(d.event==='timeupdate'||d.event==='playProgress') go(); };
- addEventListener('message',on); f.addEventListener('load',()=>setTimeout(go,RM?0:9000)); }
+function whenPlaying(f,fn){ let done=false; const say=m=>f.contentWindow&&f.contentWindow.postMessage(JSON.stringify(m),'https://player.vimeo.com'), ask=()=>['timeupdate','playProgress'].forEach(value=>say({method:'addEventListener',value})); const go=()=>{ if(done) return; done=true; removeEventListener('message',on); fn(); };
+ const on=e=>{ if(e.source!==f.contentWindow||!/vimeo\.com$/.test(new URL(e.origin).hostname)) return; let d; try{ d=typeof e.data==='string'?JSON.parse(e.data):e.data; }catch(_){ return; } if(d.event==='ready'||d.method==='ping') ask(); if(d.event==='timeupdate'||d.event==='playProgress') go(); };
+ addEventListener('message',on); f.addEventListener('load',()=>{ if(f.src.includes('vimeo')){ say({method:'ping'}); ask(); } setTimeout(go,RM?0:7000); }); }
 function setupVideos(){
  if(CAN_EMBED&&!RM){ const tiles=[...track.querySelectorAll('.mt[data-embed]')];
   const mk=mt=>{ if(mt.querySelector('.mbg')) return; const f=document.createElement('iframe'); f.className='mbg'; f.title='vimeo-player'; f.allow='autoplay; fullscreen; picture-in-picture'; f.tabIndex=-1; f.src=mt.dataset.embed.replace('autoplay=1','background=1&autoplay=1&muted=1&loop=1'); whenPlaying(f,()=>f.classList.add('on')); mt.querySelector('.fr').appendChild(f); };
