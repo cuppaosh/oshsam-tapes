@@ -1073,93 +1073,94 @@ function jcard(p,img,X=[]){
  return cv;
 }
 /*OBI*/
-/* Obi strips: the paper band on a Japanese cassette. Each is drawn flat (back, spine, front; 100 px = 1 cm) and folded round the hinge side of the case.
-   The type is set vertically in small font files whose characters are already in their vertical forms (dev/obi_fonts.py). */
+/* Obi strips: the paper sales band on a cassette. Each is drawn flat (back, spine, front; 100 px = 1 cm) and folded round the hinge side of the case.
+   A band has a job: format, catalogue number, one hook, and a graphic you can spot from across the shop. So each one gets a single word at most and one pattern
+   taken from the project. The cover next to it already carries the title. */
 const OW={b:150,s:182,f:200,h:1094}, OBW=186, OBK=LITE?.86:1.2; /* OBW: how much of the 660 px cover the band hides */
-const OFONT=typeof FontFace==='undefined'?Promise.resolve():Promise.race([Promise.all(['gothic','kaisei','dela','mincho','reggae','pop','dot'].map(k=>new FontFace('Obi'+k,`url(media/fonts/obi-${k}.woff2)`).load().then(f=>document.fonts.add(f)).catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]);
+const OFONT=typeof FontFace==='undefined'?Promise.resolve():Promise.race([Promise.all(['poster','round'].map(k=>new FontFace('Obi'+k,`url(media/fonts/band-${k}.woff2)`).load().then(f=>document.fonts.add(f)).catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]);
 const OSXP=new Path2D($('.logo path').getAttribute('d')); /* 425 x 91 */
-const JF=(k,s)=>`${s}px Obi${k}, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif`;
-/* a column of vertical type: cx is the middle of the column */
-function vcol(c,t,cx,y,s,adv,fam,col){ c.save(); c.font=JF(fam,s); c.textAlign='center'; c.textBaseline='alphabetic'; if(col) c.fillStyle=col; [...t].forEach((ch,i)=>c.fillText(ch,cx,y+i*adv+s*.88)); c.restore(); return y+[...t].length*adv; }
 function turned(c,t,x,y,font,col,ls){ c.save(); c.translate(x,y); c.rotate(Math.PI/2); c.font=font; if(ls) c.letterSpacing=ls; c.fillStyle=col; c.textBaseline='alphabetic'; c.fillText(t,0,0); const w=c.measureText(t).width; c.restore(); return w; }
+/* a word running down the band, as big as fits: cx is the middle of the capitals, len the room it has, cap the tallest it may be */
+function big(c,t,cx,y,len,cap,mk,col,skew=0,fat=0){ c.save(); c.font=mk(100); const m=c.measureText(t), s=Math.min(len/m.width,cap/m.actualBoundingBoxAscent), h=m.actualBoundingBoxAscent*s; c.translate(cx-h/2,y+(len-m.width*s)/2); c.rotate(Math.PI/2); c.transform(s,0,skew*s,s,0,0); c.fillStyle=col; c.textAlign='left'; c.textBaseline='alphabetic'; c.fillText(t,0,0); if(fat){ c.strokeStyle=col; c.lineWidth=fat; c.lineJoin='round'; c.strokeText(t,0,0); } c.restore(); }
 function osx(c,x,y,w,col){ c.save(); c.translate(x,y); c.scale(w/425,w/425); c.fillStyle=col; c.fill(OSXP,'evenodd'); c.restore(); }
-function boxed(c,t,cx,y,s,col,fam='gothic'){ const n=[...t].length, w=s*1.55, h=s*1.12*n+s*.5; c.save(); c.strokeStyle=col; c.lineWidth=2.5; c.strokeRect(cx-w/2,y,w,h); c.restore(); vcol(c,t,cx,y+s*.28,s,s*1.12,fam,col); return y+h; }
 function centered(c,t,cx,y,font,col){ c.save(); c.font=font; c.fillStyle=col; c.textAlign='center'; c.fillText(t,cx,y); c.restore(); }
-/* each design: g ground, i ink, sp(c) spine colour, d(c,F) front panel 200 x 1094. F(fn) draws the same thing as foil */
+const AR=st=>s=>F(900,s,st), OBF=k=>s=>`${s}px Obi${k}, Archivo, sans-serif`;
+/* pixel letters for the sandbox band, rows top to bottom */
+const PXL={P:'1110 1001 1001 1110 1000 1000 1000',L:'1000 1000 1000 1000 1000 1000 1111',A:'0110 1001 1001 1111 1001 1001 1001',Y:'10001 10001 01010 00100 00100 00100 00100',G:'0110 1001 1000 1011 1001 1001 0110',R:'1110 1001 1001 1110 1010 1001 1001',O:'0110 1001 1001 1001 1001 1001 0110',U:'1001 1001 1001 1001 1001 1001 0110',N:'1001 1101 1101 1011 1011 1001 1001',D:'1110 1001 1001 1001 1001 1001 1110',B:'1110 1001 1001 1110 1001 1001 1110',E:'1111 1000 1000 1110 1000 1000 1111',T:'11111 00100 00100 00100 00100 00100 00100'};
+const pxW=t=>[...t].reduce((a,ch)=>a+PXL[ch].indexOf(' ')+1,-1);
+function pxText(c,t,u,v,col){ c.fillStyle=col; let x=0; for(const ch of t){ const R=PXL[ch].split(' '); R.forEach((r,j)=>[...r].forEach((b,i)=>{ if(b==='1') c.fillRect((x+i)*u-.4,j*v-.4,u+.8,v+.8); })); x+=R[0].length+1; } }
+/* g ground, i ink, a accent, nm and la what the spine says, d(c,F) front panel 200 x 1094. F(fn) draws the same thing as foil */
 const OBI={
- carta:{g:'#F2EEE6',i:'#141414',a:'#FF6A3D',jp:'カルタ',fam:'gothic',la:'BRAND OPERATING SYSTEM',
-  d(c){ /* the quarter circles from the brand system, stacked like tiles */
+ carta:{g:'#F2EEE6',i:'#141414',a:'#FF6A3D',nm:'Carta',la:'BRAND SYSTEMS',
+  d(c){ /* the quarter circles from the brand system, laid like tiles */
    const q=(x,y,s,r,a,b)=>{ c.save(); c.translate(x+s/2,y+s/2); c.rotate(r*Math.PI/2); c.translate(-s/2,-s/2); const g=c.createLinearGradient(0,0,s,s); g.addColorStop(0,a); g.addColorStop(1,b); c.fillStyle=g; c.beginPath(); c.moveTo(0,0); c.arc(0,0,s,0,Math.PI/2); c.closePath(); c.fill(); c.restore(); };
-   q(0,0,100,0,'#FF5A2A','#FFC2AE'); q(100,0,100,2,'#3a3a3a','#c9c5bd'); q(0,100,100,3,'#8c8c8c','#dedad2'); q(100,100,100,1,'#FF6A3D','#FFB59C');
-   vcol(c,'カルタ',122,236,146,164,'gothic','#141414'); vcol(c,'ブランド・オペレーティング・システム',28,240,25,27.4,'gothic','#FF5A2A');
+   const O1=['#FF5A2A','#FFC2AE'], O2=['#FF6A3D','#FFB59C'], K=['#3a3a3a','#c9c5bd'], G=['#8c8c8c','#dedad2'];
+   q(0,0,100,0,...O1); q(100,0,100,2,...K); q(0,100,100,3,...G); q(100,100,100,1,...O2);
+   big(c,'SYSTEM',100,226,508,128,AR('condensed'),'#141414');
    c.fillStyle='#141414'; c.fillRect(0,760,200,4); centered(c,'STEREO',100,800,F(800,26,'expanded'),'#141414'); c.fillRect(0,820,200,4);
-   boxed(c,'非売品',48,846,30,'#141414'); vcol(c,'サム・オッシュ',112,846,20,21.5,'gothic','#141414');
-   q(140,846,60,2,'#FF5A2A','#FFC2AE'); q(140,906,60,1,'#3a3a3a','#c9c5bd'); osx(c,20,1036,160,'#141414'); }},
- summit:{g:'#F5C518',i:'#141414',a:'#1141B5',jp:'サミット',fam:'kaisei',la:'CREATIVE SUMMIT NYC',cut:1,
-  d(c){ /* a stub from the ticket: perforated edge, taxi checks, admit one */
-   const k='#141414', b='#1141B5'; for(let r=0;r<3;r++) for(let q=0;q<8;q++) if((q+r)%2===0){ c.fillStyle=k; c.fillRect(q*25,r*25,25,25); }
-   centered(c,'ADMIT ONE',96,112,F(900,23,'expanded'),k); c.fillStyle=k; c.fillRect(0,126,200,4);
-   vcol(c,'サミット',118,150,126,128,'kaisei',k); vcol(c,'ニューヨークオフィス特別入場券',26,150,29,31.5,'kaisei',b);
-   /* the eye as the inspector's stamp */
-   c.save(); c.translate(100,752); c.fillStyle=b; c.beginPath(); c.arc(0,0,72,0,TAU); c.fill(); c.fillStyle='#F3EADB'; lens(c,0,0,62,34); c.fill(); c.fillStyle=k; c.beginPath(); c.arc(0,0,29,0,TAU); c.fill(); c.fillStyle='#F4651E'; star4(c,0,0,22,22); c.fill(); c.restore();
-   c.setLineDash([10,8]); c.strokeStyle=k; c.lineWidth=3; c.beginPath(); c.moveTo(0,846); c.lineTo(200,846); c.stroke(); c.setLineDash([]);
-   vcol(c,'入場券',146,866,48,50,'kaisei',k); vcol(c,'サム・オッシュ',84,870,20,21.5,'kaisei',k); barcode(c,14,870,46,148,k,9);
-   for(let q=0;q<8;q++) if(q%2===0){ c.fillStyle=k; c.fillRect(q*25,1069,25,25); } centered(c,'NYC  02',100,1056,F(900,22,'expanded'),k); }},
- '360':{g:'#0E0E0E',i:'#F4F1EC',a:'#FF7043',jp:'新しい基準',fam:'dela',la:'PRIVATE EQUITY CAMPAIGN',
+   q(0,824,100,2,...K); q(100,824,100,0,...O1); q(0,924,100,1,...O2); q(100,924,100,3,...G); osx(c,20,1042,160,'#141414'); }},
+ summit:{g:'#F5C518',i:'#141414',a:'#1141B5',nm:'Creative Summit',la:'EVENT IDENTITY',cut:1,
+  d(c){ /* a stub from the ticket: perforated edge, taxi checks, and the eye looking out of it */
+   const k='#141414', b='#1141B5', cr='#F3EADB'; for(let r=0;r<3;r++) for(let q=0;q<8;q++) if((q+r)%2===0){ c.fillStyle=k; c.fillRect(q*25,r*25,25,25); }
+   big(c,'ADMIT ONE',98,94,528,112,OBF('poster'),k,0,3.4);
+   c.save(); c.beginPath(); c.rect(0,640,200,216); c.clip(); c.fillStyle=b; c.fillRect(0,640,200,216); c.strokeStyle=cr; c.lineWidth=3; for(let q=1;q<8;q++){ lens(c,100,748,92+q*15,40+q*17); c.stroke(); } c.fillStyle=cr; lens(c,100,748,92,42); c.fill(); c.fillStyle=k; c.beginPath(); c.arc(100,748,38,0,TAU); c.fill(); c.fillStyle='#F4651E'; star4(c,100,748,28,28); c.fill(); c.restore();
+   c.setLineDash([10,8]); c.strokeStyle=k; c.lineWidth=3; c.beginPath(); c.moveTo(0,878); c.lineTo(200,878); c.stroke(); c.setLineDash([]);
+   centered(c,'NYC',100,948,F(900,56,'expanded'),k); barcode(c,24,968,152,44,k,9); osx(c,40,1032,120,k); }},
+ '360':{g:'#0E0E0E',i:'#F4F1EC',a:'#FF7043',nm:'Carta 360',la:'PRIVATE EQUITY',
   d(c){ /* a column of the spreadsheet; the last cell breaks */
-   const o='#FF7043', w='#F4F1EC', x=44; c.fillStyle=w; c.fillRect(x,58,156,52); centered(c,'A',x+78,97,F(600,34),'#0E0E0E');
-   centered(c,'CARTA 360',100,38,F(800,19,'expanded'),w); c.strokeStyle='rgba(244,241,236,.42)'; c.lineWidth=2;
-   [...'新しい基準'].forEach((ch,i)=>{ const y=110+i*138; c.strokeRect(x,y,156,138); centered(c,String(i+1),22,y+78,F(500,22),'rgba(244,241,236,.6)'); vcol(c,ch,x+78,y+11,116,0,'dela',w); });
-   const y=800; c.strokeRect(x,y,156,70); centered(c,'6',22,y+44,F(500,22),'rgba(244,241,236,.6)');
-   c.save(); c.translate(x+78,y+38); c.rotate(-.09); c.fillStyle=o; c.fillRect(-84,-34,168,68); centered(c,'#REF!',0,13,F(600,40),'#0E0E0E'); c.restore();
-   vcol(c,'プライベート',176,888,24,25,'gothic',w); vcol(c,'エクイティ',146,888,24,25,'gothic',w); boxed(c,'非売品',84,892,28,o); osx(c,14,1048,96,w); }},
- padel:{g:'#1C5A37',i:'#F6F1E4',a:'#C6FD94',jp:'パデルハウス',fam:'mincho',la:'PADEL HAUS INDONESIA',
-  d(c){ /* the court from above, a ball on the line, the club's own tagline */
-   const cr='#F6F1E4', l='#C6FD94'; c.strokeStyle='rgba(246,241,228,.34)'; c.lineWidth=5; c.strokeRect(14,14,220,1066); c.beginPath(); c.moveTo(14,190); c.lineTo(200,190); c.moveTo(14,906); c.lineTo(200,906); c.stroke();
-   c.save(); c.translate(104,106); c.scale(.34,.34); c.translate(-300,-276); c.strokeStyle=cr; c.lineWidth=26; c.lineJoin='miter'; c.stroke(new Path2D('M118 368V270l96-86 268 86v98')); c.restore();
-   vcol(c,'パデルハウス',126,212,108,111,'mincho',cr); vcol(c,'遊んで、休んで、もう一度。',42,224,28,33,'mincho',l);
-   c.save(); c.translate(136,994); c.fillStyle=l; c.beginPath(); c.arc(0,0,48,0,TAU); c.fill(); c.clip(); c.strokeStyle='#1C5A37'; c.lineWidth=6; c.beginPath(); c.arc(-62,-22,52,0,TAU); c.stroke(); c.beginPath(); c.arc(62,22,52,0,TAU); c.stroke(); c.restore();
-   vcol(c,'サム・オッシュ',46,922,18,20,'mincho',cr); }},
- warriors:{g:'#12296B',i:'#FFC72C',a:'#FFC72C',jp:'ウォリアーズ',fam:'reggae',la:'GSW × CARTA',
-  d(c,F2){ const gd='#FFC72C'; /* fight-night poster: speed lines, a hard drop shadow, gold foil */
-   c.save(); c.translate(100,470); for(let k=0;k<46;k++){ const a=k/46*TAU; c.fillStyle=k%2?'rgba(255,199,44,.13)':'rgba(6,16,48,.35)'; c.beginPath(); c.moveTo(0,0); c.lineTo(Math.cos(a)*900,Math.sin(a)*900); c.lineTo(Math.cos(a+TAU/46)*900,Math.sin(a+TAU/46)*900); c.fill(); } c.restore();
-   c.fillStyle='#0A1838'; c.fillRect(0,20,200,62); c.fillStyle=gd; c.fillRect(0,14,200,5); c.fillRect(0,83,200,5); centered(c,'‹‹‹ STEREO ›››',100,60,F(800,20,'expanded'),gd);
-   for(let k=9;k>0;k--) vcol(c,'ウォリアーズ',118+k*.9,112+k*.9,122,121,'reggae','#060F2C');
-   F2(x=>vcol(x,'ウォリアーズ',118,112,122,121,'reggae',x===c?gd:'#fff'));
-   vcol(c,'ゴールデンステート×カルタ',27,124,29,31.5,'gothic','#fff');
-   c.fillStyle='#0A1838'; c.fillRect(0,868,200,226); c.fillStyle=gd; c.fillRect(0,862,200,5);
-   c.save(); c.translate(136,976); c.strokeStyle=gd; c.lineWidth=5; c.beginPath(); c.arc(0,0,50,0,TAU); c.stroke(); c.beginPath(); c.moveTo(-50,0); c.lineTo(50,0); c.moveTo(0,-50); c.lineTo(0,50); c.stroke(); c.beginPath(); c.arc(0,0,50,0,TAU); c.clip(); c.beginPath(); c.arc(-62,0,40,0,TAU); c.stroke(); c.beginPath(); c.arc(62,0,40,0,TAU); c.stroke(); c.restore();
-   boxed(c,'非売品',42,890,28,gd); osx(c,84,1050,102,gd); }},
- motion:{g:'#FF5722',i:'#111111',a:'#111111',jp:'モーション',fam:'reggae',la:'MOTION ARCHIVE',
-  d(c){ /* onion skins: the word drags its last frames behind it, with film perforations down the fold */
+   const o='#FF7043', w='#F4F1EC', x=44; c.fillStyle=w; c.fillRect(x,30,156,56); centered(c,'A',x+78,71,F(600,36),'#0E0E0E');
+   c.strokeStyle='rgba(244,241,236,.42)'; c.lineWidth=2;
+   [...'FUNDS'].forEach((ch,i)=>{ const y=86+i*142; c.strokeRect(x,y,156,142); centered(c,String(i+1),22,y+80,F(500,22),'rgba(244,241,236,.6)'); centered(c,ch,x+78,y+114,F(900,120,'expanded'),w); });
+   const y=796; c.strokeRect(x,y,156,74); centered(c,'6',22,y+46,F(500,22),'rgba(244,241,236,.6)');
+   c.save(); c.translate(x+76,y+40); c.rotate(-.09); c.fillStyle=o; c.fillRect(-84,-36,168,72); centered(c,'#REF!',0,14,F(600,42),'#0E0E0E'); c.restore();
+   [7,8].forEach((n,i)=>{ c.strokeRect(x,870+i*66,156,66); centered(c,String(n),22,912+i*66,F(500,22),'rgba(244,241,236,.6)'); }); osx(c,24,1036,152,w); }},
+ padel:{g:'#1C5A37',i:'#F6F1E4',a:'#C6FD94',nm:'Padel Haus',la:'BRAND IDENTITY',
+  d(c){ /* the holes in a padel racket, and one of them is the ball */
+   const cr='#F6F1E4', l='#C6FD94', bx=126, by=604, br=50;
+   c.save(); c.translate(100,102); c.scale(.42,.42); c.translate(-300,-276); c.strokeStyle=cr; c.lineWidth=26; c.lineJoin='miter'; c.stroke(new Path2D('M118 368V270l96-86 268 86v98')); c.restore();
+   c.fillStyle=cr; for(let r=0;r<23;r++) for(let q=0;q<6;q++){ const x=(r%2?18:0)+10+q*36, y=214+r*31.2, d=Math.hypot(x-bx,y-by); if(d<br+14) continue; const s=3+10*Math.exp(-Math.pow((y-by)/235,2)); c.beginPath(); c.arc(x,y,s,0,TAU); c.fill(); }
+   c.save(); c.translate(bx,by); c.fillStyle=l; c.beginPath(); c.arc(0,0,br,0,TAU); c.fill(); c.clip(); c.strokeStyle='#1C5A37'; c.lineWidth=6; c.beginPath(); c.arc(-62,-24,54,0,TAU); c.stroke(); c.beginPath(); c.arc(62,24,54,0,TAU); c.stroke(); c.restore();
+   c.fillStyle=cr; c.fillRect(20,948,160,4); centered(c,'INDONESIA',100,990,F(800,24,'expanded'),cr); osx(c,20,1032,160,cr); }},
+ warriors:{g:'#12296B',i:'#FFC72C',a:'#FFC72C',nm:'GSW × Carta',la:'PARTNERSHIP',
+  d(c){ const gd='#FFC72C', nv='#0A1838'; /* fight-night poster: speed lines, a hard shadow, and the court it opened on */
+   c.save(); c.translate(100,440); for(let k=0;k<46;k++){ const a=k/46*TAU; c.fillStyle=k%2?'rgba(255,199,44,.13)':'rgba(6,16,48,.35)'; c.beginPath(); c.moveTo(0,0); c.lineTo(Math.cos(a)*900,Math.sin(a)*900); c.lineTo(Math.cos(a+TAU/46)*900,Math.sin(a+TAU/46)*900); c.fill(); } c.restore();
+   c.fillStyle=nv; c.fillRect(0,20,200,62); c.fillStyle=gd; c.fillRect(0,14,200,5); c.fillRect(0,83,200,5); centered(c,'STEREO',100,61,F(800,26,'expanded'),gd);
+   for(let k=10;k>0;k--) big(c,'TIP-OFF',96+k*.9,118+k*.9,640,128,AR(''),'#060F2C',-.14);
+   big(c,'TIP-OFF',96,118,640,128,AR(''),gd,-.14);
+   c.fillStyle=nv; c.fillRect(0,800,200,294); c.fillStyle=gd; c.fillRect(0,795,200,5);
+   c.save(); c.beginPath(); c.rect(0,800,200,206); c.clip(); c.strokeStyle=gd; c.lineWidth=4; const y0=1000; c.beginPath(); c.moveTo(12,800); c.lineTo(12,y0); c.lineTo(188,y0); c.lineTo(188,800); c.stroke(); c.strokeRect(68,y0-88,64,88); c.beginPath(); c.arc(100,y0-88,32,Math.PI,TAU); c.stroke(); c.beginPath(); c.moveTo(26,y0); c.lineTo(26,y0-44); c.arc(100,y0-56,75,Math.PI+.16-.32,TAU+.16); c.moveTo(174,y0-44); c.lineTo(174,y0); c.stroke(); c.beginPath(); c.arc(100,800,32,0,Math.PI); c.stroke(); c.fillStyle=gd; c.beginPath(); c.arc(100,y0-20,8,0,TAU); c.fill(); c.restore();
+   osx(c,20,1034,160,gd); }},
+ motion:{g:'#FF5722',i:'#111111',a:'#111111',nm:'Motion Archive',la:'2016 TO 2026',
+  d(c){ /* the bouncing ball every animator starts with, every frame of it, on film */
    const k='#111'; c.fillStyle=k; c.fillRect(0,0,42,1094); c.fillStyle='#FF5722'; for(let y=14;y<1094;y+=44){ rrect(c,11,y,20,26,5); c.fill(); }
-   centered(c,'24 FPS',121,46,F(900,27,'expanded'),k); c.fillStyle=k; c.fillRect(54,62,134,5);
-   [30,22,14,7].forEach((o,i)=>{ c.save(); c.globalAlpha=.16+i*.12; vcol(c,'モーション',122-o*.3,92+o*1.5,134,137,'reggae','#FFD9A8'); c.restore(); });
-   vcol(c,'モーション',124,88,134,137,'reggae','#111');
-   c.fillStyle=k; c.fillRect(54,806,134,5); vcol(c,'二〇一六年〜',168,824,30,32,'gothic',k); vcol(c,'二〇二六年',130,824,30,32,'gothic',k); vcol(c,'作品集',80,828,46,50,'gothic',k); osx(c,58,1044,128,k); }},
- confirm:{g:'#CDBFFA',i:'#24125A',a:'#F0806E',jp:'コンファーム',fam:'pop',la:'ILLUSTRATION SYSTEM',
-  d(c){ const ink='#24125A'; /* the flower off the lilac jumper, and the jumpers' colours as dots */
-   const fl=(x,y,r,a,b)=>{ c.save(); c.translate(x,y); c.fillStyle=a; for(let q=0;q<6;q++){ c.rotate(TAU/6); c.beginPath(); c.ellipse(0,-r*.6,r*.34,r*.42,0,0,TAU); c.fill(); } c.fillStyle=b; c.beginPath(); c.arc(0,0,r*.26,0,TAU); c.fill(); c.restore(); };
-   fl(104,92,76,'#fff','#F6B93B'); fl(12,24,44,'#F0806E','#FFF6EA'); fl(196,184,40,'#2F9E6E','#FFF6EA');
-   vcol(c,'コンファーム',122,196,110,109,'pop',ink); vcol(c,'イラストレーション・システム',32,222,28,31,'gothic','#6E55DD');
-   c.fillStyle=ink; c.fillRect(14,862,172,4); centered(c,'CONFIRM HR',100,893,F(900,21,'expanded'),ink);
-   ['#F0806E','#2F9E6E','#2B4BD8','#F6B93B'].forEach((q,i)=>{ c.fillStyle=q; c.beginPath(); c.arc(30,926+i*30,11,0,TAU); c.fill(); }); vcol(c,'サム・オッシュ',72,912,16,17,'gothic',ink);
-   c.fillStyle=ink; rrect(c,104,912,80,118,18); c.fill(); vcol(c,'非売品',144,921,31,33,'gothic','#FFF6EA'); osx(c,20,1046,160,ink); }},
- podcast:{g:'#17181A',i:'#F5F2EE',a:'#FF7350',jp:'データミニット',fam:'dela',la:'THE DATA MINUTE',
-  d(c){ const o='#FF7350', w='#F5F2EE'; /* one phrase in a coral label with handles, like the episode titles; a level meter under it */
-   centered(c,'60 SEC',100,50,F(900,30,'expanded'),w); c.strokeStyle=o; c.lineWidth=5; c.beginPath(); c.arc(100,122,46,-Math.PI/2,Math.PI*1.18); c.stroke(); c.fillStyle=w; c.beginPath(); c.arc(100,122,9,0,TAU); c.fill(); c.strokeStyle=w; c.lineWidth=4; c.beginPath(); c.moveTo(100,122); c.lineTo(100,88); c.stroke();
-   c.fillStyle=o; c.fillRect(66,190,122,292); [[66,190],[188,190],[66,482],[188,482]].forEach(([x,y])=>{ c.fillStyle='#17181A'; c.fillRect(x-7,y-7,14,14); c.strokeStyle=w; c.lineWidth=3; c.strokeRect(x-6,y-6,12,12); });
-   vcol(c,'データ',127,194,94,95,'dela','#17181A'); vcol(c,'ミニット',127,494,94,93,'dela',w); vcol(c,'ポッドキャスト番組デザイン',32,196,29,32,'gothic',w);
-   const R=rng(44); for(let i=0;i<13;i++){ const h=10+R()*74|0; c.fillStyle=i<9?w:o; c.fillRect(16+i*13.4,980-h,8,h); }
-   c.fillStyle=o; c.fillRect(0,996,200,4); osx(c,20,1024,160,w); }},
- sandbox:{g:'#E9DDFB',i:'#1A1030',a:'#FF5DB8',jp:'サンドボックス',fam:'dot',la:'VIBE-CODED APPS',foil:1,
+   centered(c,'24 FPS',121,50,F(900,29,'expanded'),k); c.fillStyle=k; c.fillRect(54,68,134,5); c.fillRect(54,892,134,5);
+   /* the floor is the right-hand edge; the ball falls towards it, squashes, and comes back a little lower each time */
+   const r=22, fx=188, S=[[-130,300,92,8],[170,250,82,9],[420,200,58,7],[620,150,36,5]]; const at=(sy,L,A,u)=>[126+130+sy+u*L-130, 4*A*u*(1-u)], P=[];
+   S.forEach(([sy,L,A,n],k)=>{ for(let i=k?0:Math.ceil(n/2);i<n;i++){ const u=i/n, [y,h]=at(sy,L,A,u); P.push([y,h,i===0?1:0]); } }); P.push([126+770,0,2]);
+   P.map(q=>[q[0]-14,q[1],q[2]]).forEach(([y,h,key])=>{ if(y>870) y=858; const w=key===1?r*.62:r, v=key===1?r*1.32:r; c.beginPath(); c.ellipse(fx-w-h,y,w,v,0,0,TAU); if(key){ c.fillStyle=key===2?k:'#FFF1DC'; c.fill(); } else { c.fillStyle='rgba(255,241,220,.2)'; c.fill(); c.strokeStyle='#FFF1DC'; c.lineWidth=3; c.stroke(); } });
+   centered(c,'2016',121,944,F(900,42,'expanded'),k); centered(c,'2026',121,984,F(900,42,'expanded'),k); osx(c,54,1036,134,k); }},
+ confirm:{g:'#CDBFFA',i:'#24125A',a:'#6E55DD',nm:'Confirm HR',la:'ILLUSTRATION',
+  d(c){ const ink='#24125A'; /* the flower off the lilac jumper, in the colours of everyone else's */
+   const fl=(x,y,r,a,b,t=0)=>{ c.save(); c.translate(x,y); c.rotate(t); c.fillStyle=a; for(let q=0;q<6;q++){ c.rotate(TAU/6); c.beginPath(); c.ellipse(0,-r*.6,r*.34,r*.42,0,0,TAU); c.fill(); } c.fillStyle=b; c.beginPath(); c.arc(0,0,r*.26,0,TAU); c.fill(); c.restore(); };
+   fl(104,92,78,'#fff','#F6B93B'); fl(10,20,46,'#F0806E','#FFF6EA'); fl(194,190,42,'#2F9E6E','#FFF6EA',.3);
+   big(c,'HUMAN',98,226,470,124,OBF('round'),ink);
+   fl(62,802,82,'#F0806E','#FFF6EA',.25); fl(172,752,50,'#fff','#F6B93B',.1); fl(166,882,64,'#2B4BD8','#F6B93B',.4); fl(36,924,46,'#2F9E6E','#FFF6EA',.1); fl(106,964,30,'#F6B93B','#24125A',.2);
+   osx(c,20,1036,160,ink); }},
+ podcast:{g:'#17181A',i:'#F5F2EE',a:'#FF7350',nm:'Data Minute',la:'PODCAST IDENTITY',
+  d(c){ const o='#FF7350', w='#F5F2EE', bg='#17181A'; /* one minute of audio, with a clip picked out in the show's coral label */
+   centered(c,'60 SEC',100,54,F(900,32,'expanded'),w); c.strokeStyle=o; c.lineWidth=6; c.beginPath(); c.arc(100,134,50,-Math.PI/2,Math.PI*1.18); c.stroke(); c.fillStyle=w; c.beginPath(); c.arc(100,134,9,0,TAU); c.fill(); c.strokeStyle=w; c.lineWidth=5; c.beginPath(); c.moveTo(100,134); c.lineTo(100,98); c.stroke();
+   const y0=426, y1=708; c.fillStyle=o; c.fillRect(12,y0,176,y1-y0);
+   const R=rng(44); for(let i=0;i<47;i++){ const y=224+i*16.4, t=i/46, env=.22+.5*Math.abs(Math.sin(t*9.2+.5))+.28*Math.abs(Math.sin(t*23)), h=(14+150*env*(.55+.45*R()))*Math.min(1,.3+4*Math.min(t,1-t)); c.fillStyle=y>y0-4&&y<y1-4?bg:w; rrect(c,100-h/2,y,h,8,4); c.fill(); }
+   [[12,y0],[188,y0],[12,y1],[188,y1]].forEach(([x,y])=>{ c.fillStyle=bg; c.fillRect(x-7,y-7,14,14); c.strokeStyle=w; c.lineWidth=3; c.strokeRect(x-6,y-6,12,12); });
+   osx(c,20,1036,160,w); }},
+ sandbox:{g:'#E9DDFB',i:'#1A1030',a:'#7A2BD8',nm:'AI Sandbox',la:'SIDE PROJECTS',foil:1,
   d(c,F2){ const k='#1A1030'; /* the whole band is foil, the type is pixels, and the site is still a building site */
    F2((x)=>{ if(x!==c){ x.fillStyle='#fff'; x.fillRect(-400,0,700,1094); } });
    const solid=fn=>{ fn(c); F2.off(fn); };
    const haz=y=>solid(x=>{ x.save(); x.beginPath(); x.rect(-400,y,700,46); x.clip(); x.fillStyle=x===c?'#FF5DB8':'#000'; x.fillRect(-400,y,700,46); x.fillStyle=x===c?k:'#000'; for(let q=-10;q<24;q++){ x.beginPath(); x.moveTo(q*36,y+46); x.lineTo(q*36+18,y+46); x.lineTo(q*36+64,y); x.lineTo(q*36+46,y); x.fill(); } x.restore(); });
    haz(0); haz(1048);
-   solid(x=>vcol(x,'サンドボックス',124,66,106,107,'dot',x===c?k:'#000')); solid(x=>vcol(x,'人工知能の遊び場',34,78,34,39,'dot',x===c?'#3A1580':'#000'));
-   solid(x=>{ x.fillStyle=x===c?k:'#000'; rrect(x,20,846,160,96,10); x.fill(); }); [...'工事中'].forEach((ch,i)=>vcol(c,ch,50+i*50,868,48,0,'dot','#FF8FD0'));
+   const u=15.2, v=17, t='PLAYGROUND', W=pxW(t)*u; solid(x=>{ x.save(); x.translate(100+v*3.5,448-W/2); x.rotate(Math.PI/2); pxText(x,t,u,v,x===c?k:'#000'); x.restore(); });
+   solid(x=>{ x.fillStyle=x===c?k:'#000'; x.fillRect(20,858,160,84); }); c.save(); c.translate(100-pxW('BETA')*6.4/2,877.6); pxText(c,'BETA',6.4,6.4,'#FF8FD0'); c.restore();
    solid(x=>osx(x,20,976,160,x===c?k:'#000')); }}
 };
 function obiArt(p){
@@ -1170,10 +1171,10 @@ function obiArt(p){
  const sp=OW.b, fr=OW.b+OW.s;
  [c,m].forEach(x=>{ x.save(); x.translate(fr,0); }); c.save(); c.beginPath(); c.rect(0,0,OW.f,OW.h); c.clip(); if(!O.foil){ m.beginPath(); m.rect(0,0,OW.f,OW.h); m.clip(); } O.d(c,foil); c.restore(); [c,m].forEach(x=>x.restore());
  /* spine: what you read when the tape is on a shelf */
- const mx=sp+OW.s/2, L=[...O.jp].length, s=Math.min(96,520/L), sol=(fn)=>{ fn(c,O.i); if(O.foil) fn(m,'#000'); };
+ const mx=sp+OW.s/2, sol=(fn)=>{ fn(c,O.i); if(O.foil) fn(m,'#000'); };
  sol((x,k)=>{ centered(x,n,mx,96,F(900,64,'expanded'),k); x.fillStyle=k; x.fillRect(sp+24,122,OW.s-48,4); });
- sol((x,k)=>vcol(x,O.jp,mx+14,156,s,s*1.04,O.fam,k)); sol((x,k)=>turned(x,O.la,sp+22,160,F(700,18,'expanded'),x===c?O.a:k,'1px'));
- sol((x,k)=>{ centered(x,'SIDE A',mx,900,F(800,24,'expanded'),k); centered(x,'C60',mx,932,F(500,22),k); osx(x,sp+26,1010,OW.s-52,k); });
+ sol((x,k)=>big(x,O.nm,mx+16,154,Math.min(690,O.nm.length*56),58,s=>F(800,s,'expanded'),k)); sol((x,k)=>turned(x,O.la,sp+30,156,F(700,20,'expanded'),x===c?O.a:k,'1px'));
+ sol((x,k)=>{ centered(x,'SIDE A',mx,910,F(800,24,'expanded'),k); centered(x,'C60',mx,942,F(500,22),k); osx(x,sp+26,1010,OW.s-52,k); });
  /* back flap */
  sol((x,k)=>{ x.save(); x.strokeStyle=k; x.lineWidth=2; x.strokeRect(20,60,OW.b-44,974); x.restore(); turned(x,'SAM OSH  ·  SELECTED WORKS  ·  '+n+' / '+pad(N),62,96,F(700,24,'expanded'),k,'1px'); });
  c.save(); c.translate(30,900); c.fillStyle='#fff'; c.fillRect(0,0,OW.b-64,112); barcode(c,8,8,OW.b-80,84,'#111',PROJECTS.indexOf(p)+3); c.font=MONO(11); c.fillStyle='#111'; c.fillText('OSH-0'+n,10,106); c.restore();
