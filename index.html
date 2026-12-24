@@ -56,6 +56,8 @@ body.dark .top{color:var(--paper)}
 .band{position:fixed;top:0;left:0;right:0;background:#000;color:#fff;border-bottom:1px solid #2d2d2d;padding:calc(env(safe-area-inset-top,0px) + 82px) max(4vw,16px,env(safe-area-inset-right,0px)) clamp(16px,2.6vh,28px) max(4vw,16px,env(safe-area-inset-left,0px));font-family:Inter,Helvetica,Arial,sans-serif;pointer-events:none}
 .band p{margin:0;font-weight:500;font-size:clamp(28px,4.6vw,76px);line-height:1.04;letter-spacing:-.05em;transition:opacity .45s;white-space:nowrap}
 .band br{display:none}
+/* a phone on its side: the headline shares the header row, which gives the tapes and the caption their own space */
+@media(max-height:480px) and (min-width:740px){.band{padding-top:calc(env(safe-area-inset-top,0px) + 25px);padding-bottom:17px;padding-left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 122px)}.band p{font-size:24px}.now{bottom:12px}.now h2{max-width:none;font-size:22px}.now p{display:inline}.nav{bottom:12px}}
 body.seq .band p{opacity:0}
 body.seq .band{border-color:transparent}
 body.seq .top{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s linear .35s}
@@ -1469,8 +1471,8 @@ const CAM={}, bandH=()=>$('#band').offsetHeight; /* black top; the stage is what
 function computeCams(){
  const f=Math.tan(camera.fov*Math.PI/360)*2, fit=(h,w)=>Math.max(h/f, w/(f*camera.aspect));
  const tall=camera.aspect<.8, bh=bandH(), st=(innerHeight-bh)/innerHeight; document.documentElement.style.setProperty('--band',bh+'px');
- const dl=tall?Math.max(fit(11.8/.57/st,10.3)):fit(10/.56/st,0), up=f*dl*bh/innerHeight/2; /* look higher, so the tapes sit in the middle of the stage */
- const ly=(tall?-.55:.25)+up; CAM.land={pos:new THREE.Vector3(0,ly+3.15,dl), tgt:new THREE.Vector3(0,ly,0), d:dl};
+ const low=!tall&&innerHeight<=480, dl=tall?Math.max(fit(11.8/.57/st,10.3)):fit(10/(low?.5:.56)/st,0), up=f*dl*bh/innerHeight/2; /* look higher, so the tapes sit in the middle of the stage */
+ const ly=(tall?-.55:low?-2.1:.25)+up; CAM.land={pos:new THREE.Vector3(0,ly+3.15,dl), tgt:new THREE.Vector3(0,ly,0), d:dl};
  const ph=PT-PB, mid=PY+(PT+PB)/2, dp=fit(ph*(tall?1.24:1.36),9.6*1.2), ty=mid+(tall?ph*.03:-ph*.045); CAM.player={pos:new THREE.Vector3(0,ty+dp*.05,dp), tgt:new THREE.Vector3(0,ty,0)};
  CAM.closeZ=Math.max(4, dl-10/(.78*f));
 
