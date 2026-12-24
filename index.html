@@ -111,6 +111,10 @@ body.seq .wm{opacity:0;transform:scale(1.14)}
 .pt.on{visibility:visible}
 .pt.tall{flex-direction:column;justify-content:flex-start;align-items:center!important;text-align:center;gap:.06em}
 .pt span{display:block}
+/* on a wide screen the player stands in the middle, so the name is set either side of it */
+.pt.duo{display:grid;grid-template-columns:minmax(0,1fr) var(--pw) minmax(0,1fr);letter-spacing:-.035em;word-spacing:.12em}
+.pt.duo span:first-child{grid-column:1;justify-self:end}
+.pt.duo span:last-child{grid-column:3;justify-self:start}
 .pt i{display:inline-block;font-style:normal;transform:translateY(70%);opacity:0;transition:transform 1s cubic-bezier(.16,.84,.2,1),opacity .5s}
 .pt.on i{transform:none;opacity:1}
 @media(max-aspect-ratio:4/5){.wm{flex-direction:column;align-items:flex-start;justify-content:space-between;font-size:min(34vw,26vh);padding:calc(env(safe-area-inset-top,0px) + 9vh) 4vw 15vh}.wm span:last-child{align-self:flex-end}.pt{align-items:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 74px)}}
@@ -308,7 +312,7 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
 .sbx-frame:hover video{transform:scale(1.03)}
 .sbx-frame.phone{background:radial-gradient(120% 90% at 50% 40%,#2a2340,#0c0b10)}
 .sbx-frame.phone video{object-fit:contain;padding:18px 0}
-.sbx-frame.emb{aspect-ratio:16/9}
+.sbx-frame.emb,.sbx-frame.wide{aspect-ratio:16/9}
 .sbx-frame.emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .sbx-frame.empty{display:grid;place-items:center;border:1px dashed rgba(255,255,255,.22);background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px)}
 .sbx-frame.empty span{font-family:'Fragment Mono',ui-monospace,monospace;font-size:14px;color:#8a8a8a}
@@ -445,7 +449,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 /* ---------- Project data: add a tape by adding an object here ---------- */
 const IMG = 'https://framerusercontent.com/images/';
 const PROJECTS = [
- {id:'carta', title:'Carta Brand Operating System', short:'Carta', sub:'Brand Operating System',
+ {id:'carta', duo:['CARTA','BRAND OS'], title:'Carta Brand Operating System', short:'Carta', sub:'Brand Operating System',
   category:'Brand Systems Design', role:'Brand Systems, Art Direction, Illustration', duration:'4 months',
   url:'https://www.oshsam.com/work/carta', motif:'system',
   env:'#E8E5E0', fx:{s:0,fg:'light',c:['#161615','#1F1F1E','#FF7F55','#F6F1EB']}, grad:['#FFC3AE','#D6D2CC','#FBEDE6'], paper:'#161616', ink:'#F2F0EC', a:'#FF6A3D', b:'#8C8C8C', c:'#FFC2AE',
@@ -460,7 +464,7 @@ const PROJECTS = [
    {h:'My role',l:["Turning the system into templates,","illustration systems, motion storyboards,","mockups and production-ready asset libraries."]},
    {h:'Outcome',l:["A single source of truth","that reduced repetitive production work","and freed the creative team for higher-value initiatives."]}],
   team:[['Creative Director','Dave Breckon','Vision & creative'],['Brand Designer','Sam Osh','Systems design, illustration, templates & asset libraries'],['Brand Designer','Darby Nelson','Implementation & documentation']]},
- {id:'summit', title:'Creative Summit', short:'Creative Summit', sub:'New York, event identity',
+ {id:'summit', duo:['CREATIVE','SUMMIT'], title:'Creative Summit', short:'Creative Summit', sub:'New York, event identity',
   category:'Event Identity', role:'Visual Design, Illustration, Print Design', duration:'',
   url:'', motif:'campaign',
   env:'#D9DFEF', fx:{s:0,fg:'light',c:['#0B36A0','#0F43BC','#F4651E','#F3EADB']}, grad:['#9DB6F2','#F5C518','#F3EADB'], paper:'#F5C518', ink:'#141414', a:'#1141B5', b:'#F3EADB', c:'#EF3E23',
@@ -472,7 +476,7 @@ const PROJECTS = [
    {h:'',l:["Most of the team isn't based in New York,","so the theme became an admission ticket","to the wonders of the NY office."]},
    {h:'',l:["As the only designer on the project,","I took that ticket across posters, a neighborhood field guide,","wayfinding, check-in and a cap."]},
    {h:'',l:["I later rebuilt the ticket as an interactive piece.","Cutting it opens a site for the event."]}]},
- {id:'360', title:'360 Private Equity Campaign', short:'Carta 360', sub:'Private Equity Campaign',
+ {id:'360', duo:['CARTA','360'], title:'360 Private Equity Campaign', short:'Carta 360', sub:'Private Equity Campaign',
   category:'Carta Campaign', role:'Campaign Lead, Visual Design, Art Direction', duration:'3 weeks',
   url:'https://www.oshsam.com/work/360campaign', motif:'campaign',
   env:'#ECE3DC', fx:{s:0,fg:'light',c:['#0B0B0B','#141414','#FF7043','#F4F1EC']}, grad:['#FFB08F','#D6D2CC','#F6ECE4'], paper:'#FF6A3D', ink:'#141414', a:'#141414', b:'#F4F1EA', c:'#F4F1EA',
@@ -484,7 +488,7 @@ const PROJECTS = [
    {h:'My role',l:["Concept development, art direction, illustration,","motion storyboarding","and AI-assisted mockup workflows."]},
    {h:'Outcome',l:["A campaign that introduced Carta to private equity,","and tested the visual principles","behind Carta's broader brand system."]}],
   team:[['Creative Director','','Stakeholders, creative review & strategic direction'],['Campaign Lead','Sam Osh','Concept, art direction, illustration, motion storyboards & AI mockup workflows'],['Strategist','','Audience research & messaging strategy'],['Copywriter','','Campaign messaging & copy']]},
- {id:'padel', title:'Padel Haus', short:'Padel Haus', sub:'Brand Identity',
+ {id:'padel', duo:['PADEL','HAUS'], title:'Padel Haus', short:'Padel Haus', sub:'Brand Identity',
   category:'Brand Identity', role:'Brand Strategy, Art Direction, Visual Identity', duration:'2 weeks',
   url:'https://www.oshsam.com/work/padelhaus', motif:'court',
   env:'#D4E6D1', fx:{s:0,fg:'light',c:['#1B5A35','#3C9A5C','#BDF27F','#F6F8E6']}, grad:['#C6FD94','#93CFAD','#F6F1E4'], paper:'#F6F1E4', ink:'#1E5B37', a:'#1E5B37', b:'#C6FD94', c:'#111111',
@@ -495,7 +499,7 @@ const PROJECTS = [
   secs:[{h:'Overview',l:["A brand identity for a new padel club in Indonesia,","across digital, physical and launch touchpoints."]},
    {h:'Scope',l:["Brand strategy, art direction, illustration,","signage, merchandise and visual system development,","with the founders, architects and interior team."]},
    {h:'Outcome',l:["The final direction balanced","a clean architectural feel","with the energy of padel."]}]},
- {id:'warriors', title:'Golden State Warriors × Carta', short:'GSW × Carta', sub:'Partnership Campaign',
+ {id:'warriors', duo:['GSW','× CARTA'], title:'Golden State Warriors × Carta', short:'GSW × Carta', sub:'Partnership Campaign',
   category:'Partnership Campaign\u00a0/ Experiential Design', role:'Visual Design, Art Direction, Production Design', duration:'2 weeks',
   url:'https://www.oshsam.com/work/warriors', motif:'arena',
   env:'#E9E2DC', fx:{s:3,fg:'light',c:['#12306F','#2A57B4','#FFC72C','#0A1838']}, grad:['#FFB08F','#3A3F4A','#F4F1EA'], paper:'#141414', ink:'#F4F1EA', a:'#FFC72C', b:'#8C8C8C', c:'#FF6A3D',
@@ -506,7 +510,7 @@ const PROJECTS = [
    {h:'Challenge',l:["Carta's brand had to work in a sports and event setting,","consistent across arena, digital,","merchandise and experiential touchpoints."]},
    {h:'My role',l:["Concept development, visual design, production","and vendor-ready assets: arena signage, rally towels,","merchandise, digital displays, social and event collateral."]},
    {h:'Outcome',l:["A cohesive partnership identity","that launched the collaboration at Chase Center,","and a flexible asset system for future activations."]}]},
- {id:'motion', title:'Motion Archive', short:'Motion', sub:'Archive 2016 to 2026',
+ {id:'motion', duo:['MOTION','ARCHIVE'], title:'Motion Archive', short:'Motion', sub:'Archive 2016 to 2026',
   blocks:[{t:'grid',items:[
    {v:'1197852833',h:'8d2809dd38',title:'Render',d:'0:07'},
    {v:'125976939',h:'cc7bdf9d0b',title:'Brass Skull Monkeys',d:'0:02'},
@@ -524,7 +528,7 @@ const PROJECTS = [
   pal:['#141414','#F4F1EA','#FF4A1C','#FF9B2F','#7A2BFF'],
   images:['sInk4308OTCiWluuO4uveIFbdY.webp','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif','pivZUDSBzatg9iBwQdh5rna6gv4.gif','qjMTVUvspXPMOp8AGCWER4NWHFU.gif','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif'],
   secs:[{h:'',l:["A collection of motion design, animation","and visual experiments,","created across client work, personal projects and explorations."]}]},
- {id:'confirm', title:'Confirm HR', short:'Confirm HR', sub:'Illustration System',
+ {id:'confirm', duo:['CONFIRM','HR'], title:'Confirm HR', short:'Confirm HR', sub:'Illustration System',
   category:'Illustrations', role:'Visual Design, Illustration, Iconography, Product Marketing', duration:'2–4 weeks',
   url:'https://www.oshsam.com/work/confirm', motif:'people',
   env:'#E2DBF2', fx:{s:5,fg:'dark',c:['#CDBFFA','#6E55DD','#F0806E','#FFF6EA']}, grad:['#C3B1FF','#FFCDE5','#B7EAD9'], paper:'#F6F3FF', ink:'#20124D', a:'#6A4CFF', b:'#FFB4D9', c:'#27C2A0',
@@ -534,7 +538,7 @@ const PROJECTS = [
   secs:[{h:'Overview',l:["Confirm HR is a performance management","and employee engagement platform,","supporting feedback, recognition, check-ins and performance reviews."]},
    {h:'My role',l:["A custom illustration and iconography system","to make workplace experiences","feel more approachable and human."]},
    {h:'Deliverables',l:["Character illustrations, product visuals and iconography","for the platform, marketing,","onboarding and educational content."]}]},
- {id:'podcast', title:'Data Minute Podcast', short:'Data Minute', sub:'Podcast Identity',
+ {id:'podcast', duo:['DATA','MINUTE'], title:'Data Minute Podcast', short:'Data Minute', sub:'Podcast Identity',
   category:'Podcast Identity', role:'Visual system, Motion', duration:'', noMeta:true,
   url:'https://www.oshsam.com/work/podcast', motif:'wave',
   env:'#E6DDD8', fx:{s:0,fg:'light',c:['#131415','#1B1C1D','#FF7350','#F5F2EE']}, grad:['#FF8A5C','#3A2622','#F4E6DC'], paper:'#141516', ink:'#F2F2F2', a:'#FF6A3D', b:'#F2F2F2', c:'#FF6A3D',
@@ -545,7 +549,7 @@ const PROJECTS = [
    {h:'My role',l:["Defining the look and feel,","building a flexible visual system","and creating motion graphics for the opening title."]},
    {h:'Collaboration',l:["With Peter Walker, the video team and the social team,","across thumbnails, episode graphics,","motion assets and promotional content."]},
    {h:'Outcome',l:["A consistent, scalable identity","for future episodes."]}]},
- {id:'sandbox', title:'AI Sandbox', short:'AI Sandbox', sub:'Vibe-coded apps', wip:true,
+ {id:'sandbox', duo:['AI','SANDBOX'], title:'AI Sandbox', short:'AI Sandbox', sub:'Vibe-coded apps', wip:true,
   category:'Side projects · In progress', role:'Concept, design and build, with AI', duration:'Ongoing',
   url:'', motif:'grid',
   env:'#DCD6EA', fx:{s:7,fg:'light',c:['#1A1238','#5B3BB8','#FF8FC4','#FFE3C2']}, grad:['#C6A8FF','#1B1626','#F2EEF8'], paper:'#121018', ink:'#F2EEF8', a:'#C6A8FF', b:'#F2EEF8', c:'#8FE6EA',
@@ -555,7 +559,9 @@ const PROJECTS = [
     desc:'A daily fortune draw at a holographic shrine. Shake the can, pull a stick, then keep, tie or share your fortune, and trade luck with friends.', tags:['3D web','Daily ritual','Cloudflare Workers']},
    {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', embed:'https://passport.cuppaosh.workers.dev/showcase', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', phone:true,
     desc:'A travel diary shaped like a passport. Every trip becomes a pixel-art stamp, with a countdown to the next one and room to plan the trip with friends.', tags:['Mobile-first','Pixel art','Holographic UI']},
-   {soon:true},{soon:true}],
+   {name:'Phase', url:'phase/', embed:'phase/showcase', v:'media/sandbox/phase.mp4', poster:'media/sandbox/phase.webp', live:!matchMedia('(pointer:coarse)').matches,
+    desc:'A visual mixer for conference design. Blend moving patterns on a crossfader, then see them at once on the stage screen, the pass, the banner, the kiosk and the poster. Spec work, best on a desktop.', tags:['Spec work','Generative patterns','Live mockups']},
+   {soon:true}],
   secs:[{h:'Overview',l:["A running shelf of small apps,","built with AI as a design partner","to test ideas quickly in the browser."]},
    {h:'Status',l:["Work in progress.","New tracks get added as they ship."]}]}
 ];
@@ -989,20 +995,20 @@ function jcard(p,img,X=[]){
   const fy=ty+sq*2+g; c.fillStyle=cr; c.fillRect(x0,fy,w,1040-m-g-fy); const by=(fy+1040-m-g)/2;
   c.fillStyle=bk; c.strokeStyle=bk; c.lineWidth=3; c.textBaseline='middle'; c.strokeRect(x0+14,by-19,82,38); c.textAlign='center'; c.font='600 24px Inter, Archivo, sans-serif'; c.fillText('carta',x0+55,by+1);
   c.font=F(800,19,'expanded'); c.fillText('SAM OSH',cx+6,by+2); c.textAlign='right'; c.fillText(n+' / '+pad(PROJECTS.length),x0+w-14,by+2); c.textAlign='left'; c.textBaseline='alphabetic';
- } else if(L==='sandbox'){ /* the shelf: title, a 2x2 of apps with two empty slots, and a work-in-progress stamp */
-  const bg='#121018', lav='#C6A8FF', pk='#FF7AC8', wh='#F2EEF8';
-  c.fillStyle=bg; c.fillRect(0,0,660,1040);
-  c.fillStyle=lav; c.font=MONO(16); c.fillText('SAM OSH',OX,58); c.textAlign='right'; c.fillText(n+' / SIDE PROJECTS',616,58); c.textAlign='left';
-  c.fillStyle=wh; fitFont(c,'SANDBOX',900,'expanded',120,OT); const ss=parseFloat(c.font.match(/(\d+(\.\d+)?)px/)[1]); c.fillText('AI',OX-3,88+ss*.8); c.fillText('SANDBOX',OX-3,88+ss*1.65);
-  c.fillStyle=lav; c.font=MONO(16); c.fillText('VIBE-CODED APPS, BUILT WITH AI',OX,120+ss*1.65);
-  const gy=170+ss*1.65, g=14, tw=(OT-g)/2, th=Math.min(260,(960-gy-g)/2);
-  [[0,0],[1,0],[0,1],[1,1]].forEach(([cx,cy],i)=>{ const x=OX+cx*(tw+g), y=gy+cy*(th+g);
-   if(X[i]){ tile(c,X[i],x,y,tw,th,.5,i===1?.35:.5,i===1?1:1.05); c.strokeStyle='rgba(242,238,248,.25)'; c.lineWidth=2; c.strokeRect(x+1,y+1,tw-2,th-2); }
-   else { c.save(); c.setLineDash([8,8]); c.strokeStyle='rgba(242,238,248,.35)'; c.lineWidth=2; c.strokeRect(x+1,y+1,tw-2,th-2); c.restore(); c.fillStyle='rgba(242,238,248,.5)'; c.font=MONO(16); c.textAlign='center'; c.fillText('A'+(i+1)+' · SOON',x+tw/2,y+th/2+6); c.textAlign='left'; }
-   c.fillStyle=pk; c.font=MONO(14); if(X[i]){ c.fillStyle='rgba(18,16,24,.8)'; c.fillRect(x+10,y+10,40,24); c.fillStyle=pk; c.fillText('A'+(i+1),x+18,y+27); } });
-  /* stamp */
-  c.save(); c.translate(500,928); c.rotate(-.08); c.strokeStyle=pk; c.lineWidth=3; c.strokeRect(-104,-24,208,48); c.fillStyle=pk; c.font=F(800,20,'expanded'); c.textAlign='center'; c.fillText('IN PROGRESS',0,8); c.restore();
-  c.fillStyle=lav; c.fillRect(OX,984,OT,2); c.font=MONO(14); c.fillText('OMIKUJI · PASSPORT · +2',OX,1014); c.textAlign='right'; c.fillText('SIDE A · C60',616,1014); c.textAlign='left';
+ } else if(L==='sandbox'){ /* the eye of the machine and the hand that prompts it, on a sheet of foil. fx is the foil mask, drawn from the same shapes */
+  const bg='#17132A', lav='#D3C3FF', pk='#F27FC1', x0=OB, y0=338, ph=446, W=660-x0; c.fillStyle=bg; c.fillRect(0,0,660,1040);
+  const M=(t,x,y,s,col)=>{ c.font=`400 ${s}px "Fragment Mono", monospace`; c.fillStyle=col; c.fillText(t,x,y); };
+  c.letterSpacing='-3px'; M('AI',OX-7,150,128,pk); c.font='400 100px "Fragment Mono", monospace'; const fs=100*(OT+6)/c.measureText('Sandbox').width; M('Sandbox',OX-4,150+fs*1.0,fs,lav); c.letterSpacing='0px';
+  M('THREE BROWSER EXPERIMENTS',OX,150+fs+44,18,lav);
+  c.fillStyle='#CDBBFF'; c.fillRect(0,y0,660,ph); if(p.fxm){ p.fxm.fillStyle='#fff'; p.fxm.fillRect(0,y0,660,ph); }
+  const ink=(x,y,w,h,col)=>{ c.fillStyle=col; c.fillRect(x,y,w,h); if(p.fxm){ p.fxm.fillStyle='#000'; p.fxm.fillRect(x,y,w,h); } };
+  for(let y=y0+28;y<y0+ph;y+=30) for(let x=244-60;x<660;x+=30) ink(x-1.5,y-1.5,3,3,bg);
+  const px=(R,x,y,q,col)=>R.split(' ').forEach((r,j)=>[...r].forEach((v,i)=>{ if(v==='1') ink(x+i*q,y+j*q,q+.5,q+.5,col); }));
+  const q=30, ex=244, ey=y0+28;
+  px('00001110000 00111111100 01110001110 11001110011 10011111001 11001110011 01110001110 00111111100 00001110000',ex,ey,q,bg);
+  const ar='10000 11000 11100 11110 11111 11100 10110 00110'; ar.split(' ').forEach((r,j)=>[...r].forEach((v,i)=>{ if(v==='1') ink(ex+(6+i)*q-7,ey+(5+j)*q-7,q+14,q+14,bg); })); px(ar,ex+6*q,ey+5*q,q,pk);
+  p.apps.filter(a=>!a.soon).forEach((a,i)=>{ const y=842+i*52; M(pad(i+1),OX,y,24,pk); M(a.name.toUpperCase(),OX+72,y,24,lav); });
+  c.fillStyle='rgba(211,195,255,.35)'; c.fillRect(OX,978,OT,2); M('SAM OSH',OX,1012,16,lav); c.textAlign='right'; M('SIDE A · C60',616,1012,16,lav); c.textAlign='left';
  } else if(L==='sky'){ /* the club itself is the cover: the white house under a tall sky, labels set quietly in the sky */
   const dk='#123B25', cr='#F6F1E4', im=X[0];
   const W=660, PW=540, top=1040-110-PW; /* picture sits on the credits band, full width, its sky carried up */
@@ -1215,13 +1221,14 @@ window.__obi=id=>obiArt(PROJECTS.find(q=>q.id===id))[0].toDataURL();
 /* long paper fibres and pulp, for the bump */
 const fibreTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=512; const x=c.getContext('2d'), R=rng(77); x.fillStyle='#808080'; x.fillRect(0,0,256,512); for(let i=0;i<2600;i++){ const v=90+R()*80|0; x.strokeStyle=`rgba(${v},${v},${v},.35)`; x.lineWidth=.6+R(); const a=R()*TAU, l=3+R()*13, px=R()*256, py=R()*512; x.beginPath(); x.moveTo(px,py); x.quadraticCurveTo(px+Math.cos(a)*l*.5+R()*3,py+Math.sin(a)*l*.5,px+Math.cos(a)*l,py+Math.sin(a)*l); x.stroke(); }
  return new THREE.CanvasTexture(c); })();
-/* one foil for bands and stickers. k: 0 sweep, 1 cracked ice, 2 rays from the middle, 3 dots */
+/* one foil for bands and stickers. k: 0 sweep, 1 cracked ice, 2 rays from the middle, 3 dots, 4 pixels */
 const FOILGL=`uniform float uHT,uFK,uFS; uniform sampler2D uMask;
 vec2 fh2(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453); }
 vec3 foilC(vec2 p,vec2 uvc,vec3 n,out float gl){
  float tilt=n.x*1.9+n.y*1.5, h=dot(p,vec2(.55,.83))*.16, b=1.;
  if(uFK>.5&&uFK<1.5){ vec2 q=p*3.4, i=floor(q), f=fract(q); float d1=9.; vec2 id=vec2(0.); for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 g=vec2(float(x),float(y)), o=fh2(i+g), r=g+o-f; float d=dot(r,r); if(d<d1){ d1=d; id=i+g; } } vec2 r=fh2(id+7.); h+=r.x*.9; b=.62+.6*pow(.5+.5*sin(6.2832*(r.y+tilt*1.4)),3.); }
  else if(uFK>1.5&&uFK<2.5){ vec2 c=uvc-.5; float a=atan(c.y,c.x)/6.2832; h=a*4.+length(c)*1.2; b=.62+.6*pow(.5+.5*sin(6.2832*(a*6.+tilt*1.2)),2.); }
+ else if(uFK>3.5){ vec2 q=vec2(5.2-p.x-3.66,-.2-p.y-2.44)/.3, i=floor(q), r=fh2(i+40.); h=dot((i+.5)*.3,vec2(.5,.75))*.2+r.x*.13; b=.84+.34*pow(.5+.5*sin(6.2832*(r.y+tilt*1.3)),2.); } /* square pixels, on the cover's own 30 px grid */
  else if(uFK>2.5){ vec2 q=p*7., f=fract(q)-.5; h+=fh2(floor(q)).x*.35; b=.78+.5*smoothstep(.36,.3,length(f)); }
  vec3 c=.6+.4*cos(6.2832*(h+tilt*.8+uHT*.012+vec3(0.,.33,.67)));
  gl=smoothstep(.72,1.,1.-abs(fract(h*.5+tilt*.7+uHT*.02)-.5)*2.);
@@ -1277,8 +1284,7 @@ const STUCK={
  '360':[['ref',500,806,3.3,-.12,2]],
  padel:[['ball',540,370,2.5,-.3,1],['ball',356,372,1.5,.7,2,{c:'#F2F2F2'}],['tagline',300,560,1.6,-.22,0],['ball',452,520,1.05,2.1,1,{c:'#FFC1DD'}],['ball',606,250,.8,1.2,3,{c:'#BFE0FF'}]],
  confirm:[['check',590,930,1.7,-.2,2],['bubble',250,72,1.4,-.1,1]],
- podcast:[['mic',560,176,2.1,.22,0]],
- sandbox:[['bucket',314,760,1.9,-.16,3],['cursor',520,790,1.9,.1,1],['spark',604,560,.9,.2,0]]
+ podcast:[['mic',560,176,2.1,.22,0]]
 };
 function stickerArt(kind,o){
  const S=LITE?224:320, mk=()=>{ const c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'); x.setTransform(S/100,0,0,S/100,S/2,S/2); x.lineJoin=x.lineCap='round'; return [c,x]; };
@@ -1333,14 +1339,17 @@ function buildCase(p,stand){
  lid.position.set(0,3.5,.85); grp.add(lid);
  const lidClear=clear.clone(); lidClear.opacity=cv==='holo'?.045:.05; if(cv==='holo') lidClear.envMapIntensity=1.6; plastic(lidClear,lidClear.opacity,.4,.34); { const g=new THREE.BoxGeometry(10.9,7,.07).translate(0,-3.5,0); const m=new THREE.Mesh(g,lidClear); m.renderOrder=3; lid.add(m); lid.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge)); }
  const tex=new THREE.CanvasTexture(jcard(p,null)); tex.encoding=THREE.sRGBEncoding; tex.anisotropy=ANISO;
- const card=new THREE.MeshBasicMaterial({map:tex, transparent:true, toneMapped:false});
+ /* a cover with foil in it carries a mask, printed from the same drawing */
+ let card, mk=null; if(p.id==='sandbox'){ const mc=document.createElement('canvas'); mc.width=1040; mc.height=660; p.fxm=mc.getContext('2d'); p.fxm.fillRect(0,0,1040,660); p.fxm.setTransform(0,1,-1,0,1040,0); tex.image=jcard(p,null); mk=new THREE.CanvasTexture(mc); mk.anisotropy=ANISO;
+  card=foilPatch(new THREE.MeshStandardMaterial({map:tex,roughness:.5,metalness:0,envMapIntensity:.6,transparent:true}),{uFK:{value:4},uFS:{value:1},uMask:{value:mk}},'card'); }
+ else card=new THREE.MeshBasicMaterial({map:tex, transparent:true, toneMapped:false});
  const back=new THREE.MeshStandardMaterial({color:'#EDEAE3', roughness:.9, transparent:true});
  const front=new THREE.Mesh(new THREE.PlaneGeometry(10.4,6.6).translate(0,-3.5,-.05),card); lid.add(front);
  const rear=new THREE.Mesh(new THREE.PlaneGeometry(10.4,6.6).rotateY(Math.PI).translate(0,-3.5,-.06),back); lid.add(rear);
  const obi=buildObi(p,grp), stk=buildStickers(p,lid);
  [clear,lidClear,edge,card,back,...stk,...(obi?[obi.mat,obi.ao]:[])].forEach(m=>mats.push({m,o:m.opacity}));
  if(metal){ metal.transparent=true; mats.push({m:metal,o:1}); }
- if(COVERS[p.id]||JX[p.id]){ loadJ(p).then(([img,X])=>{ tex.image=jcard(p,img,X); tex.needsUpdate=true; }); }
+ if(COVERS[p.id]||JX[p.id]){ loadJ(p).then(([img,X])=>{ tex.image=jcard(p,img,X); tex.needsUpdate=true; if(mk) mk.needsUpdate=true; }); }
  else setTimeout(()=>{ const pc=document.createElement('canvas'); pc.width=pc.height=660; plateDraw(pc,p,0,1.5); tex.image=jcard(p,pc); tex.needsUpdate=true; },0);
  stand.add(grp);
  return {grp,lid,mats,obi,fade:1};
@@ -2007,13 +2016,18 @@ function wmUpdate(){
 function showTitle(i){
  setDisplay(i,'stop');
  const p=PROJECTS[i], pt=$('#pt'), t=p.short.toUpperCase();
- const tall=innerWidth<innerHeight*.8, words=[t]; let k0=0;
- pt.classList.remove('on'); pt.classList.toggle('tall',tall);
+ const tall=innerWidth<innerHeight*.8, words=tall?[t]:p.duo; let k0=0;
+ pt.classList.remove('on'); pt.classList.toggle('tall',tall); pt.classList.toggle('duo',!tall); pt.style.fontStretch='';
  pt.innerHTML=words.map(wd=>`<span>${[...wd].map(ch=>`<i style="transition-delay:${(k0++)*50}ms">${ch===' '?'&nbsp;':esc(ch)}</i>`).join('')}</span>`).join('');
  let col=hexRGB(p.a); if(Math.max(...col)-Math.min(...col)<40) col=hexRGB(p.c);
- pt.style.setProperty('--ptc',`rgb(${mixRGB(col,tall?[255,255,255]:[0,0,0],tall?.22:.7).map(Math.round).join(',')})`);
- pt.style.fontSize='100px'; const w=Math.max(...[...pt.children].map(s=>s.getBoundingClientRect().width))||1;
- pt.style.fontSize=Math.min(100*innerWidth*.9/w, innerHeight*(tall?.075:.5))+'px';
+ pt.style.setProperty('--ptc',`rgb(${mixRGB(col,[255,255,255],.22).map(Math.round).join(',')})`);
+ pt.style.fontSize='100px'; const K=[...pt.children], wide=k=>k.getBoundingClientRect().width||1;
+ if(tall) pt.style.fontSize=Math.min(100*innerWidth*.9/wide(K[0]), innerHeight*.075)+'px';
+ else { /* one size for both words. the long one is set narrower and the short one wider, so each fills its side */
+  const gap=Math.max(20,innerWidth*.022), pw=innerHeight*.466+gap*2, side=(innerWidth-pw)/2-gap; pt.style.setProperty('--pw',pw+'px');
+  const at=v=>K.map(k=>{ k.style.fontStretch=v+'%'; return wide(k); }), lo=at(80), hi=at(125), f=Math.min(...lo.map(v=>side/v),innerHeight*.0034); pt.style.fontSize=100*f+'px';
+  K.forEach((k,i)=>{ k.style.fontStretch=(80+45*Math.max(0,Math.min(1,(side/f-lo[i])/(hi[i]-lo[i]))))+'%'; });
+ }
  requestAnimationFrame(()=>requestAnimationFrame(()=>pt.classList.add('on')));
 }
 
@@ -2246,7 +2260,7 @@ function sandboxHTML(p,copy){
   return `<article class="sbx-row"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>
    <ul class="sbx-tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
    <a class="sbx-go" href="${esc(a.url)}" target="_blank" rel="noopener">Open the app ${OUT}</a></div>
-   <div class="sbx-vis">${a.embed&&CAN_EMBED?`<div class="sbx-frame emb"><iframe src="${esc(a.embed)}" title="${esc(a.name)}" loading="lazy"></iframe></div>`:`<a class="sbx-frame${a.phone?' phone':''}" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(a.name)}"><video src="${esc(a.v)}" poster="${esc(a.poster)}" muted loop playsinline ${RM?'':'autoplay'} preload="metadata"></video></a>`}</div></article>`; }).join('');
+   <div class="sbx-vis">${a.embed&&CAN_EMBED&&a.live!==false?`<div class="sbx-frame emb"><iframe src="${esc(a.embed)}" title="${esc(a.name)}" loading="lazy"></iframe></div>`:`<a class="sbx-frame${a.phone?' phone':a.live!==undefined?' wide':''}" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(a.name)}"><video src="${esc(a.v)}" poster="${esc(a.poster)}" muted loop playsinline ${RM?'':'autoplay'} preload="metadata"></video></a>`}</div></article>`; }).join('');
  return `<section class="sbx-intro"><div class="cs-in">${copy}</div></section><section class="sbx">${rows}</section>`;
 }
 function flat(B){ const out=[];

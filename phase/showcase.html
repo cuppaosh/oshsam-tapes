@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Phase, showcase</title>
+<style>
+html,body{margin:0;height:100%;background:#070709;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1440px;height:810px;transform-origin:0 0;overflow:hidden;background:#070709}
+#cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#cam iframe{position:absolute;inset:0;width:1440px;height:810px;border:0;pointer-events:none}
+#cur{position:absolute;left:0;top:0;width:26px;height:26px;will-change:transform;filter:drop-shadow(0 2px 4px #0009)}
+#ring{position:absolute;left:-17px;top:-17px;width:40px;height:40px;border-radius:50%;border:2px solid #c5fb53;opacity:0}
+#cover{position:absolute;inset:0;background:#070709;transition:opacity .4s}
+#shot{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+a{position:absolute;inset:0;z-index:9}
+</style></head><body>
+<div id="stage"><div id="cam"><iframe id="app" title="Phase" tabindex="-1" aria-hidden="true"></iframe><div id="cur"><div id="ring"></div><svg viewBox="0 0 26 26" width="26" height="26"><path d="M4 2l17 9.5-7.6 1.9L9.6 21z" fill="#fff" stroke="#0b0b0d" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div><canvas id="shot" width="1600" height="900"></canvas><div id="cover"></div></div>
+<a href="./" target="_blank" rel="noopener" aria-label="Open Phase"></a>
+<script>
+(async()=>{
+const $=q=>document.querySelector(q), RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fit=()=>{ const k=Math.max(innerWidth/1440,innerHeight/810); $('#stage').style.transform=`scale(${k}) translate(-50%,-50%)`; }; addEventListener('resize',fit); fit();
+/* the app, opened as a saved mix of its own so a visitor's work in Phase is never read or touched */
+let html=await (await fetch('index.html')).text();
+html=html.replace('<script id="initialData" type="application/json">null','<script id="initialData" type="application/json">'+JSON.stringify({uid:'showcase',pos:0}));
+/* its own renderer is paused: the film decides what is drawn and when */
+const hook=`<script>
+storeMix=()=>{}; busy=true;
+const sch=k=>palette(k), D=(id,pal,o={})=>Object.assign(make(id),{pal,colors:sch(pal)},o);
+S.name='Flagship 2027'; Object.defineProperty(window,'devicePixelRatio',{value:1.5});
+window.film={
+ deck(id,pal,o){ S.decks[0]=D(id,pal,o); S.decks[1]=D(o&&o.b||0,o&&o.bp||'Afterglow'); S.mix=0; S.edit=0; refresh(); },
+ set(o){ Object.assign(S.decks[0],o); syncDials(); padUI(); }, mix(v){ S.mix=v; syncMix(); },
+ view(on,i){ if(on!==mockMode) setView(on); if(on&&i!==undefined&&i!==venue){ venue=i; whenMock(); syncPlay(); } },
+ draw(t){ pos=t; studioRender($('out'),S,t); timeline(); },
+ shot(c,t,i){ mockup(c,S,t,i); }, art(c,t){ render(c,S,t); },
+ thumbs(t){ all('#appGrid canvas').forEach((el,i)=>{ const c=canvas(368,207); mockup(c,S,t,i); el.getContext('2d').drawImage(c,-28,0); }); },
+ at(q){ const r=document.querySelector(q).getBoundingClientRect(); return [r.x+r.width/2,r.y+r.height/2,r]; }
+};
+<\/script>`;
+const at=html.lastIndexOf('</body>'); html=html.slice(0,at)+hook+html.slice(at);
+const fr=$('#app'); await new Promise(r=>{ fr.onload=r; fr.srcdoc=html; }); const F=fr.contentWindow.film; await fr.contentDocument.fonts.ready;
+
+/* ---- the film, a pure function of time ---- */
+const LEN=20, lerp=(a,b,u)=>a+(b-a)*u, cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), io=u=>{ u=cl(u); return u<.5?8*u**4:1-(-2*u+2)**4/2; }, seg=(t,a,b)=>io((t-a)/(b-a));
+F.deck(17,'Moonstone',{b:25}); F.view(false);
+const P={}; ['#monitor','#out','#knobs','#pad','#dscale','#ddensity','#dbend','#fade','#mockups','#studio'].forEach(q=>P[q]=F.at(q));
+F.view(true,1); P.om=F.at('#out'); P.cards=[...Array(6)].map((_,i)=>F.at('#appGrid .tile:nth-child('+(i+1)+'),#appGrid button:nth-of-type('+(i+1)+')')); F.view(false);
+/* camera: which part of the app fills the frame, as centre and zoom */
+const o=P['#out'][2], om=P.om[2], chip=fr.contentDocument.querySelector('#live'); chip.style.transition='opacity .25s'; const WIDE=[720,405,1], FULL=[o.x+o.width/2,o.y+o.height/2,1440/o.width*1.004], KNOB=[1052,372,1.86], TAPES=[545,512,1.36], FM=[om.x+om.width/2,om.y+om.height/2,1440/om.width*1.006];
+const CAM=[[0,FULL],[2.5,FULL],[3.7,WIDE],[4.1,WIDE],[5.0,KNOB],[8.3,KNOB],[9.2,WIDE],[9.9,WIDE],[10.6,TAPES],[11.3,TAPES],[12.0,FM],[18.3,FM],[18.3,FULL],[20,FULL]];
+const CUR=[[0,[900,600]],[3.7,[1000,520]],[4.9,P['#dscale']],[5.9,P['#dscale']],[6.15,P['#ddensity']],[6.95,P['#ddensity']],[7.2,[P['#pad'][0]+58,P['#pad'][1]-25]],[8.3,'pad'],[9.6,P['#mockups']],[10.0,P['#mockups']],[10.75,[P.cards[1][0],P.cards[1][1]]],[20,[P.cards[1][0],P.cards[1][1]]]];
+const CLICK=[9.75,10.85], SHOTS=[1,0,2,3,4,5]; /* pass, stage, banner, kiosk, poster, social */
+/* looks: one system, re-coloured. the opening cuts through three scenes */
+const look=t=>t<.85?[3,'Solar']:t<1.65?[25,'Ember']:t<16.2&&t>=0?[17,'Moonstone']:[17,'Moonstone'];
+let lk='',vw='',th=0; const shot=$('#shot'), cam=$('#cam'), cur=$('#cur'), ring=$('#ring');
+const key=(K,t)=>{ let i=0; while(i<K.length-2&&t>=K[i+1][0]) i++; return [K[i],K[i+1],seg(t,K[i][0],K[i+1][0])]; };
+function frame(t){
+ const l=look(t), id=l.join(); if(id!==lk){ lk=id; F.deck(l[0],l[1],{b:25,bp:'Ember'}); }
+ /* knobs and pad */
+ const pad=u=>[67+19*Math.sin(u*Math.PI*2),63+22*(Math.cos(u*Math.PI*2)-1)*.5]; let q=[67,63];
+ if(l[0]===17){ const s=t<16?Math.round(lerp(100,168,seg(t,5.0,5.9))):100, d=Math.round(lerp(48,82,seg(t,6.15,6.95))); q=pad(seg(t,7.2,8.3)); const back=seg(t,18.2,18.9); F.set({scale:Math.round(lerp(t<9?s:lerp(168,118,seg(t,9,9.8)),100,back)),density:Math.round(lerp(d,48,back)),x:Math.round(q[0]),y:Math.round(q[1])}); }
+ const mock=t>=9.75&&t<18.3, v=t<10.85?0:1; if(vw!==mock+':'+v){ vw=mock+':'+v; F.view(mock,mock?v:undefined); if(mock) F.thumbs(t/LEN); }
+ const pt=(t/LEN*2)%1; if(t<12.15||t>=18.3) F.draw(pt);
+ /* camera */
+ const [a,b,u]=key(CAM,t), z=Math.exp(lerp(Math.log(a[1][2]),Math.log(b[1][2]),u)), x=lerp(a[1][0],b[1][0],u), y=lerp(a[1][1],b[1][1],u); cam.style.transform=`translate(720px,405px) scale(${z}) translate(${-x}px,${-y}px)`;
+ chip.style.opacity=z>1.4?0:1;
+ /* hand */
+ const [c,d,w]=key(CUR,t), pos=k=>k==='pad'?0:k; let A=c[1],B=d[1]; const pp=P['#pad'][2], hand=[pp.x+pp.width*q[0]/100,pp.y+pp.height*(1-q[1]/100)]; if(B==='pad'||A==='pad'){ if(B==='pad'){ A=B=hand; } else A=hand; }
+ let hx=lerp(A[0],B[0],w), hy=lerp(A[1],B[1],w); if(t>5&&t<5.9) hy-=26*seg(t,5,5.9); if(t>=5.9&&t<6.15) hy-=26*(1-seg(t,5.9,6.15)); if(t>6.15&&t<6.95) hy-=26*seg(t,6.15,6.95); if(t>=6.95&&t<7.2) hy-=26*(1-seg(t,6.95,7.2));
+ cur.style.transform=`translate(${hx}px,${hy}px) scale(${1/Math.sqrt(z)})`; cur.style.opacity=t>3&&t<11.5?1:0;
+ let r=0; CLICK.forEach(k=>{ const e=(t-k)/.45; if(e>=0&&e<1) r=1-e; }); ring.style.opacity=r; ring.style.transform=`scale(${1.5-r})`;
+ /* full-frame mockups: hard cuts, each with a slow push */
+ const m0=12, each=1.06, i=Math.floor((t-m0)/each); if(t>=m0&&i<6){ const k=(t-m0-i*each)/each; F.shot(shot,pt,SHOTS[i]); shot.style.opacity=1; shot.style.transform=`scale(${1.0+k*.045})`; } else shot.style.opacity=0;
+}
+window.__seek=t=>frame(((t%LEN)+LEN)%LEN); window.__len=LEN; frame(RM?13.3:0); $('#cover').style.opacity=0; window.__ready=true;
+if(RM||location.hash==='#rec') return;
+let vis=true, last=0, T=0; new IntersectionObserver(e=>{ vis=e[0].isIntersecting; }).observe($('#stage'));
+(function loop(n){ requestAnimationFrame(loop); const dt=n-last; if(dt<30) return; last=n; if(!vis||document.hidden) return; T+=Math.min(dt,100)/1000; frame(T%LEN); })(0);
+})();
+</script></body></html>
