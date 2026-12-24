@@ -2097,6 +2097,9 @@ const P3=(()=>{
 })();
 /*P3 end*/
 
+/* the carousel is only a keyboard stop while it is the thing on screen */
+new MutationObserver(()=>{ const t=/\b(proj|about|seq)\b/.test(document.body.className)?-1:0, s=$('#stage'); if(s.tabIndex!==t) s.tabIndex=t; }).observe(document.body,{attributes:true,attributeFilter:['class']});
+
 /* ---------- render loop ---------- */
 const clock=new THREE.Clock(); let T=0, frames=0, ftime=0, tuned=false;
 function setEnv(){
