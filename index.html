@@ -142,7 +142,8 @@ body.seq .now,body.seq .nav{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.pk,.th,.hb{animation:none}.pk.b{transform:scale(.6)}}
 .loader.done{opacity:0;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:640px){.nav p{display:none}.now{max-width:62vw}}
+.nav .sm{display:none}
+@media(max-width:640px){.nav{flex-wrap:wrap;justify-content:flex-end;width:102px;gap:10px 14px}.nav p{flex-basis:100%;max-width:none;white-space:nowrap}.nav .lg{display:none}.nav .sm{display:inline}.now{max-width:min(62vw,calc(100vw - 150px))}}
 
 /* project page */
 #proj{position:fixed;inset:0;z-index:5;background:#050505;color:var(--paper);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s linear .7s;outline:none}
@@ -413,7 +414,7 @@ body.proj .back{opacity:1;pointer-events:auto;transform:none}
 </div></section>
 
 <div class="corner now" id="now" aria-live="polite"><div class="n" id="nowN">01 / 07</div><h2 id="nowT">Carta Brand Operating System</h2><p id="nowC">Brand Systems Design</p></div>
-<div class="corner nav"><p>Drag to browse. Tap a tape to play it.</p>
+<div class="corner nav"><p><span class="lg">Drag to browse. Tap a tape to play it.</span><span class="sm">Tap to play</span></p>
 <button class="arw" id="prevB" aria-label="Previous tape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="arw" id="nextB" aria-label="Next tape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <nav class="sr" id="srnav" aria-label="Projects"></nav>
