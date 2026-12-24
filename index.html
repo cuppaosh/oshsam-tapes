@@ -1603,8 +1603,12 @@ function select(i){
  tl.call(()=>sfx.clack(),null,T0+1.94);
  tl.to(PL.g.position,{z:-.12,duration:.05,yoyo:true,repeat:1},T0+1.94);
  tl.to({},{duration:.12},T0+2.0);
- if(RM) tl.timeScale(2.2);
+ seqT=tl; tl.timeScale(RM?2.2:1.25);
 }
+let seqT=null;
+/* anyone in a hurry can press again, or hit a key, to run through it */
+const hurry=()=>{ if(state==='seq'&&seqT&&seqT.time()>.15) seqT.timeScale(4); };
+addEventListener('pointerdown',hurry); addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '||e.key==='Escape') hurry(); });
 function seat(h){ PL.g.attach(h.root); h.root.position.set(0,0,SEATZ); h.root.rotation.set(0,0,0); h.root.scale.setScalar(1); h.spin.rotation.y=0; h.stand.rotation.set(0,0,Math.PI/2); }
 /* the tape is in: the player starts itself and the camera goes through the window into the project */
 function playTape(){
@@ -2352,7 +2356,7 @@ function windowRect(pose){
 function enterProject(){
  state='project'; renderTrack(sel); playing=false;
  if(RM){ document.body.classList.add('proj'); proj.classList.add('show'); proj.focus({preventScroll:true}); setTimeout(()=>{ if(state==='project') paused=true; },800); return; }
- const dv=divePose(), D=1.25, st={k:0};
+ const dv=divePose(), D=1, st={k:0};
  proj.classList.add('show','iris','in'); irisFrame(0);
  gsap.to(cam.pos,{x:dv.pos.x,y:dv.pos.y,z:dv.pos.z,duration:D,ease:'power2.inOut'});
  gsap.to(cam.tgt,{x:dv.tgt.x,y:dv.tgt.y,z:dv.tgt.z,duration:D,ease:'power2.inOut'});
@@ -2379,7 +2383,7 @@ let rT; addEventListener('resize',()=>{ resize(); clearTimeout(rT); rT=setTimeou
 /* ---------- start ---------- */
 (async()=>{
  /* covers in before the curtain goes up, and long enough to see the tape thread */
- await Promise.all([FREADY,Promise.race([Promise.all(PROJECTS.map(loadJ)),new Promise(r=>setTimeout(r,5000))]),new Promise(r=>setTimeout(r,Math.max(0,1700-performance.now())))]);
+ await Promise.all([FREADY,Promise.race([Promise.all(PROJECTS.map(loadJ)),new Promise(r=>setTimeout(r,5000))]),new Promise(r=>setTimeout(r,Math.max(0,1100-performance.now())))]);
  // redraw label textures once the face is ready, so the type on the tapes is right
  const LIMG={sandbox:'media/sandbox/omikuji.webp',carta:'media/carta/carta-03.webp','360':'media/360/pe-05.webp',padel:'media/padel/logos/final.svg',warriors:'media/warriors/warriors-04.webp',confirm:'media/confirm/confirm-04.webp',podcast:'media/podcast/podcast-01.webp'};
  const loadImg=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; setTimeout(()=>r(null),4000); });
@@ -2388,7 +2392,7 @@ let rT; addEventListener('resize',()=>{ resize(); clearTimeout(rT); rT=setTimeou
  computeCams(); resize();
  offset=0; $('#loader').classList.add('done');
   cam.pos.copy(CAM.land.pos).add(new THREE.Vector3(0,2,16)); cam.tgt.copy(CAM.land.tgt); updateNow(true);
- gsap.to(cam.pos,{x:CAM.land.pos.x,y:CAM.land.pos.y,z:CAM.land.pos.z,duration:RM?.01:2.2,ease:'power3.out',onComplete:()=>{ if(state==='intro') state='carousel'; }});
+ gsap.to(cam.pos,{x:CAM.land.pos.x,y:CAM.land.pos.y,z:CAM.land.pos.z,duration:RM?.01:1.5,ease:'power3.out',onComplete:()=>{ if(state==='intro') state='carousel'; }});
  setTimeout(()=>{ if(state==='intro') state='carousel'; },RM?50:900);
  tick(); if(P3) setTimeout(()=>P3.pre(),1500);
 })();
