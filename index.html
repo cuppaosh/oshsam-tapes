@@ -1478,8 +1478,8 @@ const CAM={}, bandH=()=>$('#band').offsetHeight; /* black top; the stage is what
 function computeCams(){
  const f=Math.tan(camera.fov*Math.PI/360)*2, fit=(h,w)=>Math.max(h/f, w/(f*camera.aspect));
  const tall=camera.aspect<.8, bh=bandH(), st=(innerHeight-bh)/innerHeight; document.documentElement.style.setProperty('--band',bh+'px');
- const low=!tall&&innerHeight<=480, dl=tall?Math.max(fit(11.8/.57/st,10.3)):fit(10/(low?.5:.56)/st,0), up=f*dl*bh/innerHeight/2; /* look higher, so the tapes sit in the middle of the stage */
- const ly=(tall?-.55:low?-2.1:.25)+up; CAM.land={pos:new THREE.Vector3(0,ly+3.15,dl), tgt:new THREE.Vector3(0,ly,0), d:dl};
+ const low=!tall&&innerHeight<=480, dl=tall?fit(11.8/(innerHeight<620?.5:.57)/st,10.3):fit(10/(low?.5:.56)/st,0), up=f*dl*bh/innerHeight/2; /* look higher, so the tapes sit in the middle of the stage */
+ const tiny=tall&&innerHeight<620, ly=(tall?(tiny?-1.35:-.55):low?-2.1:.25)+up; CAM.land={pos:new THREE.Vector3(0,ly+3.15,dl), tgt:new THREE.Vector3(0,ly,0), d:dl};
  const ph=PT-PB, mid=PY+(PT+PB)/2, dp=fit(ph*(tall?1.24:1.36),9.6*1.2), ty=mid+(tall?ph*.03:-ph*.045); CAM.player={pos:new THREE.Vector3(0,ty+dp*.05,dp), tgt:new THREE.Vector3(0,ty,0)};
  CAM.closeZ=Math.max(4, dl-10/(.78*f));
 
