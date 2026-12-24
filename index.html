@@ -57,7 +57,7 @@ body.dark .top{color:var(--paper)}
 .band p{margin:0;font-weight:500;font-size:clamp(28px,4.6vw,76px);line-height:1.04;letter-spacing:-.05em;transition:opacity .45s;white-space:nowrap}
 .band br{display:none}
 /* a phone on its side: the headline shares the header row, which gives the tapes and the caption their own space */
-@media(max-height:480px) and (min-width:740px){.band{padding-top:calc(env(safe-area-inset-top,0px) + 25px);padding-bottom:17px;padding-left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 122px)}.band p{font-size:24px}.now{bottom:12px}.now h2{max-width:none;font-size:22px}.now p{display:inline}.nav{bottom:12px}}
+@media(max-height:480px) and (min-width:740px){.band{padding-top:calc(env(safe-area-inset-top,0px) + 31px);padding-bottom:11px;padding-left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 122px)}.band p{font-size:24px}body .now{bottom:10px}body .now h2{max-width:none;font-size:22px;margin:0}body .now p{font-size:14px}body .nav{bottom:10px}}
 body.seq .band p{opacity:0}
 body.seq .band{border-color:transparent}
 body.seq .top{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s linear .35s}
@@ -151,7 +151,8 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
 .loader.done{opacity:0;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nav .sm{display:none}
-@media(max-width:640px){.nav{flex-wrap:wrap;justify-content:flex-end;width:102px;gap:10px 14px}.nav p{flex-basis:100%;max-width:none;white-space:nowrap}.nav .lg{display:none}.nav .sm{display:inline}.now{max-width:min(62vw,calc(100vw - 150px))}}
+@media(max-width:640px){.nav{flex-wrap:wrap;justify-content:flex-end;width:102px;gap:10px 14px}.nav p{flex-basis:100%;max-width:none;white-space:nowrap}.nav .lg{display:none}.nav .sm{display:inline}.now{max-width:62vw}}
+@media(max-width:360px){body .now h2{font-size:22px}}
 
 /* project page */
 #proj{position:fixed;inset:0;z-index:5;background:#050505;color:var(--paper);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s linear .7s;outline:none}
