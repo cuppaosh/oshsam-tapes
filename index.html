@@ -128,7 +128,12 @@ body.seq .wm{opacity:0;transform:scale(1.14)}
 .arw{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:transparent;display:grid;place-items:center;cursor:pointer}
 .arw:hover{background:rgba(0,0,0,.06)}
 .arw svg{width:18px;height:18px}
-body.seq .now,body.seq .nav{opacity:0;pointer-events:none}
+body.seq .now,body.seq .nav{opacity:0;pointer-events:none;visibility:hidden}
+body.seq #srnav,body.about #srnav{display:none}
+#srnav button:focus-visible{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);z-index:8;clip:auto;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:#0a0a0a;outline:2px solid var(--org);outline-offset:3px}
+#srnav:focus-within{clip:auto;overflow:visible;width:auto;height:auto}
+body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offset:10px;border-radius:4px}
+.arw:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .loader{position:fixed;inset:0;display:grid;place-items:center;z-index:9;color:#fff;background:#000;transition:opacity .6s}
 .ld-in{width:min(280px,62vw);text-align:center}
 .ld-in svg{display:block;width:100%;height:auto}
@@ -358,11 +363,11 @@ body.seq .now,body.seq .nav{opacity:0;pointer-events:none}
 /* transport deck */
 .deck{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;padding:12px max(4vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));background:rgba(12,12,12,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid #242424;color:var(--paper);transform:translateY(110%);visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s linear .7s}
 body.proj .deck{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(20px,env(safe-area-inset-left,0px));z-index:7;display:flex;align-items:center;gap:6px;font:500 14px/1 'Fragment Mono',ui-monospace,monospace;letter-spacing:.02em;color:#fff;background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px 10px 11px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .4s,transform .4s,background .2s}
+.back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(20px,env(safe-area-inset-left,0px));z-index:7;display:flex;align-items:center;gap:6px;font:500 14px/1 'Fragment Mono',ui-monospace,monospace;letter-spacing:.02em;color:#fff;background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px 10px 11px;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .4s,transform .4s,background .2s,visibility 0s linear .4s}
 .back svg{width:16px;height:16px}
 .back:hover{background:rgba(40,40,40,.85)}
 .back:focus-visible{outline:2px solid var(--org);outline-offset:3px}
-body.proj .back{opacity:1;pointer-events:auto;transform:none}
+body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,background .2s;opacity:1;pointer-events:auto;transform:none}
 .d-now{display:flex;align-items:center;gap:14px}
 .mini{width:62px;height:40px;flex:none}
 .mini .reel{transform-box:fill-box;transform-origin:center;animation:spin 1.8s linear infinite;animation-play-state:paused}
