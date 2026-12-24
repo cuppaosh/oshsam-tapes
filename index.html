@@ -1544,14 +1544,14 @@ function pick(e){
 const wpp=()=>2*cam.pos.z*Math.tan(camera.fov*Math.PI/360)*camera.aspect/innerWidth;
 let hovT=0;
 const surf=[canvas], onS=(ev,fn)=>surf.forEach(el=>el.addEventListener(ev,fn));
-onS('pointerdown',e=>{ if(state!=='carousel') return; if(e.target.closest('button,a')) return; drag={x:e.clientX,y:e.clientY,el:e.currentTarget,t:performance.now(),moved:0,v:0}; vel=0; snapTarget=null; lastInteract=performance.now(); if(state==='carousel') canvas.setPointerCapture(e.pointerId); canvas.classList.add('grabbing'); });
+onS('pointerdown',e=>{ if(state!=='carousel') return; if(e.target.closest('button,a')) return; drag={x0:e.clientX,y0:e.clientY,t0:performance.now(),x:e.clientX,y:e.clientY,el:e.currentTarget,t:performance.now(),moved:0,v:0}; vel=0; snapTarget=null; lastInteract=performance.now(); if(state==='carousel') canvas.setPointerCapture(e.pointerId); canvas.classList.add('grabbing'); });
 onS('pointermove',e=>{
  if(drag){ const dx=e.clientX-drag.x, w=wpp(), tn=performance.now(), dtm=Math.max(8,tn-drag.t)/1000; drag.x=e.clientX; drag.moved+=Math.abs(dx); offset-=dx*w; drag.v+=(-dx*w/dtm-drag.v)*.4; drag.t=tn; lastInteract=tn; return; }
  if(state!=='carousel' || e.pointerType!=='mouse') return; const tn=performance.now(); if(tn-hovT<60) return; hovT=tn;
  const i=pick(e); H.forEach((h,k)=>gsap.to(h,{hov:k===i?1:0,duration:.3,overwrite:true})); e.currentTarget.style.cursor=i>=0?'pointer':'';
 });
 const endDrag=e=>{ if(!drag) return; canvas.classList.remove('grabbing');
- if(drag.moved<7){ const i=pick(e); if(i>=0){ drag=null; select(i); return; } }
+ const far=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0), quick=performance.now()-drag.t0<350; if(e.type==='pointerup'&&(drag.moved<7||far<(quick?18:10)&&drag.moved<40)){ const i=pick(e); if(i>=0){ drag=null; select(i); return; } }
  else if(performance.now()-drag.t<90) vel=drag.v;
  drag=null; lastInteract=performance.now(); };
 onS('pointerup',endDrag); onS('pointercancel',endDrag);
