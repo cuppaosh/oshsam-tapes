@@ -1562,7 +1562,7 @@ onS('pointermove',e=>{
  const i=pick(e); H.forEach((h,k)=>gsap.to(h,{hov:k===i?1:0,duration:.3,overwrite:true})); e.currentTarget.style.cursor=i>=0?'pointer':'';
 });
 const endDrag=e=>{ if(!drag) return; canvas.classList.remove('grabbing');
- const far=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0), quick=performance.now()-drag.t0<350; if(e.type==='pointerup'&&(drag.moved<7||far<(quick?18:10)&&drag.moved<40)){ const i=pick(e); if(i>=0){ drag=null; select(i); return; } }
+ const far=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0), quick=performance.now()-drag.t0<600; if(e.type==='pointerup'&&(drag.moved<7||far<(quick?18:10)&&drag.moved<40)){ const i=pick(e); if(i>=0){ drag=null; select(i); return; } }
  else if(performance.now()-drag.t<90) vel=drag.v;
  drag=null; lastInteract=performance.now(); };
 onS('pointerup',endDrag); onS('pointercancel',endDrag);
