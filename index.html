@@ -536,7 +536,7 @@ const PROJECTS = [
   env:'#ECE3DC', fx:{s:0,fg:'light',c:['#0B0B0B','#141414','#FF7043','#F4F1EC']}, grad:['#FFB08F','#D6D2CC','#F6ECE4'], paper:'#FF6A3D', ink:'#141414', a:'#141414', b:'#F4F1EA', c:'#F4F1EA',
   pal:['#F7B500','#111111','#FFFFFF','#E8452C','#2B2B2B'],
   images:['NFY8FPRwFxjvwTyshYNPnn23gk.png','hePDrQnys9N8hGph7qvbN7TPc.png','rLnoJOM8ZLozJbWDTD85OFP7k.png','8YzoUNy8v3Dhg0K31xwSD4YPQdA.png','Oi36h9raLLaHGW35hSeFeBtLLM.png'],
-  blocks:[{t:'frame',r:'2.245/1',src:'media/360/boards/',poster:'media/360/boards/still.webp',title:'The campaign on two digital boards: spreadsheet errors fall off the wide one and land on the tall one'},{t:'wide',src:['media/360/pe-main.webp']},{t:'pair',src:['media/360/pe-05.webp','media/360/pe-04.webp']},{t:'pair',src:['media/360/pe-00.webp','media/360/pe-03.webp']},{t:'trio',src:['media/360/pe-02.webp','media/360/pe-06.webp','media/360/pe-01.webp']},{t:'wide',src:['media/360/pe-news.webp']}],
+  blocks:[{t:'frame',r:'2.245/1',src:'media/360/boards/',poster:'media/360/boards/still.webp',title:'The campaign on two digital boards: spreadsheet errors fall off the wide one and land on the tall one'},{t:'pair',src:['media/360/pe-01.webp','media/360/pe-stand.webp']},{t:'pair',src:['media/360/pe-05.webp','media/360/pe-04.webp']},{t:'pair',src:['media/360/pe-00.webp','media/360/pe-03.webp']},{t:'pair',src:['media/360/pe-02.webp','media/360/pe-06.webp']}],
   secs:[{h:'Overview',l:["Carta was entering the private equity market.","The campaign had to feel credible to PE professionals,","speaking to their inside jokes, pain points and daily workflows."]},
    {h:'Approach',l:["Cap tables, waterfalls, spreadsheets and fund data","became sharp visual metaphors","across NYC out-of-home, office elevators, events, social and motion."]},
    {h:'My role',l:["Concept development, art direction, illustration,","motion storyboarding","and AI-assisted mockup workflows."]},
@@ -609,17 +609,18 @@ const PROJECTS = [
   env:'#DCD6EA', fx:{s:7,fg:'light',c:['#1A1238','#5B3BB8','#FF8FC4','#FFE3C2']}, grad:['#C6A8FF','#1B1626','#F2EEF8'], paper:'#121018', ink:'#F2EEF8', a:'#C6A8FF', b:'#F2EEF8', c:'#8FE6EA',
   pal:['#121018','#F2EEF8','#C6A8FF','#FF7AC8','#8FE6EA'], images:[],
   apps:[
-   {name:'Holo omikuji', url:'https://omikuji.cuppaosh.workers.dev/', embed:'https://omikuji.cuppaosh.workers.dev/showcase', v:'media/sandbox/omikuji.mp4', poster:'media/sandbox/omikuji.webp',
-    desc:'A daily fortune draw at a holographic shrine. Shake the can, pull a stick, then keep, tie or share your fortune, and trade luck with friends.', tags:['3D web','Daily ritual','Cloudflare Workers']},
-   {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', embed:'https://passport.cuppaosh.workers.dev/showcase', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', phone:true,
-    desc:'A travel diary shaped like a passport. Every trip becomes a pixel-art stamp, with a countdown to the next one and room to plan the trip with friends.', tags:['Mobile-first','Pixel art','Holographic UI']},
    {name:'Phase', url:'phase/', embed:'phase/showcase', v:'media/sandbox/phase.mp4', poster:'media/sandbox/phase.webp', live:!matchMedia('(pointer:coarse)').matches,
-    desc:'A visual mixer for conference design. Blend moving patterns on a crossfader, then see them at once on the stage screen, the pass, the banner, the kiosk and the poster. Spec work, best on a desktop.', tags:['Spec work','Generative patterns','Live mockups']},
+    desc:'I was designing event graphics for a contract and didn’t want to spend all my time on mockups. So I built this to see what a design looks like on the stage, the badge and the posters while I’m still working on it.', tags:['Event graphics','Live mockups','Best on desktop']},
    {name:'Robot QR', url:'robot-qr/', embed:'robot-qr/showcase', v:'media/sandbox/robot-qr.mp4', poster:'media/sandbox/robot-qr.webp', live:!matchMedia('(pointer:coarse)').matches,
-    desc:'Animated QR codes that still scan. OSHBOT, a Showa-style robot, flies, fights a grey monster and rolls off an assembly line across almost the whole code, and the noise every code needs is dressed up as city lights, grass or static.', tags:['Working QR codes','Pixel animation','Editable colours']},
-   {soon:true}],
-  secs:[{h:'Overview',l:["A running shelf of small apps,","built with AI as a design partner","to test ideas quickly in the browser."]},
-   {h:'Status',l:["Work in progress.","New tracks get added as they ship."]}]}
+    desc:'QR codes that are also drawings, and still scan. Russ Cox, an engineer, worked out how to put a picture inside a working code. I took the logic behind his idea and used it to make my own, starring my robot.', tags:['Working QR codes','Pixel animation','Editable colors']},
+   {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', embed:'https://passport.cuppaosh.workers.dev/showcase', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', phone:true,
+    desc:'I needed one place to keep track of everything for my trips, and Notion put what I wanted behind a paywall. So I built my own and made it fun to use. Every trip gets its own pixel-art stamp.', tags:['Travel','Pixel art','Mobile-first']},
+   {name:'Holo omikuji', url:'https://omikuji.cuppaosh.workers.dev/', embed:'https://omikuji.cuppaosh.workers.dev/showcase', v:'media/sandbox/omikuji.mp4', poster:'media/sandbox/omikuji.webp',
+    desc:'This started as an idea with a few friends, inspired by omikuji, the paper fortunes you draw at shrines in Japan. I’m still experimenting with it to see if I can turn it into a game.', tags:['3D web','Daily fortune','Experiment']},
+   {name:'OSHBOOTH', url:'https://oshbooth.com/', v:'media/sandbox/oshbooth.mp4', poster:'media/sandbox/oshbooth.webp', live:false,
+    desc:'A photobooth in your browser, styled after the ID photo booths in Japan. Take your photos, pick a background and save the sheet. Gyaru mode turns it pink and adds frames and hearts.', tags:['Photobooth','Gyaru mode','Works on phones']}],
+  secs:[{h:'Overview',l:["Small apps I make for myself.","Some I needed, some I just wanted to try.","I design them and build them with AI."]},
+   {h:'Status',l:["Still going.","I add new ones as I finish them."]}]}
 ];
 
 /* ---------- utilities ---------- */
@@ -1055,7 +1056,7 @@ function jcard(p,img,X=[]){
   const bg='#17132A', lav='#D3C3FF', pk='#F27FC1', x0=OB, y0=338, ph=446, W=660-x0; c.fillStyle=bg; c.fillRect(0,0,660,1040);
   const M=(t,x,y,s,col)=>{ c.font=`400 ${s}px "Fragment Mono", monospace`; c.fillStyle=col; c.fillText(t,x,y); };
   c.letterSpacing='-3px'; M('AI',OX-7,150,128,pk); c.font='400 100px "Fragment Mono", monospace'; const fs=100*(OT+6)/c.measureText('Sandbox').width; M('Sandbox',OX-4,150+fs*1.0,fs,lav); c.letterSpacing='0px';
-  M('THREE BROWSER EXPERIMENTS',OX,150+fs+44,18,lav);
+  M('FIVE BROWSER EXPERIMENTS',OX,150+fs+44,18,lav);
   c.fillStyle='#CDBBFF'; c.fillRect(0,y0,660,ph); if(p.fxm){ p.fxm.fillStyle='#fff'; p.fxm.fillRect(0,y0,660,ph); }
   const ink=(x,y,w,h,col)=>{ c.fillStyle=col; c.fillRect(x,y,w,h); if(p.fxm){ p.fxm.fillStyle='#000'; p.fxm.fillRect(x,y,w,h); } };
   for(let y=y0+28;y<y0+ph;y+=30) for(let x=244-60;x<660;x+=30) ink(x-1.5,y-1.5,3,3,bg);
@@ -1063,7 +1064,7 @@ function jcard(p,img,X=[]){
   const q=30, ex=244, ey=y0+28;
   px('00001110000 00111111100 01110001110 11001110011 10011111001 11001110011 01110001110 00111111100 00001110000',ex,ey,q,bg);
   const ar='10000 11000 11100 11110 11111 11100 10110 00110'; ar.split(' ').forEach((r,j)=>[...r].forEach((v,i)=>{ if(v==='1') ink(ex+(6+i)*q-7,ey+(5+j)*q-7,q+14,q+14,bg); })); px(ar,ex+6*q,ey+5*q,q,pk);
-  p.apps.filter(a=>!a.soon).forEach((a,i)=>{ const y=842+i*52; M(pad(i+1),OX,y,24,pk); M(a.name.toUpperCase(),OX+72,y,24,lav); });
+  p.apps.forEach((a,i)=>{ const y=818+i*36; M(pad(i+1),OX,y,24,pk); M(a.name.toUpperCase(),OX+72,y,24,lav); });
   c.fillStyle='rgba(211,195,255,.35)'; c.fillRect(OX,978,OT,2); M('SAM OSH',OX,1012,16,lav); c.textAlign='right'; M('SIDE A · C60',616,1012,16,lav); c.textAlign='left';
  } else if(L==='sky'){ /* the club itself is the cover: the white house under a tall sky, labels set quietly in the sky */
   const dk='#123B25', cr='#F6F1E4', im=X[0];
@@ -2199,7 +2200,7 @@ const BG2=(()=>{
  /* ---- Carta 360 ---- */
  /* the campaign's own animation, the same code that runs the boards on the project page. the columns that break stand where the tapes leave them in view */
  let PE=null, peAsk=false, off=null;
- const peLoad=()=>{ if(peAsk) return; peAsk=true; const f=new FontFace('PE Sans','url(media/360/boards/sans.woff2)',{weight:'200 800'}), s=document.createElement('script'); s.src='media/360/boards/pe.js'; const ok=new Promise((r,x)=>{ s.onload=r; s.onerror=x; }); document.head.append(s); Promise.all([ok,f.load().then(f=>document.fonts.add(f)).catch(()=>{})]).then(()=>{ PE=PEBoards({sans:"'PE Sans',Inter,sans-serif",serif:'serif',bk:'#0A0A0A',ln:'#8E8D8A'}); }).catch(()=>{}); };
+ const peLoad=()=>{ if(peAsk) return; peAsk=true; const f=new FontFace('PE Sans','url(media/360/boards/sans.woff2)',{weight:'200 800'}), s=document.createElement('script'); s.src='media/360/boards/pe.js'; const ok=new Promise((r,x)=>{ s.onload=r; s.onerror=x; }); document.head.append(s); Promise.all([ok,f.load().then(f=>document.fonts.add(f)).catch(()=>{})]).then(()=>{ PE=PEBoards({sans:"'PE Sans',Inter,sans-serif",bk:'#0A0A0A',ln:'#8E8D8A'}); }).catch(()=>{}); };
  function sheet(t,al){ peLoad(); if(!PE) return;
   const M=[0,1,0,4,2,3,4], s=tall?W*.148/PE.DX:H*.159/PE.DX, x=W/2-3.5*PE.DX*s+(tall?0:H*.065), y=(tall?H*.05:-H*.03)+(M.length*PE.DY+50)*s;
   /* faded as one picture, so nothing shows through the boxes */
@@ -2523,7 +2524,8 @@ function mtile(it){
 function sandboxHTML(p,copy){
  const OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
  const rows=p.apps.map((a,i)=>{ const n='A'+(i+1);
-  if(a.soon) return `<article class="sbx-row soon"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>In production</h3><p>Another experiment is on the way. This slot fills when it ships.</p></div><div class="sbx-vis"><div class="sbx-frame empty"><span>${n} · Coming soon</span></div></div></article>`;
+  if(a.soon) return `<article class="sbx-row soon"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>
+   <ul class="sbx-tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div class="sbx-vis"><div class="sbx-frame empty"><span>${n} · Coming soon</span></div></div></article>`;
   return `<article class="sbx-row"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>
    <ul class="sbx-tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
    <a class="sbx-go" href="${esc(a.url)}" target="_blank" rel="noopener">Open the app ${OUT}</a></div>

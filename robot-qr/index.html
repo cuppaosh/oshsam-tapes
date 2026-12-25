@@ -303,12 +303,12 @@ const burst=(g,x,y,r,k)=>{const p=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*
 const SCENES=[
  {id:'fly',name:'Sky patrol',place:'Ground',noise:{d:C.CITY,l:C.CITYL},hint:'Move the pointer to steer the robot. The city below is the noise.',
   draw(g,S,t){const n=S.n;rect(g,C.SKY,0,0,n,n);clouds(g,n,t,n*.35,C.CL,C.CLS);
-   const st=this.st||(this.st={x:.5,y:.45});const tx=S.ptr.on?S.ptr.x/n:.5+Math.sin(t*.7)*.16,ty=S.ptr.on?S.ptr.y/n:.42+Math.sin(t*1.1)*.08;st.x+=(tx-st.x)*.06;st.y+=(ty-st.y)*.06;
+   const st=this.st||(this.st={x:.5,y:.45});const tx=S.ptr.on?S.ptr.x/n:.5+Math.sin(t*.7)*.16,ty=S.ptr.on?S.ptr.y/n:.42+Math.sin(t*1.1)*.08;st.x+=(tx-st.x)*.25;st.y+=(ty-st.y)*.25;
    const tilt=1.05+(tx-st.x)*3;for(let i=0;i<6;i++){const y=S.T+((hsh(i,4)*S.H+t*0)|0),x=((n-(t*n*.9+hsh(i,5)*n*2)%(n*2))|0);rect(g,C.CL,x,y,Math.round(n*.12),1)}
    robot(g,{x:S.L+S.W*Math.min(.85,Math.max(.15,st.x)),y:S.T+S.H*Math.min(.8,Math.max(.2,st.y)),h:S.H*.66,center:1,tilt,armR:2.9,armL:.25,jet:1,eye:C.Y,t})}},
  {id:'line',name:'Assembly line',place:'Ground',noise:{d:C.PANEL,l:C.LED},hint:'Click to speed up the belts. The control panel along the bottom is the noise.',
   draw(g,S,t){const n=S.n;rect(g,C.WALL,0,0,n,n);for(let x=0;x<n;x+=6)rect(g,C.WALL2,x,0,2,S.gy);
-   const boost=since(S,t)<2.5?3:1;this.tt=(this.tt||0)+.016*boost;const tt=this.tt,rows=[S.T+S.H*.47,S.gy-2],hh=S.H*.43;
+   const boost=since(S,t)<2.5?3:1;const dT=t-(this.lt??t);this.lt=t;this.tt=(this.tt||0)+(dT>0&&dT<.5?dT:0)*boost;const tt=this.tt,rows=[S.T+S.H*.47,S.gy-2],hh=S.H*.43;
    rows.forEach((by,r)=>{rect(g,C.BELT,0,by,n,3);for(let x=-4;x<n+4;x+=4){const ox=((x+(r?1:-1)*tt*6)%4+4)%4;circ(g,C.S,x+ox,by+1.5,.9)}
     const sp=n*.36,cnt=Math.ceil(n/sp)+2;for(let i=0;i<cnt;i++){let x=((i*sp+(r?1:-1)*tt*5)%(cnt*sp)+cnt*sp)%(cnt*sp)-sp*.5;const f=x/n,stg=r?f:1-f;
      robot(g,{x,y:by,h:hh,show:{body:stg>.3,armL:stg>.45,armR:stg>.45,head:stg>.62},gear:tt*2,eye:C.Y,t})}
@@ -403,13 +403,13 @@ const SHIBA=['...........#.#.','..##.......###.','.#..#......####','.#.##......#
 function patFrame(sc,S,t){
  const n=S.n,N=n*n,dk=new Uint8Array(N),sh=new Float32Array(N).fill(.5),fg=new Uint8Array(N),c=(n-1)/2,k=n/53,fn=S.fn||null,st=sc.st||(sc.st={});
  if(sc.id==='amoeba'){
-  if(S.ptr.on){st.px=(st.px??S.ptr.x)+(S.ptr.x-(st.px??S.ptr.x))*.1;st.py=(st.py??S.ptr.y)+(S.ptr.y-(st.py??S.ptr.y))*.1}
+  if(S.ptr.on){st.px=(st.px??S.ptr.x)+(S.ptr.x-(st.px??S.ptr.x))*.35;st.py=(st.py??S.ptr.y)+(S.ptr.y-(st.py??S.ptr.y))*.35}
   const p=since(S,t),pulse=p<1.4?1+.5*Math.sin(p/1.4*Math.PI):1,T=t*.9;
   const B=[0,1,2,3,4].map(i=>[c+Math.sin(T*.7+i*1.9)*n*.32,c+Math.cos(T*.53+i*2.7)*n*.32,(1.6+i%3*.5)*2.1*k*pulse]);
   if(S.ptr.on&&st.px!=null)B.push([st.px,st.py,2.4*2.1*k]);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){let s=0;for(const[bx,by,r]of B)s+=r*r/((x-bx)**2+(y-by)**2+.01);const i=y*n+x,lit=s>1;dk[i]=lit?0:1;sh[i]=clamp(s/3,0,1);fg[i]=lit?1:0}
  }else if(sc.id==='diamonds'){
-  const tx=S.ptr.on?S.ptr.x:c,ty=S.ptr.on?S.ptr.y:c;st.x=(st.x??c)+(tx-(st.x??c))*.08;st.y=(st.y??c)+(ty-(st.y??c))*.08;
+  const tx=S.ptr.on?S.ptr.x:c,ty=S.ptr.on?S.ptr.y:c;st.x=(st.x??c)+(tx-(st.x??c))*.3;st.y=(st.y??c)+(ty-(st.y??c))*.3;
   const p=since(S,t);st.ph=(st.ph||0)+((t-(st.lt??t))*1.08*(p<1.2?1+4*(1-p/1.2):1));st.lt=t;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=(x-st.x)/n,w=(y-st.y)/n,d=(Math.abs(u)+Math.abs(w))*6-st.ph,ph=frac(d),i=y*n+x;dk[i]=ph<.5?0:1;sh[i]=Math.sin(ph*Math.PI*2)*.5+.5;fg[i]=1}
  }else if(sc.id==='crowd'){
@@ -503,7 +503,7 @@ let sT=0;function stats(F){const now=performance.now();if(now-sT<500)return;sT=n
  $('#stats').textContent=`Version ${Q.ver} · ${n}×${n} squares\nLink: ${Q.used} bytes (${Q.alpha?'alphanumeric':'byte mode'})\nError correction: ${Q.ec*Q.nb} bytes, solved every frame\nArt: ${Math.round((n*n-fixed-nz)/(n*n)*100)}% · structure ${Math.round(fixed/(n*n)*100)}% · noise ${Math.round(nz/(n*n)*100)}%`;
  $('#dims').textContent=`${n}×${n} · ${Math.round(geo.m*10)/10}px per square`}
 $('#stats').style.whiteSpace='pre-line';
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!st.paused)t+=dt*st.speed;try{render()}catch(e){console.error(e)}requestAnimationFrame(loop)}
+let drawn=0,dirty=-1;function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!st.paused)t+=dt*st.speed*.45;/* ten drawings a second, whatever the screen: the noise is solved again for every drawing, so more than that reads as static */if(now-drawn>=95||dirty!==st.scene){drawn=now;dirty=st.scene;try{render()}catch(e){console.error(e)}}requestAnimationFrame(loop)}
 /* ui */
 function fit(){const r=stage.getBoundingClientRect(),s=Math.max(10,Math.min(r.width,r.height)-28);cv.style.width=cv.style.height=s+'px'}
 new ResizeObserver(fit).observe(stage);

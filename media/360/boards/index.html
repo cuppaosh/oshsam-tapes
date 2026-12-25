@@ -1,7 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Carta PE campaign boards</title>
 <style>
 @font-face{font-family:"PE Sans";src:url(sans.woff2) format("woff2");font-weight:200 800}
-@font-face{font-family:"PE Serif";src:url(serif.woff2) format("woff2")}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#201f1e}
 /* both boards share one height, so what falls off the left lands on the right */
 body{display:flex;align-items:center;justify-content:center}
@@ -11,8 +10,8 @@ canvas{display:block;min-width:0;height:auto;background:#000}#b{flex:1600 1 0;wi
 <main><canvas id="b" role="img" aria-label="Wide board: Pull fund data without pulling teeth. Spreadsheet errors light up, pop out of the grid and fall."></canvas><canvas id="s" role="img" aria-label="Tall board beside it: the same error boxes land here and keep falling."></canvas></main>
 <script src="pe.js"></script><script>
 (async()=>{ const L=f=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=f; }), $=q=>document.getElementById(q);
- await Promise.all(['600 40px "PE Sans"','400 40px "PE Sans"','40px "PE Serif"'].map(f=>document.fonts.load(f))).catch(()=>{});
- const P=PEBoards({sans:'"PE Sans"',serif:'"PE Serif"',logo:await L('logo.png'),qr:await L('qr.png')}), B=[[$('b'),1600,900,P.big],[$('s'),540,960,P.side]];
+ await Promise.all(['600 40px "PE Sans"','400 40px "PE Sans"'].map(f=>document.fonts.load(f))).catch(()=>{});
+ const P=PEBoards({sans:'"PE Sans"',logo:await L('logo.png'),qr:await L('qr.png')}), B=[[$('b'),1600,900,P.big],[$('s'),540,960,P.side]];
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches; let t=still?3.6:0,last=0,seen=true,raf=0;
  const size=()=>B.forEach(([c,w,h])=>{ const n=Math.min(2400,Math.max(1,Math.round(c.clientWidth*Math.min(devicePixelRatio||1,3)*(innerWidth<600?1.25:1)))); if(c.width!==n){ c.width=n; c.height=Math.round(n*h/w); } });
  const draw=()=>B.forEach(([c,w,,f])=>{ const x=c.getContext('2d'); x.setTransform(c.width/w,0,0,c.width/w,0,0); f(x,t); });
