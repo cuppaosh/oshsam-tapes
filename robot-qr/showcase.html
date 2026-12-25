@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Robot QR, showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#2b2925;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;background:#2b2925 radial-gradient(circle,rgba(255,255,255,.06) 1.2px,transparent 1.5px) 0 0/22px 22px;font:500 22px "IBM Plex Mono",ui-monospace,monospace;color:#e9e3d6}
+canvas{position:absolute;display:block;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#hero{left:64px;top:60px;width:780px;height:780px}
+.sm{left:904px;width:236px;height:236px}
+.lab{position:absolute;left:1172px;width:380px}
+.lab b{display:block;font-weight:600;font-size:30px;color:#fff;letter-spacing:-.01em;margin-bottom:6px}
+.lab span{color:#a9a294}
+.tag{position:absolute;left:64px;top:852px;font-size:20px;color:#a9a294}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:1px}
+a{position:absolute;inset:0;z-index:9}
+</style></head><body>
+<div id="stage">
+ <canvas id="hero" width="1080" height="1080"></canvas>
+ <canvas class="sm" id="c1" width="540" height="540" style="top:60px"></canvas>
+ <canvas class="sm" id="c2" width="540" height="540" style="top:332px"></canvas>
+ <canvas class="sm" id="c3" width="540" height="540" style="top:604px"></canvas>
+ <div class="tag"><i class="dot" style="background:#9c1b12"></i>OSHBOT · Assembly line</div>
+ <div class="lab" style="top:138px"><b>Amoeba</b><span>Noise as the dish rim</span></div>
+ <div class="lab" style="top:410px"><b>Shiba walk</b><span>Noise as the grass</span></div>
+ <div class="lab" style="top:682px"><b>Diamonds</b><span>Noise as the frame</span></div>
+</div>
+<a href="./" target="_blank" rel="noopener" aria-label="Open Robot QR"></a>
+<script>
+{
+/* ---------- QR engine: ECC level L, mask 0, any version 1-20 ---------- */
+const ECL=[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28];
+const NBL=[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8];
+const rawMods=v=>{let r=(16*v+128)*v+64;if(v>=2){const na=Math.floor(v/7)+2;r-=(25*na-10)*na-55;if(v>=7)r-=36}return r};
+const alignPos=v=>{if(v===1)return[];const na=Math.floor(v/7)+2,size=v*4+17,step=Math.ceil((v*4+4)/(na*2-2))*2,res=[6];for(let p=size-7;res.length<na;p-=step)res.splice(1,0,p);return res};
+const GEXP=new Uint8Array(512),GLOG=new Uint8Array(256);{let x=1;for(let i=0;i<255;i++){GEXP[i]=x;GLOG[x]=i;x<<=1;if(x&256)x^=0x11d}for(let i=255;i<512;i++)GEXP[i]=GEXP[i-255]}
+const gmul=(a,b)=>a&&b?GEXP[GLOG[a]+GLOG[b]]:0;
+function rsGen(deg){const r=new Uint8Array(deg);r[deg-1]=1;let root=1;for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){r[j]=gmul(r[j],root);if(j+1<deg)r[j]^=r[j+1]}root=gmul(root,2)}return r}
+function rsRem(data,div){const d=div.length,r=new Uint8Array(d);for(let q=0;q<data.length;q++){const f=data[q]^r[0];r.copyWithin(0,1);r[d-1]=0;if(f)for(let i=0;i<d;i++)r[i]^=gmul(div[i],f)}return r}
+const qm=(x,y)=>(x+y)%2===0?1:0;
+const low=v=>{for(let w=0;w<v.length;w++)if(v[w]){const x=v[w];return w*32+31-Math.clz32(x&-x)}return -1};
+const xorIn=(a,b)=>{for(let i=0;i<a.length;i++)a[i]^=b[i]};
+const ALNUM='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+
+/* kind: 1 finder ring, 2 finder centre, 3 timing, 4 alignment, 5 format/version. type: 1 link data, 2 padding, 3 error correction, 4 remainder */
+function buildQR(ver,text,compact){
+ const n=ver*4+17,ec=ECL[ver],nb=NBL[ver],total=Math.floor(rawMods(ver)/8),cap=total-ec*nb;
+ const fn=new Uint8Array(n*n),fv=new Uint8Array(n*n),kind=new Uint8Array(n*n),set=(x,y,d,k)=>{const i=y*n+x;fn[i]=1;fv[i]=d?1:0;kind[i]=k},gb=(v,i)=>((v>>>i)&1)!==0;
+ for(let i=0;i<n;i++){set(6,i,i%2===0,3);set(i,6,i%2===0,3)}
+ for(const[cx,cy]of[[3,3],[n-4,3],[3,n-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=n||y>=n)continue;const d=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,d!==2&&d!==4,d<=1?2:1)}
+ const al=alignPos(ver),L=al.length;for(let i=0;i<L;i++)for(let j=0;j<L;j++){if((!i&&!j)||(!i&&j===L-1)||(i===L-1&&!j))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1,4)}
+ const fd=1<<3;let rem=fd;for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);const fb=((fd<<10)|rem)^0x5412;
+ for(let i=0;i<=5;i++)set(8,i,gb(fb,i),5);set(8,7,gb(fb,6),5);set(8,8,gb(fb,7),5);set(7,8,gb(fb,8),5);for(let i=9;i<15;i++)set(14-i,8,gb(fb,i),5);
+ for(let i=0;i<8;i++)set(n-1-i,8,gb(fb,i),5);for(let i=8;i<15;i++)set(8,n-15+i,gb(fb,i),5);set(8,n-8,true,5);
+ if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const vb=ver<<12|r;for(let i=0;i<18;i++){const b=gb(vb,i),a=n-11+i%3,c=(i/3)|0;set(a,c,b,5);set(c,a,b,5)}}
+ const bits=[],push=(v,l)=>{for(let i=l-1;i>=0;i--)bits.push((v>>>i)&1)};
+ const up=text.toUpperCase(),alpha=compact&&up.length>0&&[...up].every(c=>ALNUM.includes(c));
+ if(alpha){push(2,4);push(up.length,ver<10?9:11);for(let i=0;i+1<up.length;i+=2)push(ALNUM.indexOf(up[i])*45+ALNUM.indexOf(up[i+1]),11);if(up.length%2)push(ALNUM.indexOf(up[up.length-1]),6)}
+ else{const by=new TextEncoder().encode(text);push(4,4);push(by.length,ver<10?8:16);by.forEach(b=>push(b,8))}
+ if(bits.length>cap*8)return{err:1,n};
+ push(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+ const used=bits.length/8,base=new Uint8Array(cap);for(let i=0;i<used;i++){let v=0;for(let k=0;k<8;k++)v=v<<1|bits[i*8+k];base[i]=v}
+ const nShort=nb-total%nb,shortLen=Math.floor(total/nb),blocks=[],starts=[];let acc=0;for(let k=0;k<nb;k++){const l=shortLen-ec+(k<nShort?0:1);blocks.push(l);starts.push(acc);acc+=l}
+ const order=[],mx=Math.max(...blocks);for(let i=0;i<mx;i++)for(let k=0;k<nb;k++)if(i<blocks[k])order.push(starts[k]+i);
+ const blockOf=new Int16Array(cap),posIn=new Int16Array(cap);for(let k=0;k<nb;k++)for(let i=0;i<blocks[k];i++){blockOf[starts[k]+i]=k;posIn[starts[k]+i]=i}
+ const mods=[],type=new Uint8Array(n*n);let b=0;
+ for(let right=n-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<n;vert++)for(let j=0;j<2;j++){const x=right-j,upw=((right+1)&2)===0,y=upw?n-1-vert:vert,i=y*n+x;if(fn[i])continue;const m={x,y,i};
+  if(b<total*8){const s=b>>3;m.sh=7-(b&7);if(s<cap){m.g=order[s];m.k=blockOf[m.g];m.p=posIn[m.g];m.t=m.g>=used?2:1}else{const e=s-cap;m.k=e%nb;m.e=(e/nb)|0;m.t=3}}else m.t=4;
+  type[i]=m.t;mods.push(m);b++}}
+ const div=rsGen(ec),E=ec*8,ew=Math.ceil(E/32),fbk=blocks.map(()=>[]),em=blocks.map(()=>[]);
+ const resp=blocks.map(len=>{const a=[];for(let p=0;p<len;p++){const d=new Uint8Array(len);d[p]=1;a.push(rsRem(d,div))}return a});
+ for(const m of mods){if(m.t===2){const r=resp[m.k][m.p],v=1<<m.sh,col=new Uint32Array(ew);for(let i=0;i<ec;i++){const e=gmul(v,r[i]);for(let s=0;s<8;s++)if((e>>s)&1){const bi=i*8+s;col[bi>>5]|=1<<(bi&31)}}fbk[m.k].push({m,col})}else if(m.t===3)em[m.k].push(m)}
+ return{ver,n,ec,nb,cap,used,alpha,fn,fv,kind,type,mods,base,blocks,starts,div,E,ew,fbk,em,noiseBits:E*nb+used*8+(rawMods(ver)%8)};
+}
+/* art and prio are in code space. For each block, the lowest-priority padding bits (as many as there are ECC bits) are given up and solved so that every error-correction module shows the art. */
+function encodeFrame(Q,art,prio){
+ const st=Q.base.slice(),n=Q.n,noise=new Uint8Array(n*n),E=Q.E,ew=Q.ew;
+ for(let k=0;k<Q.nb;k++){
+  const F=Q.fbk[k],ord=F.map((_,i)=>i).sort((a,b)=>prio[F[a].m.i]-prio[F[b].m.i]);
+  const piv=new Int16Array(E).fill(-1),V=[],T=[],ch=[];
+  for(const fi of ord){if(ch.length>=E)break;const f=F[fi],v=f.col.slice(),t=new Uint32Array(ew);t[ch.length>>5]|=1<<(ch.length&31);
+   let p;while((p=low(v))>=0&&piv[p]>=0){const bi=piv[p];xorIn(v,V[bi]);xorIn(t,T[bi])}
+   if(p>=0){piv[p]=V.length;V.push(v);T.push(t);ch.push(f)}}
+  const chosen=new Set(ch);
+  for(const f of F){if(chosen.has(f)){noise[f.m.i]=1;continue}if(art[f.m.i]^qm(f.m.x,f.m.y))st[f.m.g]|=1<<f.m.sh}
+  const e0=rsRem(st.subarray(Q.starts[k],Q.starts[k]+Q.blocks[k]),Q.div),rhs=new Uint32Array(ew);
+  for(const m of Q.em[k]){const want=art[m.i]^qm(m.x,m.y),have=(e0[m.e]>>m.sh)&1;if(want^have){const bi=m.e*8+m.sh;rhs[bi>>5]|=1<<(bi&31)}}
+  const ac=new Uint32Array(ew);let p;while((p=low(rhs))>=0){const bi=piv[p];if(bi<0)break;xorIn(rhs,V[bi]);xorIn(ac,T[bi])}
+  for(let j=0;j<ch.length;j++)if((ac[j>>5]>>>(j&31))&1){const f=ch[j];st[f.m.g]|=1<<f.m.sh}
+ }
+ const ecc=Q.blocks.map((l,k)=>rsRem(st.subarray(Q.starts[k],Q.starts[k]+l),Q.div)),out=Q.fv.slice();
+ for(const m of Q.mods){let raw=0;if(m.t===3)raw=(ecc[m.k][m.e]>>m.sh)&1;else if(m.t!==4)raw=(st[m.g]>>m.sh)&1;out[m.i]=raw^qm(m.x,m.y);if(m.t===1||m.t===4)noise[m.i]=1}
+ return{out,noise};
+}
+
+/* ---------- palette: every colour is either safely dark or safely light for a scanner ---------- */
+const C={K:'#161616',R:'#9c1b12',S:'#c9c5c1',CR:'#f2e6cc',Y:'#ffd43b',FL:'#ffb13b',FL2:'#fff1b8',PK:'#ff9ad5',SMK:'#ddd6d8',BOX:'#4a2a18',
+ BG:'#e9e3e6',SKY:'#d6e6f3',CL:'#ffffff',CLS:'#c3d6e8',WALL:'#e6e1d4',WALL2:'#d8d2c4',CONE:'#e9d7f7',NAVY:'#121a33',STAGE:'#1b1424',BELT:'#2e2e34',PANEL:'#26262b',WIN:'#ffcf5a',
+ CITY:'#2b3a55',CITYL:'#d7e6f5',LED:'#8cffc1',CROWD:'#120c18',COB:'#3a3330',COBL:'#d9cfc4',STAT:'#1e1e22',STATL:'#d9d6d2',KG:'#1f3d24',KB:'#b9d98c',KS:'#e4f0bd',KL:'#a6d47e',KM:'#4a0d10',DUSK:'#f6d2a8',DUSK2:'#f2c08f',SUN:'#fff0c2',NITE:'#241a45',EARTH:'#3a1a12',MG:'#45454c',MGL:'#c4c4cc'};
+const FG=new Set([C.K,C.R,C.S,C.CR,C.Y,C.FL,C.FL2,C.PK,C.BOX,C.BELT,C.KG,C.KB,C.KS,C.KL,C.KM,C.MG,C.MGL]);
+const PALETTE=[...new Set(Object.values(C))].map(h=>{const n=parseInt(h.slice(1),16),rgb=[n>>16&255,n>>8&255,n&255],f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4},L=.2126*f(rgb[0])+.7152*f(rgb[1])+.0722*f(rgb[2]);return{h,rgb,dark:L<.25,fg:FG.has(h)}});
+const hsh=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3),easeB=x=>{x=Math.min(1,Math.max(0,x));const c1=1.6,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const rect=(g,c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const circ=(g,c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const poly=(g,c,p)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
+function gear(g,cx,cy,r,rot){g.beginPath();for(let i=0;i<24;i++){const a=rot+i/24*Math.PI*2,rr=(i%4<2)?r:r*.7;g.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}g.closePath();g.fillStyle=C.CR;g.fill();circ(g,C.K,cx,cy,r*.28)}
+/* The robot, 100 units tall from crest to boot sole, drawn around its centre line. */
+function robot(g,o){
+ if(o.sil&&!o._s){const save={...C},col=o.sil===1?C.K:o.sil;for(const k of['K','R','S','CR','Y','FL','FL2'])C[k]=col;try{robot(g,{...o,_s:1,eye:col})}finally{Object.assign(C,save)}return}
+ if(o.halo&&!o._h){for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])robot(g,{...o,_h:1,halo:0,x:o.x+dx*o.halo,y:o.y+dy*o.halo,sil:C.CLS});}
+ const u=o.h/100;g.save();g.translate(o.x,o.y);if(o.tilt)g.rotate(o.tilt);g.scale(u,u);g.translate(0,o.center?-50:-100);
+ const sh=o.show||{},P=o.parts||{},at=(k,f)=>{if(sh[k]===false)return;const p=P[k];g.save();if(p)g.translate(p[0],p[1]);f();g.restore()},lift=o.lift||[0,0],t=o.t||0;
+ at('legs',()=>[-1,1].forEach((s,i)=>{g.save();g.translate(0,-lift[i]);
+  if(o.jet){const fl=o.jet*(18+Math.sin(t*41+i*2)*5);poly(g,C.FL,[[s*3,98],[s*16.5,98],[s*9.5,98+fl]]);poly(g,C.FL2,[[s*6.5,98],[s*13,98],[s*9.5,98+fl*.55]])}
+  poly(g,C.S,[[s*4,50],[s*12,50],[s*12,65],[s*4,65]]);poly(g,C.K,[[s*3,64],[s*12.5,64],[s*17,99],[s*2,99]]);poly(g,C.R,[[s*2.3,91],[s*16.2,91],[s*17,99],[s*2,99]]);g.restore()}));
+ at('body',()=>{poly(g,C.R,[[-13,42],[13,42],[12,50],[4,55],[-4,55],[-12,50]]);rect(g,C.R,-13.5,38.5,27,4.5);poly(g,C.K,[[-16.5,21],[16.5,21],[13.5,39],[-13.5,39]]);gear(g,0,30,7,o.gear||0);rect(g,C.R,-3,18.5,6,3.5)});
+ [['armL',-1,o.armL||0,o.punchL||0],['armR',1,o.armR||0,o.punchR||0]].forEach(([k,s,ang,pd])=>at(k,()=>{
+  poly(g,C.R,[[s*15,20],[s*31.5,22],[s*30.5,31.5],[s*15,31.5]]);
+  g.save();g.translate(s*23,31);g.rotate(-s*ang);
+  rect(g,C.S,-4,0,8,8.5);rect(g,C.R,-5.2,8,10.4,12);circ(g,C.S,0,11.5,1.7);rect(g,C.S,-5.2,19.5,10.4,1.4);
+  if(pd>0){poly(g,C.FL,[[-4,22],[4,22],[0,22+pd]]);poly(g,C.FL2,[[-2,22],[2,22],[0,22+pd*.6]])}
+  g.beginPath();g.roundRect(-4.8,21+pd,9.6,9,2.6);g.fillStyle=C.K;g.fill();g.restore()}));
+ at('head',()=>{
+  poly(g,C.K,[[-8.5,9],[-14.5,6],[-9,18.5]]);poly(g,C.K,[[8.5,9],[14.5,6],[9,18.5]]);
+  g.fillStyle=C.K;g.beginPath();g.arc(0,13,9.3,Math.PI,0);g.lineTo(9.3,21);g.lineTo(-9.3,21);g.closePath();g.fill();
+  poly(g,C.S,[[-5.6,12],[5.6,12],[5.6,19.5],[3,22.3],[-3,22.3],[-5.6,19.5]]);rect(g,C.K,-6.2,11.2,12.4,2.4);
+  const ey=o.eye||C.Y;rect(g,ey,-5.2,13.4,4.2,2.6);rect(g,ey,1,13.4,4.2,2.6);
+  if(o.look!=null){const lx=Math.max(-1,Math.min(1,o.look))*1.4;rect(g,C.K,-3.7+lx,13.9,1.3,1.6);rect(g,C.K,2.4+lx,13.9,1.3,1.6)}
+  if(o.scan!=null)rect(g,C.FL2,-5.6+o.scan*10,12,1.3,10.3);
+  poly(g,C.R,[[-2.1,3],[2.1,3],[2.7,13.4],[-2.7,13.4]]);circ(g,C.R,0,3,2.1)});
+ g.restore();
+}
+const clouds=(g,n,t,sp,col,sh)=>{for(let i=0;i<5;i++){const w=n*(.18+hsh(i,2)*.14),x=((hsh(i,1)*n*1.6-t*sp*(1+i*.15))%(n*1.6)+n*1.6)%(n*1.6)-w,y=n*(.12+hsh(i,3)*.45);g.fillStyle=sh;g.beginPath();g.ellipse(x+w/2,y+1.5,w/2,w*.16,0,0,7);g.fill();g.fillStyle=col;g.beginPath();g.ellipse(x+w/2,y,w/2,w*.17,0,0,7);g.ellipse(x+w*.4,y-w*.12,w*.22,w*.15,0,0,7);g.fill()}};
+const stars=(g,S,t,cnt)=>{for(let i=0;i<cnt;i++){const x=Math.floor(hsh(i,7)*S.n),y=Math.floor(hsh(i,9)*S.gy);if(Math.sin(t*3+i*1.7)>-.2)rect(g,i%3?C.CR:C.WIN,x,y,1,1)}};
+const since=(S,t)=>t-S.click;
+/* Generic kaiju, 100 units tall, facing right in local space; face:-1 mirrors it. Light variant for night skies. */
+function kaiju(g,o){
+ const u=o.h/100,t=o.t||0,lt=o.light,G=lt?C.KL:C.KG,B=lt?C.KG:C.KB,SP=lt?C.KG:C.KS,M=C.KM;
+ g.save();g.translate(o.x,o.y);g.scale(u*(o.face||-1),u);if(o.tilt)g.rotate(o.tilt);g.translate(0,-100);
+ if(o.sil)drawK(C.K,C.K,C.K,C.K);else drawK(G,B,SP,M);
+ function drawK(G,B,SP,M){
+  const sw=Math.sin(t*2.2)*7+(o.tail||0),st=o.step||0;
+  poly(g,G,[[-8,60],[-34,70+sw*.3],[-56,84+sw],[-63,92+sw],[-58,95+sw],[-30,88],[-6,82]]);
+  for(let i=0;i<4;i++){const x=-24-i*9,y=70+i*5+sw*(.3+i*.2);poly(g,SP,[[x,y],[x-4,y-6],[x-6,y+1]])}
+  poly(g,G,[[-15,70],[1,70],[3,99-st],[-18,99-st]]);poly(g,G,[[4,70],[17,70],[21,99+st*0],[5,99]]);
+  rect(g,SP,-18,97-st,3,2);rect(g,SP,17,97,3,2);
+  g.fillStyle=G;g.beginPath();g.ellipse(1,54,19,27,-.12,0,7);g.fill();
+  g.fillStyle=B;g.beginPath();g.ellipse(9,58,8.5,19,-.12,0,7);g.fill();
+  for(let i=0;i<6;i++){const a=-2.3+i*.28,bx=1+Math.cos(a)*19,by=54+Math.sin(a)*27-4;poly(g,SP,[[bx-3,by+3],[bx-6+i*.6,by-7],[bx+2,by+2]])}
+  const jaw=o.mouth||0;
+  poly(g,G,[[2,34],[14,22],[28,17],[40,20],[41,27],[30,29],[18,40]]);
+  g.save();g.translate(30,28);g.rotate(jaw*.5);poly(g,G,[[-12,1],[11,-1],[11,4],[-8,8]]);g.restore();
+  if(jaw>.2){poly(g,M,[[22,28],[40,27],[38,30+jaw*6],[24,31]]);for(let i=0;i<3;i++)poly(g,C.CR,[[25+i*4,27.5],[27+i*4,27.5],[26+i*4,29.5]])}
+  rect(g,lt?C.R:C.Y,29,20,3.2,2.6);
+  poly(g,G,[[12,42],[27,45],[29,50],[14,50]]);poly(g,SP,[[27,45],[31,46],[29,48]]);
+ }
+ g.restore();
+}
+/* Grey monster, 100 units tall: a hulking stone beast with a horned dome head, one big eye and long knuckle-dragging arms. Faces right in local space; face:-1 mirrors it. step lifts one leg (+) or the other (-); raise lifts the front arm. */
+function monster(g,o){
+ const u=o.h/100,t=o.t||0,s=o.sil,G=s?C.K:C.MG,L=s?C.K:C.MGL,H=s?C.K:C.CR,st=o.step||0,sw=Math.sin(t*2.4)*.1,jaw=o.mouth||0;
+ g.save();g.translate(o.x,o.y);g.scale(u*(o.face||-1),u);if(o.tilt)g.rotate(o.tilt);g.translate(0,-100);
+ const arm=(sx,sy,ang)=>{g.save();g.translate(sx,sy);g.rotate(-ang);poly(g,G,[[-6,-2],[6,-2],[7,20],[8,38],[-4,38],[-6,20]]);if(!s)poly(g,L,[[1,8],[5,8],[6,20],[2,20]]);g.beginPath();g.roundRect(-6,35,15,11,3.5);g.fillStyle=G;g.fill();for(let i=0;i<3;i++)rect(g,H,-4+i*4.4,45,2.4,2.4);g.restore()};
+ arm(-15,36,.18-sw);
+ const lA=Math.max(0,st),lB=Math.max(0,-st);
+ poly(g,G,[[-21,70],[-4,70],[-3,98-lA],[-23,98-lA]]);poly(g,G,[[3,70],[20,70],[22,98-lB],[2,98-lB]]);
+ for(const[x,y]of[[-23,98-lA],[-17,98-lA],[2,98-lB],[8,98-lB],[14,98-lB]])rect(g,H,x+1,y,3.6,2);
+ g.fillStyle=G;g.beginPath();g.ellipse(0,52,26,28,0,0,7);g.fill();
+ if(!s){g.save();g.beginPath();g.ellipse(9,58,12.5,19,-.1,0,7);g.clip();rect(g,L,-5,38,30,40);for(let y=44;y<78;y+=6.5)rect(g,G,-5,y,30,1.6);g.restore();
+  poly(g,L,[[-20,40],[-13,35],[-9,42],[-15,47]]);poly(g,L,[[-23,58],[-16,54],[-13,62],[-20,66]]);poly(g,L,[[-11,26],[-5,23],[-3,29],[-9,32]]);poly(g,L,[[-18,76],[-10,74],[-9,82],[-17,84]]);poly(g,L,[[6,76],[14,75],[15,83],[7,84]]);poly(g,L,[[-24,48],[-21,46],[-20,52],[-24,53]])}
+ g.fillStyle=G;g.beginPath();g.arc(7,25,15,0,7);g.fill();
+ poly(g,H,[[-4,17],[-13,1],[-11,0],[3,12]]);poly(g,H,[[13,12],[23,-1],[25,1],[19,15]]);
+ if(!s){g.fillStyle=C.FL;g.beginPath();g.ellipse(13,22,6,5,0,0,7);g.fill();rect(g,C.K,13.4-(o.look||0)*-1.5,18.6,2,6.8);rect(g,G,6,15.8,14,2.6)}
+ else{g.fillStyle=C.Y;g.beginPath();g.ellipse(13,22,5,4,0,0,7);g.fill()}
+ if(jaw>.2&&!s){poly(g,C.KM,[[2,31],[22,29.5],[21,31+jaw*7],[4,33+jaw*4]]);for(let i=0;i<4;i++){const x=4+i*4.4;poly(g,H,[[x,30.6],[x+2.6,30.4],[x+1.3,33]]);poly(g,H,[[x+1,33+jaw*4],[x+3.4,32.6+jaw*4.4],[x+2.2,30.6+jaw*4]])}}
+ else if(!s){for(let i=0;i<5;i++)poly(g,H,[[3+i*3.8,30.5],[6+i*3.8,30.5],[4.5+i*3.8,33]])}
+ arm(17,38,(o.raise||0)+.12+sw);
+ g.restore();
+}
+const burst=(g,x,y,r,k)=>{const p=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2+k,rr=i%2?r*.45:r;p.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}poly(g,C.Y,p);const q=p.map(([a,b])=>[x+(a-x)*.55,y+(b-y)*.55]);poly(g,C.FL2,q)};
+
+
+const SCENES=[
+ {id:'fly',name:'Sky patrol',place:'Ground',noise:{d:C.CITY,l:C.CITYL},hint:'Move the pointer to steer the robot. The city below is the noise.',
+  draw(g,S,t){const n=S.n;rect(g,C.SKY,0,0,n,n);clouds(g,n,t,n*.35,C.CL,C.CLS);
+   const st=this.st||(this.st={x:.5,y:.45});const tx=S.ptr.on?S.ptr.x/n:.5+Math.sin(t*.7)*.16,ty=S.ptr.on?S.ptr.y/n:.42+Math.sin(t*1.1)*.08;st.x+=(tx-st.x)*.06;st.y+=(ty-st.y)*.06;
+   const tilt=1.05+(tx-st.x)*3;for(let i=0;i<6;i++){const y=S.T+((hsh(i,4)*S.H+t*0)|0),x=((n-(t*n*.9+hsh(i,5)*n*2)%(n*2))|0);rect(g,C.CL,x,y,Math.round(n*.12),1)}
+   robot(g,{x:S.L+S.W*Math.min(.85,Math.max(.15,st.x)),y:S.T+S.H*Math.min(.8,Math.max(.2,st.y)),h:S.H*.66,center:1,tilt,armR:2.9,armL:.25,jet:1,eye:C.Y,t})}},
+ {id:'line',name:'Assembly line',place:'Ground',noise:{d:C.PANEL,l:C.LED},hint:'Click to speed up the belts. The control panel along the bottom is the noise.',
+  draw(g,S,t){const n=S.n;rect(g,C.WALL,0,0,n,n);for(let x=0;x<n;x+=6)rect(g,C.WALL2,x,0,2,S.gy);
+   const boost=since(S,t)<2.5?3:1;this.tt=(this.tt||0)+.016*boost;const tt=this.tt,rows=[S.T+S.H*.47,S.gy-2],hh=S.H*.43;
+   rows.forEach((by,r)=>{rect(g,C.BELT,0,by,n,3);for(let x=-4;x<n+4;x+=4){const ox=((x+(r?1:-1)*tt*6)%4+4)%4;circ(g,C.S,x+ox,by+1.5,.9)}
+    const sp=n*.36,cnt=Math.ceil(n/sp)+2;for(let i=0;i<cnt;i++){let x=((i*sp+(r?1:-1)*tt*5)%(cnt*sp)+cnt*sp)%(cnt*sp)-sp*.5;const f=x/n,stg=r?f:1-f;
+     robot(g,{x,y:by,h:hh,show:{body:stg>.3,armL:stg>.45,armR:stg>.45,head:stg>.62},gear:tt*2,eye:C.Y,t})}
+    const cx=n*(r?.62:.38),drop=(Math.sin(tt*2.2+r)*.5+.5),cy=by-hh*(.85+drop*.2);const top0=r?rows[0]+3:0;rect(g,C.K,cx-.5,top0,1,Math.max(0,cy-top0));
+    rect(g,C.K,cx-3,cy,6,1.5);rect(g,C.K,cx-3,cy,1,3);rect(g,C.K,cx+2,cy,1,3)})}},
+ {id:'face',name:'Close-up',place:'Frame',noise:{d:C.STAT,l:C.STATL},hint:'Move the pointer and the eyes follow. Click to blink. The frame is TV static made from the noise.',
+  draw(g,S,t){const n=S.n;rect(g,C.BG,0,0,n,n);const h=S.H*2.75,u=h/100,cx=S.L+S.W/2,top=S.T+S.H*.48-13*u;
+   const blink=since(S,t)<.18||(t%4.2)<.12;robot(g,{x:cx,y:top+h,h,eye:blink?C.K:C.Y,look:S.ptr.on?(S.ptr.x-cx)/(S.W*.4):Math.sin(t*.8),scan:blink?null:(t*.7)%1,gear:t,t})}},
+ {id:'punch',name:'Rocket punch',place:'Ground',noise:{d:C.CITY,l:C.CITYL},hint:'Click to fire the rocket punch at the stack of crates.',
+  draw(g,S,t){const n=S.n;rect(g,C.SKY,0,0,n,n);clouds(g,n,t,n*.12,C.CL,C.CLS);
+   const p=Math.min(1,Math.max(0,since(S,t)/1.6)),auto=(t%3.2)/1.6,ph=since(S,t)<1.6?p:Math.min(1,auto),out=ph<.4?ease(ph/.4):ph<.6?1:1-ease((ph-.6)/.4),h=(S.gy-S.T)*.92;
+   const hit=out>.92,bx=S.L+S.W*.86,bs=S.H*.14;for(let i=0;i<3;i++){const jx=hit?Math.sin(t*80+i)*.8:0;const cx0=bx-bs/2+jx,cy0=S.gy-bs*(i+1);rect(g,C.BOX,cx0,cy0,bs,bs-.6);rect(g,C.CR,cx0+.8,cy0+.8,bs-1.6,1);rect(g,C.CR,cx0+.8,cy0+bs-2.4,bs-1.6,1);g.save();g.beginPath();g.rect(cx0+.8,cy0+.8,bs-1.6,bs-2.4);g.clip();g.strokeStyle=C.CR;g.lineWidth=1.1;g.beginPath();g.moveTo(cx0,cy0);g.lineTo(cx0+bs,cy0+bs);g.moveTo(cx0+bs,cy0);g.lineTo(cx0,cy0+bs);g.stroke();g.restore()}
+   robot(g,{x:S.L+S.W*.27,y:S.gy,h,armR:Math.PI/2,armL:.15,punchR:out*(S.W*.5)/(h/100),gear:t*2,eye:out>.1?C.CR:C.Y,t})}},
+ {id:'kaiju',name:'Kaiju punch',place:'Ground',noise:{d:C.CITY,l:C.WIN},hint:'Click to throw the punch. The city under them is the noise.',
+  draw(g,S,t){const n=S.n;rect(g,C.DUSK,0,0,n,n);rect(g,C.DUSK2,0,S.T+S.H*.55,n,S.gy);circ(g,C.SUN,S.L+S.W*.5,S.T+S.H*.62,S.W*.16);
+   const cyc=3.4,lt=since(S,t)<cyc?since(S,t):(t%cyc),h=(S.gy-S.T)*.9;
+   const wind=lt<.5?ease(lt/.5):0,thr=lt>=.5&&lt<.8?ease((lt-.5)/.3):lt>=.8&&lt<1.5?1:lt>=1.5?1-ease((lt-1.5)/.6):0,hit=lt>.75&&lt<1.5,rec=lt>.75?Math.max(0,1-(lt-.8)/1.4):0;
+   const rx=S.L+S.W*(.24+thr*.1-wind*.03);
+   kaiju(g,{x:S.L+S.W*(.74+rec*.08),y:S.gy,h:h*1.05,face:-1,tilt:-rec*.28,mouth:lt>1.6&&lt<2.6?1:hit?.6:.15+Math.sin(t*3)*.1,t});
+   robot(g,{x:rx,y:S.gy,h,armR:Math.PI/2*(thr>0?1:.4)-wind*.6,armL:.5+wind*.4,punchR:thr*8,gear:t*3,eye:hit?C.CR:C.Y,t,tilt:thr*.08});
+   if(hit)burst(g,S.L+S.W*.56,S.gy-h*.62,S.W*.09*(1+Math.sin(t*40)*.15),t*6)}},
+ {id:'beam',name:'Gear beam',place:'Ground',noise:{d:C.CITY,l:C.WIN},hint:'Click to charge and fire the chest beam at the grey monster.',
+  draw(g,S,t){const n=S.n;rect(g,C.DUSK,0,0,n,n);rect(g,C.DUSK2,0,S.T+S.H*.5,n,S.gy);circ(g,C.SUN,S.L+S.W*.85,S.T+S.H*.18,S.W*.08);
+   const cyc=4,lt=since(S,t)<cyc?since(S,t):(t%cyc),h=(S.gy-S.T)*.86,ch=lt<1.2?lt/1.2:1,fire=lt>1.2&&lt<2.6,kx=S.L+S.W*(.76+(fire?Math.min(.08,(lt-1.2)*.08):lt>2.6?Math.max(0,.08-(lt-2.6)*.06):0));
+   monster(g,{x:kx,y:S.gy,h:h*1.02,face:-1,tilt:fire?-.1+Math.sin(t*50)*.03:0,mouth:fire?.9:.25,raise:fire?1.5:ch*.6,look:-1,t});
+   const rx=S.L+S.W*.24,u=h/100,gx=rx,gy=S.gy-h+30*u;
+   if(fire){const w=u*(6+Math.sin(t*60)*1.5);poly(g,C.R,[[gx,gy-w*1.3],[kx-u*22,gy-w*2],[kx-u*22,gy+w*2],[gx,gy+w*1.3]]);poly(g,C.FL,[[gx,gy-w],[kx-u*22,gy-w*1.6],[kx-u*22,gy+w*1.6],[gx,gy+w]]);poly(g,C.FL2,[[gx,gy-w*.5],[kx-u*22,gy-w*.8],[kx-u*22,gy+w*.8],[gx,gy+w*.5]]);burst(g,kx-u*23,gy,S.W*.07,t*8)}
+   robot(g,{x:rx,y:S.gy,h,armL:.9,armR:.9,gear:t*(2+ch*20),eye:ch>.5&&Math.sin(t*25)>0?C.CR:C.Y,t});
+   if(!fire&&lt<1.2)circ(g,C.Y,gx,gy,u*7*ch*(.8+Math.sin(t*30)*.2))}},
+ {id:'standoff',name:'Standoff',place:'Ground',noise:{d:C.EARTH,l:C.DUSK2},hint:'Click for lightning. Silhouettes face off at sunset.',
+  draw(g,S,t){const n=S.n,fl=since(S,t)<.35||(t%7)<.15;rect(g,fl?C.CL:C.DUSK,0,0,n,n);if(!fl){for(let i=0;i<4;i++)rect(g,i%2?C.DUSK2:C.SUN,0,S.T+S.H*(.35+i*.12),n,S.H*.06)}circ(g,C.SUN,S.L+S.W*.5,S.gy-S.H*.05,S.W*.22);
+   if(fl){g.strokeStyle=C.K;g.lineWidth=1.2;g.beginPath();let x=S.L+S.W*(.4+hsh(Math.floor(t*3),1)*.2),y=0;g.moveTo(x,y);while(y<S.gy*.6){x+=(hsh(x,y)-.5)*6;y+=3;g.lineTo(x,y)}g.stroke()}
+   const h=(S.gy-S.T)*.66,br=Math.sin(t*1.6);
+   robot(g,{x:S.L+S.W*.2,y:S.gy,h,armL:.25+br*.03,armR:.25-br*.03,sil:1,eye:C.Y,t,show:{},parts:{},gear:0});
+   kaiju(g,{x:S.L+S.W*.76,y:S.gy,h:h*1.15,face:-1,sil:1,mouth:fl?1:.1,t});
+   const u=h/100;rect(g,C.Y,S.L+S.W*.2-5.2*u,S.gy-h+13.4*u,4.2*u,2.6*u);rect(g,C.Y,S.L+S.W*.2+1*u,S.gy-h+13.4*u,4.2*u,2.6*u)}},
+ {id:'stomp',name:'Monster stomp',place:'Ground',noise:{d:C.CITY,l:C.WIN},hint:'The grey monster stomps through town with the robot on its tail. Click to make the robot dive in.',
+  draw(g,S,t){const n=S.n;rect(g,C.SKY,0,0,n,n);clouds(g,n,t,n*.1,C.CL,C.CLS);
+   const h=(S.gy-S.T)*.78,span=S.W+h*1.6,kx=S.L+S.W+h*.6-((t*S.W*.12)%span),step=Math.sin(t*4)*5;
+   for(let i=0;i<7;i++){const bx=S.L+i*S.W/6.5,bw=S.W*.09,bh=S.H*(.12+hsh(i,2)*.14),near=Math.abs(bx-kx)<h*.45,sh=near?Math.sin(t*50+i)*.6:0;rect(g,C.CITY,bx+sh,S.gy-bh,bw,bh);for(let y=S.gy-bh+1.5;y<S.gy-1;y+=2.5)for(let x=bx+1;x<bx+bw-1;x+=2.5)if(hsh(x|0,y|0)>.4)rect(g,C.WIN,x+sh,y,1,1)}
+   monster(g,{x:kx,y:S.gy-Math.abs(step)*.25,h:h*.95,face:-1,step,mouth:Math.sin(t*1.3)>.6?1:.2,raise:Math.sin(t*1.3)>.6?1.2:.2,tilt:step*.008,t});
+   const dv=since(S,t)<1.4?Math.sin(since(S,t)/1.4*Math.PI):0;
+   robot(g,{x:kx+h*.75-dv*h*.4,y:S.T+S.H*(.24+dv*.25)+Math.sin(t*2)*1.5,h:h*.62,center:1,tilt:-1.1-dv*.4,armR:2.9,armL:.3,jet:1,eye:C.Y,t})}},
+ {id:'march',name:'Parade',place:'Ground',noise:{d:C.COB,l:C.COBL},hint:'Click to make the whole parade jump.',
+  draw(g,S,t){const n=S.n;rect(g,C.BG,0,0,n,n);
+   [[.6,.42],[.8,.22],[1,0]].forEach(([sc,yo],r)=>{const h=(S.gy-S.T)*.56*sc,fy=S.gy-(S.gy-S.T)*yo,sp=h*1.02,cnt=Math.ceil(n/sp)+2,off=(t*n*.08*(1+r*.2))%sp;
+    for(let i=0;i<cnt;i++){const x=i*sp-sp+off,ph=t*6+i,j=since(S,t)<1.2?Math.max(0,Math.sin((since(S,t)*4-i*.3)*Math.PI))*h*.2:0;
+     robot(g,{x,y:fy-j,h,lift:[Math.max(0,Math.sin(ph))*7,Math.max(0,-Math.sin(ph))*7],armL:.35*Math.sin(ph),armR:-.35*Math.sin(ph),eye:C.Y,gear:t*3,t})}})}},
+ {id:'dance',name:'Disco',place:'Ground',noise:{d:C.CROWD,l:C.PK},hint:'Click to change the move. The crowd is the noise.',
+  draw(g,S,t){const n=S.n;rect(g,C.STAGE,0,0,n,n);
+   for(const s of[-1,1]){const a=Math.sin(t*.9+(s>0?1.5:0))*.35+(s<0?.5:-.5),ox=s<0?S.L+2:S.L+S.W-2,len=S.H*1.4,w=.22;poly(g,C.CONE,[[ox,0],[ox+Math.sin(a-w)*len,Math.cos(a-w)*len],[ox+Math.sin(a+w)*len,Math.cos(a+w)*len]])}
+   const P=[[2.8,2.8,0,0],[.3,2.6,0,0],[2.6,.3,0,0],[1.6,1.6,7,0],[1.6,1.6,0,7],[2.3,.7,0,0],[.7,2.3,0,0]],beat=Math.floor(t*2.2)+(this.bump||0);if(S.clicked){this.bump=(this.bump||0)+1;S.clicked=0}
+   const q=P[((beat%P.length)+P.length)%P.length];robot(g,{x:S.L+S.W/2,y:S.gy,h:(S.gy-S.T)*.95,armL:q[0],armR:q[1],lift:[q[2],q[3]],eye:beat%2?C.PK:C.Y,gear:t*4,t})}},
+ {id:'launch',name:'Lift-off',place:'Ground',noise:{d:C.NAVY,l:C.WIN},hint:'Click to launch.',
+  draw(g,S,t){const n=S.n;rect(g,C.NAVY,0,0,n,n);clouds(g,n,t,n*.04,C.CLS,C.S);const cyc=5,lt=since(S,t)<cyc?since(S,t):(t%cyc),h=(S.gy-S.T)*.8;
+   const rise=lt<1.1?0:Math.pow((lt-1.1)/2.4,2)*(S.H+h*1.2),shake=lt<1.1?Math.sin(t*70)*.4:0;
+   for(let i=0;i<Math.round(n*.7);i++){const x=Math.floor(hsh(i,3)*n),y=((hsh(i,8)*S.gy+(rise>0?t*n*.8:0))%S.gy)|0;rect(g,C.CR,x,y,1,rise>0?2:1)}
+   for(let y=S.T+S.H*.3;y<S.gy;y+=3){rect(g,C.S,S.L+2,y,6,1)}rect(g,C.S,S.L+2,S.T+S.H*.3,1,S.gy-S.T-S.H*.3);rect(g,C.S,S.L+7,S.T+S.H*.3,1,S.gy-S.T-S.H*.3);
+   const smoke=lt<3.5?Math.min(1,lt/1.1):Math.max(0,1-(lt-3.5)/1.5);for(let i=0;i<7;i++){const r=S.W*.06*(1+smoke*1.4)*(.7+hsh(i,1)*.6);circ(g,C.SMK,S.L+S.W*(.25+i*.09),S.gy-r*.4,r*smoke)}
+   robot(g,{halo:.9,x:S.L+S.W*.58+shake,y:S.gy-rise,h,jet:lt>.4?1.4:0,armL:.2,armR:.2,eye:C.Y,gear:t*5,t})}}
+];
+
+/* ---------- pattern scenes, the original Toolbox QR art: each module is a blend between two darks or two lights. Every colour is editable; darks are kept dark and lights light so the code still scans ---------- */
+const SLOTS=[['bg','Light',0],['acc','Light 2',0],['ink','Dark',1],['ink2','Dark 2',1],['nd','Noise dark',1],['nl','Noise light',0]];
+const PPRE={
+ Dusk:['#ffe0c2','#ff9e7a','#160c2e','#2a1f4a','#2a1b5c','#e6dfea'],
+ Showa:['#e6dfe2','#f1e6cf','#141414','#2a2a2a','#2a2a2a','#d6cfd2'],
+ Acid:['#9dff00','#e8ff00','#000000','#1f2a0c','#1f2a0c','#cfd2c8'],
+ Ocean:['#d6fbff','#7ff0ff','#001a3d','#0a2440','#0a2440','#b9c7d4'],
+ Candy:['#ffc2e0','#ffe14d','#2a0030','#30103a','#30103a','#e6d3dc'],
+ Sunset:['#ffb066','#ffd23f','#250800','#3a1206','#3a1206','#e2cfc0'],
+ Mint:['#f2fff7','#b4ffd8','#03201a','#0f2e26','#0f2e26','#c4d6cd'],
+ Mono:['#e6e6e6','#ffffff','#000000','#2a2a2a','#2a2a2a','#bdbdbd']};
+const hexRGB=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+const rgbHex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const relLum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const DARK_MAX=.06,LIGHT_MIN=.5;
+/* Darkens toward black or lightens toward white, keeping the hue, until the colour is safe for its role. */
+function safeHex(h,dark,lim){const c=hexRGB(h),L=relLum(c),T=lim||(dark?DARK_MAX:LIGHT_MIN);if(dark?L<=T:L>=T)return h;let lo=0,hi=1;
+ for(let i=0;i<16;i++){const m=(lo+hi)/2,q=dark?c.map(v=>v*(1-m)):c.map(v=>v+(255-v)*m),ok=dark?relLum(q)<=T:relLum(q)>=T;ok?hi=m:lo=m}
+ return rgbHex(dark?c.map(v=>v*(1-hi)):c.map(v=>v+(255-v)*hi))}
+/* 17-step ramps: dark from Dark to Dark 2, light from Light to Light 2 */
+function setPal(sc,arr){sc.raw=arr.slice();const P={};SLOTS.forEach(([k,,dk],i)=>{P[k]=safeHex(arr[i],dk)});P.key=SLOTS.map(([k])=>P[k]).join('');
+ const ramp=(a,b)=>{const A=hexRGB(a),B=hexRGB(b);return[...Array(17)].map((_,i)=>rgbHex(A.map((v,j)=>v+(B[j]-v)*i/16)))};P.D=ramp(P.ink,P.ink2);P.Lt=ramp(P.bg,P.acc);sc.P=P}
+const frac=x=>x-Math.floor(x),clamp=(x,a,b)=>x<a?a:x>b?b:x;
+const RNG=seed=>{let s=(Math.abs(seed|0)%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
+/* Shiba, 15 x 10, facing right: pointed ears, curled tail over the back, light cheeks, chest and belly. '#' fur, '+' light markings */
+const SHIBA=['...........#.#.','..##.......###.','.#..#......####','.#.##......#+++','..####...####+.','..##########+..','..#########++..','..##+++++###...'],
+ SHIBA_W=['.##........#.#.','#..#.......###.','#.##.......####','.##........#+++'],
+ SHIBA_L=[['..#.#....#.#...','.#...#..#...#..'],['..##.....##....','..##.....##....']];
+/* Builds the frame: per module, dark or light, a shade 0-1, and whether it is part of the subject. Screen space. */
+function patFrame(sc,S,t){
+ const n=S.n,N=n*n,dk=new Uint8Array(N),sh=new Float32Array(N).fill(.5),fg=new Uint8Array(N),c=(n-1)/2,k=n/53,fn=S.fn||null,st=sc.st||(sc.st={});
+ if(sc.id==='amoeba'){
+  if(S.ptr.on){st.px=(st.px??S.ptr.x)+(S.ptr.x-(st.px??S.ptr.x))*.1;st.py=(st.py??S.ptr.y)+(S.ptr.y-(st.py??S.ptr.y))*.1}
+  const p=since(S,t),pulse=p<1.4?1+.5*Math.sin(p/1.4*Math.PI):1,T=t*.9;
+  const B=[0,1,2,3,4].map(i=>[c+Math.sin(T*.7+i*1.9)*n*.32,c+Math.cos(T*.53+i*2.7)*n*.32,(1.6+i%3*.5)*2.1*k*pulse]);
+  if(S.ptr.on&&st.px!=null)B.push([st.px,st.py,2.4*2.1*k]);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){let s=0;for(const[bx,by,r]of B)s+=r*r/((x-bx)**2+(y-by)**2+.01);const i=y*n+x,lit=s>1;dk[i]=lit?0:1;sh[i]=clamp(s/3,0,1);fg[i]=lit?1:0}
+ }else if(sc.id==='diamonds'){
+  const tx=S.ptr.on?S.ptr.x:c,ty=S.ptr.on?S.ptr.y:c;st.x=(st.x??c)+(tx-(st.x??c))*.08;st.y=(st.y??c)+(ty-(st.y??c))*.08;
+  const p=since(S,t);st.ph=(st.ph||0)+((t-(st.lt??t))*1.08*(p<1.2?1+4*(1-p/1.2):1));st.lt=t;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=(x-st.x)/n,w=(y-st.y)/n,d=(Math.abs(u)+Math.abs(w))*6-st.ph,ph=frac(d),i=y*n+x;dk[i]=ph<.5?0:1;sh[i]=Math.sin(ph*Math.PI*2)*.5+.5;fg[i]=1}
+ }else if(sc.id==='crowd'){
+  const tick=Math.floor(t*3),seed=4+(st.seed||0);if(S.clicked){st.seed=(st.seed||0)+1;S.clicked=0}
+  const free=i=>!(fn&&fn[i]),inArt=(x,y)=>x>=S.L&&y>=S.T&&x<S.L+S.W&&y<S.gy,occ=new Uint8Array(N),R=RNG(seed*7),ok=(x,y)=>x>=0&&y>=0&&x<n&&y<n&&inArt(x,y)&&free(y*n+x)&&!occ[y*n+x];
+  const clear=(x,y,w,h)=>{for(let j=y-1;j<=y+h;j++)for(let i=x-1;i<=x+w;i++)if(!ok(i,j))return false;return true};
+  for(let a=0;a<900;a++){const w=2,h=2+((R()*2)|0),x=(R()*n)|0,y=(R()*n)|0;if(!clear(x-1,y-3,w+2,h+3))continue;
+   const cells=[];for(let j=0;j<h;j++)for(let i=0;i<w;i++)cells.push([x+i,y+j]);cells.push([x+(R()<.5?0:1),y-1],[x,y-3],[x+1,y-3],[x,y-2],[x+1,y-2]);
+   const LR=RNG(seed*31+a*977+tick*131);
+   for(const[sx,sy,dx,dy]of[[x-1,y,-1,-1],[x+w,y,1,-1],[x,y+h,-1,1],[x+w-1,y+h,1,1]]){let cx=sx,cy=sy;const len=2+((LR()*3)|0);for(let s=0;s<len;s++){if(!ok(cx,cy)||cells.some(q=>q[0]===cx&&q[1]===cy))break;cells.push([cx,cy]);const r=LR();if(r<.4)cx+=dx;else if(r<.8)cy+=dy;else{cx+=dx;cy+=dy}}}
+   cells.forEach(([i,j])=>{const q=j*n+i;occ[q]=1;dk[q]=1;fg[q]=1;sh[q]=.5});
+   for(const[i,j]of cells)for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]]){const q=(j+dj)*n+i+di;if(i+di>=0&&j+dj>=0&&i+di<n&&j+dj<n&&!occ[q])occ[q]=2}}
+ }else if(sc.id==='dogs'){
+  const R=RNG(13),hop=since(S,t),T=t*.9,put=(x,y,v,tone)=>{if(x>=0&&y>=0&&x<n&&y<n&&y<S.gy){const i=y*n+x;dk[i]=v==='+'?0:1;sh[i]=v==='+'?.1:tone;fg[i]=1}};
+  const lanes=[];for(let y=S.T+1;y+10<=S.gy;y+=12)lanes.push(y);const off=Math.floor((S.gy-S.T-1-lanes.length*12+2)/2);
+  lanes.forEach((ly0,li)=>{const ly=ly0+off,dir=li%2?-1:1,sp=1.6+R()*1.8,span=n+18,cnt=Math.max(1,Math.round(span/22));
+   for(let q=0;q<cnt;q++){const ph=R(),o=(q/cnt+ph*.15)*span,x=Math.round(-16+(((o+dir*T*sp)%span)+span)%span),step=Math.floor(T*6+q*1.7)%2,tone=R(),wag=Math.floor(T*5+q)%2,
+     j=hop<1.2?Math.round(Math.max(0,Math.sin((hop*3-q*.3-li*.4)*Math.PI))*2):0,body=wag?SHIBA_W.concat(SHIBA.slice(4)):SHIBA,rows=body.concat(SHIBA_L[step]);
+    rows.forEach((row,ry)=>{for(let rx=0;rx<row.length;rx++){const ch=row[dir>0?rx:row.length-1-rx];if(ch!=='.')put(x+rx,ly+ry-j,ch,tone)}})}});
+ }
+ /* noise zone, dressed in the noise colours */
+ const zone=S.place==='Ground'?(x,y)=>y>=S.gy:S.place==='Frame'?(x,y)=>x<S.L||y<S.T||x>=S.L+S.W||y>=S.T+S.H:null;
+ const P=sc.P,col=new Array(N);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x;if(zone&&zone(x,y)){const l=hsh(x,y*3)<.22;dk[i]=l?0:1;fg[i]=0;col[i]=l?P.nl:P.nd;continue}
+  const s=Math.round(clamp(sh[i],0,1)*16);col[i]=dk[i]?P.D[Math.round(s*.6)]:P.Lt[s]}
+ return{dk,col,fg};
+}
+const PATS=[
+ {id:'amoeba',name:'Amoeba',place:'Frame',pre:'Dusk',hint:'Move the pointer to add an amoeba that follows it. Click to make them swell. The frame is the noise.'},
+ {id:'dogs',name:'Shiba walk',place:'Ground',pre:'Sunset',hint:'Shibas trot past with their tails curled. Click to make them hop. The grass is the noise.'},
+ {id:'diamonds',name:'Diamonds',place:'Frame',pre:'Showa',hint:'Move the pointer to move the centre. Click to send a pulse. The frame is the noise.'},
+ {id:'crowd',name:'Crowd',place:'Ground',pre:'Mint',hint:'A crowd mills about. Click to reshuffle them. The ground is the noise.'}];
+PATS.forEach(p=>{setPal(p,PPRE[p.pre]);p.field=function(S,t){return patFrame(this,S,t)};p.draw=function(g,S,t){const F=patFrame(this,S,t);for(let i=0;i<S.n*S.n;i++)rect(g,F.col[i],i%S.n,(i/S.n)|0,1,1)};
+ Object.defineProperty(p,'noise',{get(){return{d:this.P.nd,l:this.P.nl}}});SCENES.push(p)});
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s);
+const fit=()=>{const k=Math.max(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`scale(${k}) translate(-50%,-50%)`};addEventListener('resize',fit);fit();
+const SC=4,FRAME='#efe8da',QS={},getQ=v=>QS[v]||(QS[v]=buildQR(v,'HTTPS://OSHSAM.COM',true));let Q,n;
+const EXACT=new Map(PALETTE.map(p=>[(p.rgb[0]<<16)|(p.rgb[1]<<8)|p.rgb[2],p])),BASE={list:PALETTE,exact:EXACT};
+function palOf(sc){if(!sc.P)return BASE;if(!sc._pal){const seen=new Map();SLOTS.forEach(([k,,dk])=>{const h=sc.P[k];if(!seen.has(h))seen.set(h,{h,rgb:hexRGB(h),dark:!!dk,fg:k==='ink'||k==='ink2'||k==='acc'})});const list=[...seen.values()];sc._pal={list,exact:new Map(list.map(p=>[(p.rgb[0]<<16)|(p.rgb[1]<<8)|p.rgb[2],p]))}}return sc._pal}
+function layout(place){const bits=Q.noiseBits;if(place==='Frame'){const fw=Math.ceil((n-Math.sqrt(Math.max(0,n*n-bits*1.2)))/2)+1;return{n,L:fw,T:fw,W:n-2*fw,H:n-2*fw,gy:n-fw,place}}const rows=Math.ceil(bits/(n*.86))+1;return{n,L:1,T:1,W:n-2,H:n-rows-1,gy:n-rows,place}}
+function zone(g,S,sc){const{d,l}=sc.noise;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const z=S.place==='Ground'?y>=S.gy:(x<S.L||y<S.T||x>=S.L+S.W||y>=S.T+S.H);if(z)rect(g,hsh(x,y*3)<.22?l:d,x,y,1,1)}}
+/* one live code: draws the scene, solves the error correction for this frame, paints it */
+function view(cv,id,every,ver){
+ const sc=SCENES.find(s=>s.id===id),ctx=cv.getContext('2d'),off=document.createElement('canvas'),og=off.getContext('2d',{willReadFrequently:true}),cache=new Map();
+ let CAND=null,clickT=-99,clicked=0;
+ const near=(r,g,b)=>{const k=(r<<16)|(g<<8)|b;let v=cache.get(k);if(v)return v;let best=1e9;for(const p of CAND){const d=(p.rgb[0]-r)**2+(p.rgb[1]-g)**2+(p.rgb[2]-b)**2;if(d<best){best=d;v=p}}cache.set(k,v);return v};
+ const myQ=getQ(ver);
+ return t=>{
+  Q=myQ;n=Q.n;if(off.width!==n*SC)off.width=off.height=n*SC;
+  if(every&&t-clickT>every){clickT=t;clicked=1}
+  const S=layout(sc.place);S.ptr={on:false};S.click=clickT;S.clicked=clicked;
+  const artS=new Uint8Array(n*n),colS=new Array(n*n),prioS=new Float32Array(n*n),fgS=new Uint8Array(n*n);
+  if(sc.field){if(!Q.fnS){Q.fnS=new Uint8Array(n*n);for(let sy=0;sy<n;sy++)for(let sx=0;sx<n;sx++)Q.fnS[sy*n+sx]=Q.fn[(n-1-sx)*n+sy]}S.fn=Q.fnS;const F=sc.field(S,t);clicked=S.clicked;artS.set(F.dk);fgS.set(F.fg);for(let i=0;i<n*n;i++)colS[i]=F.col[i]}else{
+  og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,off.width,off.height);og.setTransform(SC,0,0,SC,0,0);sc.draw(og,S,t);clicked=S.clicked;zone(og,S,sc);
+  const PL=palOf(sc),d=og.getImageData(0,0,n*SC,n*SC).data,W=n*SC,pres=new Set();for(let q=0;q<d.length;q+=4){const k=(d[q]<<16)|(d[q+1]<<8)|d[q+2];if(PL.exact.has(k))pres.add(PL.exact.get(k))}
+  const nc=PL.list.filter(p=>pres.has(p));if(!CAND||nc.length!==CAND.length||nc.some((p,i)=>p!==CAND[i])){CAND=nc.length?nc:PL.list;cache.clear()}
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=((y*SC+2)*W+x*SC+2)*4,p=near(d[k],d[k+1],d[k+2]),i=y*n+x;artS[i]=p.dark?1:0;colS[i]=p.h;fgS[i]=p.fg?1:0}}
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x;let pr=(S.place==='Ground'?(n-1-y):Math.min(x,y,n-1-x,n-1-y))*4+hsh(x,y)*3;if(fgS[i])pr+=1e4;prioS[i]=pr}
+  const art=new Uint8Array(n*n),prio=new Float32Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const j=x*n+(n-1-y);art[y*n+x]=artS[j];prio[y*n+x]=prioS[j]}
+  const{out,noise}=encodeFrame(Q,art,prio),Sz=cv.width,m=Sz/(n+8),o=4*m,P=sc.P;
+  const KC=P?{1:[P.ink,P.nl],2:[P.ink,P.nl],3:[P.ink,P.nl],4:[P.ink,P.nl],5:[P.ink,P.nl]}:{1:[C.K,C.CR],2:[C.R,C.CR],3:[C.K,C.CR],4:[C.K,C.S],5:[C.K,C.CR]},win=sc.place!=='Frame',{d:nd,l:nl}=sc.noise;
+  ctx.fillStyle=FRAME;ctx.fillRect(0,0,Sz,Sz);
+  for(let sy=0;sy<n;sy++)for(let sx=0;sx<n;sx++){const x=sy,y=n-1-sx,i=y*n+x,dk=out[i],px=o+sx*m,py=o+sy*m;
+   if(Q.fn[i]){ctx.fillStyle=KC[Q.kind[i]][dk?0:1];ctx.fillRect(px,py,m+.6,m+.6);continue}
+   if(noise[i]||dk!==art[i]){if(dk){ctx.fillStyle=nd;ctx.fillRect(px,py,m+.6,m+.6)}else if(win){ctx.fillStyle=nd;ctx.fillRect(px,py,m+.6,m+.6);ctx.fillStyle=nl;ctx.beginPath();ctx.roundRect(px+m*.1,py+m*.1,m*.8,m*.8,m*.15);ctx.fill()}else{ctx.fillStyle=nl;ctx.fillRect(px,py,m+.6,m+.6)}continue}
+   ctx.fillStyle=colS[sy*n+sx];ctx.fillRect(px,py,m+.6,m+.6)}
+ };
+}
+const V=[view($('#hero'),'line',3.2,13),view($('#c1'),'amoeba',3.6,10),view($('#c2'),'dogs',4.4,10),view($('#c3'),'diamonds',3.9,10)];
+let t=0,last=performance.now(),k=0,on=true;
+new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on){last=performance.now();requestAnimationFrame(loop)}}).observe(document.documentElement);
+let lastDraw=0;function loop(now){if(!on)return;requestAnimationFrame(loop);if(document.hidden||now-lastDraw<30)return;lastDraw=now;t+=Math.min(.06,(now-last)/1000);last=now;try{V[0](t);V[1+k%3](t);k++}catch(e){console.error(e)}}
+if(location.hash==='#capture'){window.__draw=t=>V.forEach(f=>f(t))}else if(RM){V.forEach(f=>f(1.3))}else{V.forEach(f=>f(0));requestAnimationFrame(loop)}
+}
+</script>
+</body></html>
