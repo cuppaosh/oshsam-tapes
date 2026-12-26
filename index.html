@@ -3,7 +3,7 @@
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Sam Osh: brand, motion and visual systems. A portfolio you play like a cassette.">
+<meta name="description" content="Sam Osh is a brand and visual designer based in New York. Brand, motion, visual systems and a little bit of everything else.">
 <meta charset="utf-8">
 <script>try{if(localStorage.view==='simple'&&location.search!=='?tapes'&&/oshsam|localhost/.test(location.hostname))location.replace('simple/')}catch(e){}</script>
 <title>Sam Osh Tapes</title>
@@ -61,7 +61,7 @@ body.dark .top{color:var(--paper)}
 
 /* the top of oshsam.com: black, header, headline. the tapes' stage starts underneath and the tapes pass in front */
 .band{position:fixed;top:0;left:0;right:0;background:#000;color:#fff;border-bottom:1px solid #2d2d2d;padding:calc(env(safe-area-inset-top,0px) + 82px) max(4vw,16px,env(safe-area-inset-right,0px)) clamp(16px,2.6vh,28px) max(4vw,16px,env(safe-area-inset-left,0px));font-family:Inter,Helvetica,Arial,sans-serif;pointer-events:none}
-.band p{margin:0;font-weight:500;font-size:clamp(28px,4.6vw,76px);line-height:1.04;letter-spacing:-.05em;transition:opacity .45s;white-space:nowrap}
+.band p{margin:0;font-weight:500;font-size:clamp(22px,3.6vw,68px);line-height:1.06;letter-spacing:-.05em;transition:opacity .45s;white-space:nowrap}
 .band br{display:none}
 /* a phone on its side: the headline shares the header row, which gives the tapes and the caption their own space */
 @media(max-height:480px) and (min-width:740px){.band{padding-top:calc(env(safe-area-inset-top,0px) + 31px);padding-bottom:11px;padding-left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 122px)}.band p{font-size:24px}body .now{bottom:10px}body .now h2{max-width:none;font-size:22px;margin:0}body .now p{font-size:14px}body .nav{bottom:10px}}
@@ -79,6 +79,7 @@ body.about .a-in{opacity:1;transition:opacity .4s .3s}
 .a-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px;border-top:1px solid #2d2d2d;padding:22px 0 clamp(32px,6vh,64px)}
 .o-lb{margin:0;font:400 16px/1.5 'Fragment Mono',ui-monospace,monospace;text-transform:uppercase}
 .o-me{margin:0;font-weight:500;font-size:clamp(23px,2.7vw,42px);line-height:1.14;letter-spacing:-.035em;text-wrap:balance;max-width:21em}
+.o-mo{margin:clamp(18px,2.6vh,28px) 0 0;max-width:36em;color:#c9c9c9;font-size:clamp(17px,1.35vw,21px);line-height:1.5;letter-spacing:-.012em;text-wrap:pretty}
 .o-tm{list-style:none;margin:clamp(20px,3.4vh,36px) 0 0;padding:0;font:400 clamp(16px,1.3vw,20px)/1.45 'Fragment Mono',ui-monospace,monospace}
 .o-tm li{text-shadow:0 0 14px rgba(255,194,77,.75),0 0 30px rgba(255,194,77,.35)}
 .o-tm li::before{content:"> "}
@@ -111,7 +112,7 @@ body.about .slap{animation:slap .42s cubic-bezier(.3,.7,.3,1) both;animation-del
 .a-go:hover{background:#fff;color:#000}
 #about .o-me{color:#fff}
 #about :focus-visible{outline:2px solid var(--org);outline-offset:3px}
-@media(max-aspect-ratio:4/5){.band p{font-size:clamp(26px,7.9vw,60px)}.band br{display:block}.a-row{grid-template-columns:1fr;gap:16px}}
+@media(max-aspect-ratio:4/5){.band p{font-size:clamp(23px,7.500vw,58px)}.band br{display:block}.a-row{grid-template-columns:1fr;gap:16px}}
 @media(max-width:640px){.logo svg{height:18px}.tnav a,.tnav button:not(.snd){padding:0 9px}}
 @media(prefers-reduced-motion:reduce){#about{transition:none}}
 /*HC*/
@@ -451,7 +452,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 
 <div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><canvas id="bg2"></canvas><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="wm" id="wm" aria-hidden="true"><span>Sam</span><span>Osh</span></div>
-<div class="band" id="band"><p>Brand, Motion, <br>Visual Systems, and AI</p></div>
+<div class="band" id="band"><p>Brand, motion, <br>visual systems &amp; a little <br>bit of everything else.</p></div>
 <div class="pt" id="pt" aria-hidden="true"></div>
 <canvas id="stage" tabindex="0" aria-label="Cassette carousel. Drag or use arrow keys to browse, Enter to play the centre tape."></canvas>
 <div class="vig"></div>
@@ -466,8 +467,9 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
  <div class="hero"><h1 class="o-hi"><span aria-hidden="true">Hello, I’m</span><span class="sr">Hello, I’m Sam</span><button type="button" id="samB" aria-label="Pause the changing name"><canvas id="samC" aria-hidden="true"></canvas></button></h1>
   <div class="h-bot"><canvas id="botC" aria-hidden="true"></canvas><svg class="h-ln" aria-hidden="true"><path/><path/><path/><circle r="0"/><circle r="0"/><circle r="0"/><path/><path/><path/><path/><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/></svg><button type="button" id="botB" aria-expanded="false" aria-label="Take the robot apart to see what I do. Press again to spin him, and once more to meet the pilot"></button><p class="h-tag">AI builds</p><p class="h-tag">Branding</p><p class="h-tag">Visual systems</p><p class="h-tag c">Traveler</p><p class="h-tag c">Collector</p><p class="h-tag c me">Sam</p><p class="h-tag c">Foodie</p></div>
  </div><!--hero-->
- <div class="a-row"><h2 class="o-lb">About me</h2><div><p class="o-me">I like making complex things feel obvious, whether that’s a brand system, a product workflow, or an animated interaction.</p>
-  <ul class="o-tm"><li>10+ years building</li><li>brands, systems,</li><li>and motion experiences.</li><li>Ex-Carta</li></ul></div></div>
+ <div class="a-row"><h2 class="o-lb">About me</h2><div><p class="o-me">I’m a brand and visual designer based in New York.</p>
+  <p class="o-mo">I started out in motion design and spent almost a decade at Carta, working on everything from campaigns and visual identities to the systems behind them.</p>
+  <p class="o-mo">Outside of work, I’m usually planning my next trip, collecting toys, looking for good food or building something I probably don’t need.</p></div></div>
  <div class="a-row"><h2 class="o-lb">Say hello</h2><div class="slaps"><div class="slap-in">
   <a class="slap s-mail" href="mailto:oshsamco@gmail.com" aria-label="Email oshsamco@gmail.com"><svg viewBox="0 0 300 292"><rect x="0" y="98" width="300" height="194" rx="18" fill="#fff"/><rect x="8" y="106" width="284" height="178" rx="12" fill="#7E0F0B"/></svg><img src="media/robot/head.webp" alt="" width="270" height="332" loading="lazy" draggable="false"><svg viewBox="0 0 300 292"><path d="M8 128L133 200Q150 210 167 200L292 128V272a12 12 0 0 1-12 12H20a12 12 0 0 1-12-12Z" fill="#E3231A"/><path d="M8 128L133 200Q150 210 167 200L292 128" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M0 116a18 18 0 0 1 9-15.600V284a18 18 0 0 1-9-10ZM300 116a18 18 0 0 0-9-15.600V284a18 18 0 0 0 9-10Z" fill="#fff"/><text x="24" y="250" font-size="30" font-weight="600" letter-spacing="-1.2" fill="#fff">Email me</text><text x="24" y="271" class="mo" font-size="15.500" fill="#fff">oshsamco@gmail.com</text></svg></a>
   <a class="slap s-link peel-tr" href="https://linkedin.com/in/samuel-osh-0546108b" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="sb"><svg viewBox="0 0 290 196"><rect width="290" height="196" rx="20" fill="#fff"/><rect x="7" y="7" width="276" height="182" rx="14" fill="#FF6A2B"/><text x="24" y="52" font-size="42" font-weight="700" letter-spacing="-1.4" fill="#141414">HELLO</text><text x="24" y="73" class="mo" font-size="16" fill="#141414">find me on</text><rect x="7" y="86" width="276" height="80" fill="#fff"/><text x="24" y="143" font-size="54" font-weight="600" letter-spacing="-2.7" fill="#141414">LinkedIn</text></svg></span><i class="flap"></i></a>
@@ -517,34 +519,32 @@ const PROJECTS = [
    {t:'trio',src:['media/carta/carta-08.webp','media/carta/carta-09.webp','media/carta/carta-04.webp']},
    {t:'pair',src:['media/carta/carta-02.webp','media/carta/carta-06.webp']},{t:'wide',src:['media/carta/carta-07.webp']}],
   images:['V6BD1FhIO74Eq6wYVG9MnfKys.png','bpTGJEaje5FWrA6iK0ljdqfCM.png','nLbxK9ddRfPmym3MyTmJaa8uYE.png','cnHbZD1tQAjd0dea8C4TKsMfo8.png','Y3fSC91NuMfT9aV2QJRiYq5jnzc.png'],
-  secs:[{h:'',l:["A company-wide brand refresh for Carta,","turned into a scalable, self-serve design system."]},
-   {h:'Overview',l:["The refresh paired a visual update with a brand operating system,","so marketing, partnerships and product teams","could create on-brand assets on their own."]},
-   {h:'My role',l:["Turning the system into templates,","illustration systems, motion storyboards,","mockups and production-ready asset libraries."]},
-   {h:'Outcome',l:["A single source of truth","that reduced repetitive production work","and freed the creative team for higher-value initiatives."]}],
+  secs:[{h:'',l:["Refreshing Carta’s brand was only half the job.", "The other half was figuring out how to make it work across an entire company."]},
+   {h:'',l:["I helped translate the new visual direction into a system that marketing, product and partnership teams could use without always relying on a designer."]},
+   {h:'',l:["My work covered illustration, motion, templates and asset libraries, with a focus on making the brand easier to use and maintain as the company grew."]},
+   {h:'',l:["The goal was to spend less time producing the same things and more time designing new ones."]}],
   team:[['Creative Director','Dave Breckon','Vision & creative'],['Brand Designer','Sam Osh','Systems design, illustration, templates & asset libraries'],['Brand Designer','Darby Nelson','Implementation & documentation']]},
  {id:'summit', duo:['CREATIVE','SUMMIT'], title:'Creative Summit', short:'Creative Summit', sub:'New York, event identity',
-  category:'Event Identity', role:'Visual Design, Illustration, Print Design', duration:'',
+  category:'Event Identity', role:'Visual Identity, Illustration, Print Design', duration:'',
   url:'', motif:'campaign',
   env:'#D9DFEF', fx:{s:0,fg:'light',c:['#0B36A0','#0F43BC','#F4651E','#F3EADB']}, grad:['#9DB6F2','#F5C518','#F3EADB'], paper:'#F5C518', ink:'#141414', a:'#1141B5', b:'#F3EADB', c:'#EF3E23',
   pal:['#1141B5','#F3EADB','#F5C518','#141414','#EF3E23'], images:[],
   blocks:[{t:'ticket',v:'media/summit/ticket-film.mp4',poster:'media/summit/ticket-film.webp',page:'media/summit/ticket/'},
    {t:'wide',r:'1/1',src:['media/summit/posters.webp']},{t:'wide',r:'1/1',src:['media/summit/guide.webp']},
    {t:'wide',r:'1/1',src:['media/summit/workshops.webp']},{t:'wide',r:'1/1',src:['media/summit/checkin.webp']},{t:'wide',r:'1/1',src:['media/summit/cap.webp']}],
-  secs:[{h:'',l:["The Creative Summit brought Carta's brand,","creative and product designers together in New York","to collaborate and make something fun."]},
-   {h:'',l:["Most of the team isn't based in New York,","so the theme became an admission ticket","to the wonders of the NY office."]},
-   {h:'',l:["As the only designer on the project,","I took that ticket across posters, a neighborhood field guide,","wayfinding, check-in and a cap."]},
-   {h:'',l:["I later rebuilt the ticket as an interactive piece.","Cutting it opens a site for the event."]}]},
+  secs:[{h:'',l:["Carta brought its creative and product design teams together in New York, many of whom weren’t based in the city."]},
+   {h:'',l:["I designed the summit around the idea of an admission ticket, inspired by the experience of exploring New York together.", "That idea carried through the posters, wayfinding, merchandise and a little neighborhood guide."]},
+   {h:'',l:["I also revisited the project later, turning the original ticket into an interactive experience for the web."]}]},
  {id:'360', duo:['CARTA','360'], title:'360 Private Equity Campaign', short:'Carta 360', sub:'Private Equity Campaign',
-  category:'Carta Campaign', role:'Campaign Lead, Visual Design, Art Direction', duration:'3 weeks',
+  category:'Carta Campaign', role:'Campaign Lead, Art Direction, Visual Design', duration:'3 weeks',
   url:'https://www.oshsam.com/work/360campaign', motif:'campaign',
   env:'#ECE3DC', fx:{s:0,fg:'light',c:['#0B0B0B','#141414','#FF7043','#F4F1EC']}, grad:['#FFB08F','#D6D2CC','#F6ECE4'], paper:'#FF6A3D', ink:'#141414', a:'#141414', b:'#F4F1EA', c:'#F4F1EA',
   pal:['#F7B500','#111111','#FFFFFF','#E8452C','#2B2B2B'],
   images:['NFY8FPRwFxjvwTyshYNPnn23gk.png','hePDrQnys9N8hGph7qvbN7TPc.png','rLnoJOM8ZLozJbWDTD85OFP7k.png','8YzoUNy8v3Dhg0K31xwSD4YPQdA.png','Oi36h9raLLaHGW35hSeFeBtLLM.png'],
   blocks:[{t:'frame',r:'2.245/1',src:'media/360/boards/',poster:'media/360/boards/still.webp',title:'The campaign on two digital boards: spreadsheet errors fall off the wide one and land on the tall one'},{t:'pair',src:['media/360/pe-01.webp','media/360/pe-stand.webp']},{t:'pair',src:['media/360/pe-05.webp','media/360/pe-04.webp']},{t:'pair',src:['media/360/pe-00.webp','media/360/pe-03.webp']},{t:'pair',src:['media/360/pe-02.webp','media/360/pe-06.webp']}],
-  secs:[{h:'Overview',l:["Carta was entering the private equity market.","The campaign had to feel credible to PE professionals,","speaking to their inside jokes, pain points and daily workflows."]},
-   {h:'Approach',l:["Cap tables, waterfalls, spreadsheets and fund data","became sharp visual metaphors","across NYC out-of-home, office elevators, events, social and motion."]},
-   {h:'My role',l:["Concept development, art direction, illustration,","motion storyboarding","and AI-assisted mockup workflows."]},
-   {h:'Outcome',l:["A campaign that introduced Carta to private equity,","and tested the visual principles","behind Carta's broader brand system."]}],
+  secs:[{h:'',l:["How do you make an ad about private equity that someone in private equity would actually find funny?"]},
+   {h:'',l:["For Carta’s push into the PE market, we took familiar frustrations from the world of fund management and turned them into the campaign’s visual language.", "Think broken spreadsheets, complicated waterfalls and messy data."]},
+   {h:'',l:["I led the visual development, from early concepts and illustrations to motion storyboards and executions across New York."]}],
   team:[['Creative Director','','Stakeholders, creative review & strategic direction'],['Campaign Lead','Sam Osh','Concept, art direction, illustration, motion storyboards & AI mockup workflows'],['Strategist','','Audience research & messaging strategy'],['Copywriter','','Campaign messaging & copy']]},
  {id:'padel', duo:['PADEL','HAUS'], title:'Padel Haus', short:'Padel Haus', sub:'Brand Identity',
   category:'Brand Identity', role:'Brand Strategy, Art Direction, Visual Identity', duration:'2 weeks',
@@ -554,20 +554,19 @@ const PROJECTS = [
   images:['VzeGBNV62Xhvk1LUo4tF2l6Zb0.png','i9S6enthMUGAmwTzI6GWG3XN7I.png','xNYo7THwCN8Xz7Uw5F4s3bNlRrA.png','rvxeyChMcGitCS72yt8eeu4cwc.png','jIqYTrBulH2ekFC7gG1pvi5ud0.png'],
   blocks:[{t:'wide',src:['media/padel/padel-04.webp']},{t:'pair',src:['media/padel/padel-00.webp','media/padel/padel-02.webp']},{t:'wide',src:['media/padel/padel-05.webp']},
    {t:'trio',src:['media/padel/padel-01.webp','media/padel/padel-06.webp','media/padel/padel-08.webp']},{t:'pair',src:['media/padel/padel-03.webp','media/padel/padel-07.webp']}],
-  secs:[{h:'Overview',l:["A brand identity for a new padel club in Indonesia,","across digital, physical and launch touchpoints."]},
-   {h:'Scope',l:["Brand strategy, art direction, illustration,","signage, merchandise and visual system development,","with the founders, architects and interior team."]},
-   {h:'Outcome',l:["The final direction balanced","a clean architectural feel","with the energy of padel."]}]},
+  secs:[{h:'',l:["A visual identity for a new padel club in Indonesia."]},
+   {h:'',l:["Working alongside the founders, architects and interior designers, I developed a brand that felt at home both on and off the court."]},
+   {h:'',l:["The identity takes cues from the simplicity of the architecture and the movement of the sport, extending across signage, merchandise and digital applications."]}]},
  {id:'warriors', duo:['GSW','× CARTA'], title:'Golden State Warriors × Carta', short:'GSW × Carta', sub:'Partnership Campaign',
-  category:'Partnership Campaign\u00a0/ Experiential Design', role:'Visual Design, Art Direction, Production Design', duration:'2 weeks',
+  category:'Partnership Campaign\u00a0/ Experiential Design', role:'Art Direction, Visual Design, Production', duration:'2 weeks',
   url:'https://www.oshsam.com/work/warriors', motif:'arena',
   env:'#E9E2DC', fx:{s:3,fg:'light',c:['#12306F','#2A57B4','#FFC72C','#0A1838']}, grad:['#FFB08F','#3A3F4A','#F4F1EA'], paper:'#141414', ink:'#F4F1EA', a:'#FFC72C', b:'#8C8C8C', c:'#FF6A3D',
   pal:['#1D428A','#FFFFFF','#FFC72C','#0B2A5E','#6F8FD0'],
   images:['Xk9lZCtkXXMceIuXQwdSgxRTwq8.png','PlokESLQng7b3eAuaOiczNqcyo.png','7Eq6WEGHnxyaz2LSTQN0izrhPoM.jpeg','wvtas9lmH0MzDEfA0TmRQbv5Q.png','iE8JqsvvEJFKo6CTxmxogTLpEj0.png'],
   blocks:[{t:'wide',src:['media/warriors/warriors-04.webp']},{t:'pair',src:['media/warriors/warriors-00.webp','media/warriors/warriors-01.webp']},{t:'wide',src:['media/warriors/warriors-02.webp']},{t:'pair',src:['media/warriors/warriors-05.webp','media/warriors/warriors-06.webp']},{t:'wide',src:['media/warriors/warriors-03.webp']}],
-  secs:[{h:'Overview',l:["Creative assets for Carta's three-year partnership","with the Golden State Warriors,","introducing it to external audiences and internal teams."]},
-   {h:'Challenge',l:["Carta's brand had to work in a sports and event setting,","consistent across arena, digital,","merchandise and experiential touchpoints."]},
-   {h:'My role',l:["Concept development, visual design, production","and vendor-ready assets: arena signage, rally towels,","merchandise, digital displays, social and event collateral."]},
-   {h:'Outcome',l:["A cohesive partnership identity","that launched at the 18,000-seat Chase Center,","and a flexible asset system for future activations."]}]},
+  secs:[{h:'',l:["Carta’s partnership with the Warriors was a chance to take the brand somewhere a little different: the basketball court."]},
+   {h:'',l:["I worked on the creative rollout, adapting Carta’s visual language for the Chase Center, from arena displays and rally towels to merchandise and digital content."]},
+   {h:'',l:["The challenge was making it feel like Carta while embracing the energy of a live sporting event."]}]},
  {id:'motion', duo:['MOTION','ARCHIVE'], title:'Motion Archive', short:'Motion', sub:'Archive 2016 to 2026',
   blocks:[{t:'grid',items:[
    {v:'1197852833',h:'8d2809dd38',title:'Render',d:'0:07'},
@@ -585,7 +584,8 @@ const PROJECTS = [
   env:'#F3D7CD', fx:{s:0,fg:'dark',c:['#9FD6CC','#B4E2D8','#143230','#F0532D']}, grad:['#FFA987','#D6B3FF','#FFE5B5'], paper:'#F4F1EA', ink:'#141414', a:'#FF4A1C', b:'#FF9B2F', c:'#7A2BFF',
   pal:['#141414','#F4F1EA','#FF4A1C','#FF9B2F','#7A2BFF'],
   images:['sInk4308OTCiWluuO4uveIFbdY.webp','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif','pivZUDSBzatg9iBwQdh5rna6gv4.gif','qjMTVUvspXPMOp8AGCWER4NWHFU.gif','mdFD3E5wb8ezxvuM9Z0k9YMPLz4.gif'],
-  secs:[{h:'',l:["A collection of motion design, animation","and visual experiments,","created across client work, personal projects and explorations."]}]},
+  secs:[{h:'',l:["Motion design is where it all started for me."]},
+   {h:'',l:["Here’s a collection of work from over the years, including client projects, 3D experiments and things I made simply because I wanted to see them move."]}]},
  {id:'confirm', hide:true, duo:['CONFIRM','HR'], title:'Confirm HR', short:'Confirm HR', sub:'Illustration System',
   category:'Illustrations', role:'Visual Design, Illustration, Iconography, Product Marketing', duration:'2–4 weeks',
   url:'https://www.oshsam.com/work/confirm', motif:'people',
@@ -603,10 +603,9 @@ const PROJECTS = [
   pal:['#0F1112','#F2F2F2','#2FD3C6','#FF5A1F','#3A3F44'],
   images:['w3LV5E9TD4AkUiBz7jRc8ZaqWOg.gif','cTVzWxxReuMvABxhNmdk6EqQ8o.png','TQqlgZfJiqBfEmL15sxIsi4.png','RFPZ72IqFeYf2j2TWOyaEmAgkE.png','QMCfIA1ptQWmxsUeTX0jKTMqFk.png'],
   blocks:[{t:'wide',src:['media/podcast/podcast-01.webp']},{t:'pair',src:['media/podcast/podcast-00.webp','media/podcast/podcast-03.webp']},{t:'wide',src:['media/podcast/podcast-02.webp']}],
-  secs:[{h:'Overview',l:["Carta wanted a podcast","to share industry insights","in a more editorial, accessible format."]},
-   {h:'My role',l:["Creative direction for the whole podcast:","the visual identity, the motion","and the templates behind every episode."]},
-   {h:'Collaboration',l:["With Peter Walker, the video team and the social team,","across thumbnails, episode graphics,","motion assets and promotional content."]},
-   {h:'Outcome',l:["43 episodes over three seasons,","rated 5.0 on Apple Podcasts."]}]},
+  secs:[{h:'',l:["The Data Minute was Carta’s way of making startup and venture capital data a little more approachable."]},
+   {h:'',l:["I developed the visual identity and motion language for the podcast, working with Peter Walker and the video and social teams to give each episode a consistent look."]},
+   {h:'',l:["The series ran for 43 episodes across three seasons."]}]},
  {id:'sandbox', duo:['AI','SANDBOX'], title:'AI Sandbox', short:'AI Sandbox', sub:'Vibe-coded apps', wip:true,
   category:'Side projects · In progress', role:'Concept, design and build, with AI', duration:'Ongoing',
   url:'', motif:'grid',
@@ -614,17 +613,17 @@ const PROJECTS = [
   pal:['#121018','#F2EEF8','#C6A8FF','#FF7AC8','#8FE6EA'], images:[],
   apps:[
    {name:'Phase', url:'phase/', embed:'phase/showcase', v:'media/sandbox/phase.mp4', poster:'media/sandbox/phase.webp', live:!matchMedia('(pointer:coarse)').matches,
-    desc:'I was designing event graphics for a contract and didn’t want to spend all my time on mockups. So I built this to see what a design looks like on the stage, the badge and the posters while I’m still working on it.', tags:['Event graphics','Live mockups','Best on desktop']},
+    desc:'I was working on event graphics and got tired of making individual mockups every time the design changed.|So I built a tool that lets me preview artwork across stages, badges and posters without leaving the design process.', tags:['Event graphics','Live mockups','Best on desktop']},
    {name:'Robot QR', url:'robot-qr/', embed:'robot-qr/showcase', v:'media/sandbox/robot-qr.mp4', poster:'media/sandbox/robot-qr.webp', live:!matchMedia('(pointer:coarse)').matches,
-    desc:'QR codes that are also drawings, and still scan. Russ Cox, an engineer, worked out how to put a picture inside a working code. I took the logic behind his idea and used it to make my own, starring my robot.', tags:['Working QR codes','Pixel animation','Editable colors']},
+    desc:'I came across Russ Cox’s work on embedding illustrations into functional QR codes and wanted to try it myself.|Naturally, I made one with my little robot.', tags:['Working QR codes','Pixel animation','Editable colors']},
    {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', embed:'https://passport.cuppaosh.workers.dev/showcase', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', phone:true,
-    desc:'I needed one place to keep track of everything for my trips, and Notion put what I wanted behind a paywall. So I built my own and made it fun to use. Every trip gets its own pixel-art stamp.', tags:['Travel','Pixel art','Mobile-first']},
-   {name:'Holo omikuji', url:'https://omikuji.cuppaosh.workers.dev/', embed:'https://omikuji.cuppaosh.workers.dev/showcase', v:'media/sandbox/omikuji.mp4', poster:'media/sandbox/omikuji.webp',
-    desc:'This started as an idea with a few friends, inspired by omikuji, the paper fortunes you draw at shrines in Japan. I’m still experimenting with it to see if I can turn it into a game.', tags:['3D web','Daily fortune','Experiment']},
+    desc:'I love traveling, but keeping track of every trip gets messy pretty quickly.|I built my own travel planner and gave it a little personality. Each trip gets a pixel-art passport stamp, which has become one of my favorite parts of using it.', tags:['Travel','Pixel art','Mobile-first']},
+   {name:'Holo Omikuji', url:'https://omikuji.cuppaosh.workers.dev/', embed:'https://omikuji.cuppaosh.workers.dev/showcase', v:'media/sandbox/omikuji.mp4', poster:'media/sandbox/omikuji.webp',
+    desc:'Inspired by the paper fortunes you draw at Japanese shrines, this started as a fun idea between friends.|I’m slowly turning it into a game, experimenting with character design, collectibles and different ways to play.', tags:['3D web','Daily fortune','Experiment']},
    {name:'OSHBOOTH', url:'https://oshbooth.com/', v:'media/sandbox/oshbooth.mp4', poster:'media/sandbox/oshbooth.webp', live:false,
-    desc:'A photobooth in your browser, styled after the ID photo booths in Japan. Take your photos, pick a background and save the sheet. Gyaru mode turns it pink and adds frames and hearts.', tags:['Photobooth','Gyaru mode','Works on phones']}],
-  secs:[{h:'Overview',l:["Small apps I make for myself.","Some I needed, some I just wanted to try.","I design them and build them with AI."]},
-   {h:'Status',l:["Still going.","I add new ones as I finish them."]}]}
+    desc:'I’m a sucker for Japanese photo booths, so I made one for the browser.|Pick a background, pose for the camera and get your own photo sheet. There’s also a Gyaru mode for when you’re feeling particularly dramatic.', tags:['Photobooth','Gyaru mode','Works on phones']}],
+  secs:[{h:'',l:["A little corner of the internet for things I make outside of work."]},
+   {h:'',l:["Some started with a problem I wanted to solve.", "Others came from a random idea I couldn’t stop thinking about.", "I’ve been using AI to help turn those ideas into things I can actually use, play with and share."]}]}
 ].filter(p=>!p.hide); /* hide:true keeps a project here but takes it off both versions of the site */
 
 /* ---------- utilities ---------- */
@@ -2530,9 +2529,9 @@ function mtile(it){
 function sandboxHTML(p,copy){
  const OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
  const rows=p.apps.map((a,i)=>{ const n='A'+(i+1);
-  if(a.soon) return `<article class="sbx-row soon"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>
+  if(a.soon) return `<article class="sbx-row soon"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3>${a.desc.split('|').map(t=>`<p>${esc(t)}</p>`).join('')}
    <ul class="sbx-tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div class="sbx-vis"><div class="sbx-frame empty"><span>${n} · Coming soon</span></div></div></article>`;
-  return `<article class="sbx-row"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>
+  return `<article class="sbx-row"><div class="sbx-txt"><span class="sbx-n">${n}</span><h3>${esc(a.name)}</h3>${a.desc.split('|').map(t=>`<p>${esc(t)}</p>`).join('')}
    <ul class="sbx-tags">${a.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
    <a class="sbx-go" href="${esc(a.url)}" target="_blank" rel="noopener">Open the app ${OUT}</a></div>
    <div class="sbx-vis">${a.embed&&CAN_EMBED&&a.live!==false?`<div class="sbx-frame emb"><iframe src="${esc(a.embed)}" title="${esc(a.name)}" loading="lazy"></iframe></div>`:`<a class="sbx-frame${a.phone?' phone':a.live!==undefined?' wide':''}" href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(a.name)}"><video src="${esc(a.v)}" poster="${esc(a.poster)}" muted loop playsinline ${RM?'':'autoplay'} preload="metadata"></video></a>`}</div></article>`; }).join('');
