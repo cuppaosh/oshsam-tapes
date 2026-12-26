@@ -1936,7 +1936,7 @@ function whenMock(){
 function setView(on){mockMode=on;whenMock();if(tab==='overlay')buildOverlay();layout();syncPlay();dirty=true}
 $('studio').onclick=()=>setView(false);$('mockups').onclick=()=>setView(true);
 function mockSelect(i){
- venue=i;whenMock();syncPlay();if(tab==='overlay')buildOverlay();$('appGrid').children[i].scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});dirty=true
+ venue=i;whenMock();syncPlay();if(tab==='overlay')buildOverlay();{const g=$('appGrid'),c=g.children[i];g.scrollTo({left:c.offsetLeft-g.offsetLeft-(g.clientWidth-c.offsetWidth)/2,behavior:'smooth'})};dirty=true
 }
 $('editEvent').onclick=()=>{
  const e=S.event||{};

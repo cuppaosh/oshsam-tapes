@@ -2565,7 +2565,7 @@ function renderTrack(i){
   <footer class="foot"><a href="mailto:oshsamco@gmail.com">oshsamco@gmail.com</a><a href="https://linkedin.com/in/samuel-osh-0546108b">LinkedIn</a><a href="https://drive.google.com/file/d/11wD22cWhOMRHMv-TcjB63vSG7kF3cFfC/view?usp=sharing">Resume</a><span class="cp">©2026</span></footer></section>`;
  track.innerHTML=h; knit(track);
  lines=[...track.querySelectorAll('.lw')];
- document.title=p.title+' · Sam Osh'; dur=lines.length*7+40; active=-1; lyTgt=-1; clearTimeout(lyT); lyT=0; proj.scrollTop=0;
+ document.title=p.title+' · Sam Osh'; dur=lines.length*7+40; active=-1; lyTgt=-1; clearTimeout(lyT); lyT=0; proj.scrollTop=lastY=0; hold=p.apps?performance.now()+20000:0;
  $('#dT').textContent=pad(i+1)+'  '+p.title; $('#dM').textContent=p.category; $('#tT').textContent=fmt(dur);
  requestAnimationFrame(()=>{ setupPlates(p); setupVideos(); fitCopy(); onScroll(); });
 }
@@ -2607,6 +2607,11 @@ track.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b)
 /* foil shifts as the light (the pointer) moves; on touch it follows the scroll */
 track.addEventListener('pointermove',e=>{ const b=e.target.closest('.next'); if(!b||RM) return; const r=b.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5, z=b.querySelector('.stk'); if(!z) return; z.style.setProperty('--fx',(x*260).toFixed(0)+'px'); z.style.setProperty('--fy',(y*200).toFixed(0)+'px'); z.style.setProperty('--ry',(x*22).toFixed(1)+'deg'); z.style.setProperty('--rx',(-y*18).toFixed(1)+'deg'); });
 let sRaf=0;
+/* a live preview can scroll itself into view as it starts, and take this page along with it. for a few seconds after one loads, a leap nobody asked for is put back */
+let hold=0, lastY=0, asked=0, rolled=0;
+['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{ asked=performance.now(); },{passive:true,capture:true})); ['wheel','touchmove'].forEach(t=>addEventListener(t,()=>{ rolled=performance.now(); },{passive:true,capture:true}));
+track.addEventListener('load',e=>{ if(e.target.tagName==='IFRAME'&&e.target.closest('.sbx')) hold=performance.now()+9000; },true);
+proj.addEventListener('scroll',()=>{ const n=performance.now(), y=proj.scrollTop; if(n<hold&&!playing&&n-asked>900&&!seeking&&Math.abs(y-lastY)>proj.clientHeight*(n-rolled<900?.7:.25)) proj.scrollTop=lastY; else lastY=y; });
 proj.addEventListener('scroll',()=>{ if(!sRaf) sRaf=requestAnimationFrame(()=>{ sRaf=0; onScroll(); }); });
 function onScroll(){
  const vh=proj.clientHeight; let a=-1;
