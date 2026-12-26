@@ -1,3 +1,4 @@
 /work / 302
 /work/* / 302
 /contact / 302
+/simple/confirm/* /simple/ 302
