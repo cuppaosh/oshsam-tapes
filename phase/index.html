@@ -271,6 +271,7 @@ kbd{font:12px DM;background:#141418;color:#e4e4e9;padding:3px 7px;border-radius:
 @media(max-width:1000px){
  :root{--g:17px;--hh:61px;--sp:18px}
  main{max-width:870px;display:flex;flex-direction:column}
+ main>*{width:100%;min-width:0} /* the canvas must not set the width */
  #monitor{max-height:none}
  :is(#library,#applications){margin-bottom:var(--g)}
  :is(#libtop,#appTop){gap:12px}
