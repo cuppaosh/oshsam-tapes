@@ -66,8 +66,7 @@ body.dark .top{color:var(--paper)}
 .band{position:fixed;top:0;left:0;right:0;background:#000;color:#fff;border-bottom:1px solid #2d2d2d;padding:calc(env(safe-area-inset-top,0px) + 82px) max(4vw,16px,env(safe-area-inset-right,0px)) clamp(16px,2.6vh,28px) max(4vw,16px,env(safe-area-inset-left,0px));font-family:Inter,Helvetica,Arial,sans-serif;pointer-events:none}
 .band p{margin:0;font-weight:500;font-size:clamp(22px,3.6vw,68px);line-height:1.06;letter-spacing:-.05em;transition:opacity .45s;white-space:nowrap}
 .band br{display:none}
-.who{position:absolute;left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 146px);top:calc(env(safe-area-inset-top,0px) + 31px);font:400 16px/20px Inter,Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#a9a7a2;white-space:nowrap;transition:opacity .45s}body.seq .who{opacity:0}
-@media(max-width:900px){.who{position:static;margin-top:10px;font-size:clamp(13.500px,3.800vw,17px)}}@media(max-height:480px) and (min-width:740px){.band p{display:none}.band.band{padding-bottom:40px}.who{position:absolute;top:calc(env(safe-area-inset-top,0px) + 34px);left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 124px);margin:0;font-size:15px}.vw b,.tnav #navC{display:none}}
+@media(max-height:480px) and (min-width:740px){.band.band{padding-bottom:40px}.band.band p{position:absolute;top:calc(env(safe-area-inset-top,0px) + 34px);left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 124px);margin:0;font-size:clamp(11.500px,1.620vw,16px);line-height:20px;letter-spacing:-.01em;white-space:nowrap}.vw b,.tnav #navC{display:none}}
 /* a phone on its side: the headline shares the header row, which gives the tapes and the caption their own space */
 @media(max-height:480px) and (min-width:740px){.band{padding-top:calc(env(safe-area-inset-top,0px) + 31px);padding-bottom:11px;padding-left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 122px)}.band p{font-size:24px}body .now{bottom:10px}body .now h2{max-width:none;font-size:22px;margin:0}body .now p{font-size:14px}body .nav{bottom:10px}}
 body.seq .band p{opacity:0}
@@ -463,7 +462,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 
 <div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><canvas id="bg2"></canvas><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="wm" id="wm" aria-hidden="true"><span>Sam</span><span>Osh</span></div>
-<div class="band" id="band"><p>Brand, motion, <br>visual systems &amp; a little <br>bit of everything else.</p><div class="who">Sam Osh, brand and visual designer in New York</div></div>
+<div class="band" id="band"><p>Brand, motion, <br>visual systems &amp; a little <br>bit of everything else.</p></div>
 <div class="pt" id="pt" aria-hidden="true"></div>
 <canvas id="stage" tabindex="0" aria-label="Cassette carousel. Drag or use arrow keys to browse, Enter to play the centre tape."></canvas>
 <div class="vig"></div>
