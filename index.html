@@ -5,9 +5,11 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Sam Osh is a brand and visual designer based in New York. Brand, motion, visual systems and a little bit of everything else.">
 <meta charset="utf-8">
-<script>try{if(localStorage.view==='simple'&&location.search!=='?tapes'&&/oshsam|localhost/.test(location.hostname))location.replace('simple/')}catch(e){}</script>
-<title>Sam Osh Tapes</title>
+<script>try{if(localStorage.view==='simple'&&location.search!=='?tapes'&&/oshsam|localhost/.test(location.hostname))location.replace('simple/'+(/^#(?!about$)[a-z0-9]+$/.test(location.hash)?location.hash.slice(1)+'/':''))}catch(e){}</script>
+<title>Sam Osh, brand and visual designer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="canonical" href="https://www.oshsam.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sam Osh"><meta property="og:title" content="Sam Osh, brand and visual designer"><meta property="og:description" content="Brand, motion, visual systems &amp; a little bit of everything else."><meta property="og:url" content="https://www.oshsam.com/"><meta property="og:image" content="https://www.oshsam.com/media/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A row of cassette tapes, one for each of Sam's projects"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="media/robot/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="media/robot/icon.png">
 <link rel="apple-touch-icon" href="media/robot/icon-180.png">
@@ -229,7 +231,7 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
 .foot{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:72px;padding-top:20px;border-top:1px solid #222;font-size:16px;color:var(--mute)}
 .foot a{color:var(--paper);text-decoration:none}
 .foot a:hover{color:var(--org)}
-.foot .cp{margin-left:auto}
+.foot .cp{margin-left:auto}@media(max-width:480px){.foot .cp{margin-left:0}}
 #track{transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
 #track.out{opacity:0;transform:translateX(-36px)}
 #track.out.r{transform:translateX(36px)}
@@ -312,8 +314,9 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
 
 /* case study: oshsam.com layout */
 .cs-top{padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+.tp{display:none}@media(hover:none){.tp{display:inline}.ck{display:none}}
 .cs-row{display:flex;justify-content:space-between;gap:16px;padding:0 max(24px,env(safe-area-inset-left,0px)) 14px;font-family:'Fragment Mono',ui-monospace,monospace;font-size:14px;color:#8a8a8a;font-variant-numeric:tabular-nums}
-.cs-row b{color:var(--org);font-weight:400}
+.cs-row b{color:var(--org);font-weight:400}.cs-row span:first-child{white-space:nowrap}.cs-row span+span{text-align:right}
 .cs-mq{overflow:hidden;border-block:1px solid rgba(187,187,187,.2);padding-block:clamp(18px,3.4vw,52px)}
 .cs-mq-in{display:flex;width:max-content;animation:mq 38s linear infinite}
 .cs-mq span{flex:none;font-family:Inter,Helvetica,Arial,sans-serif;font-optical-sizing:auto;font-weight:500;font-size:clamp(64px,9.2vw,140px);line-height:.95;letter-spacing:-.045em;white-space:nowrap;padding-right:.45em;color:#fff}
@@ -414,6 +417,8 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
  .cs-row{padding-inline:20px}
  .cs-media{padding:20px 20px 28px;gap:16px}
  .cs-media .plate{border-radius:10px}
+ /* the first picture comes before the words, so the work is on the first screen */
+ .cs.lf{display:flex;flex-direction:column}.cs.lf .cs-media{display:contents}.cs.lf .cs-media>*{order:2;width:auto;margin:0 20px 16px}.cs.lf .cs-media>:first-child{order:0;margin:20px 20px 0}.cs.lf .cs-media>:last-child{margin-bottom:28px}.cs.lf .cs-copy{order:1;border-bottom:0}.cs.lf .cs-in{padding-bottom:36px}
 }
 @media(prefers-reduced-motion:reduce){.cs-mq-in{animation:none}.cs-media .plate img{transform:none!important}}
 
@@ -457,6 +462,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 <div class="pt" id="pt" aria-hidden="true"></div>
 <canvas id="stage" tabindex="0" aria-label="Cassette carousel. Drag or use arrow keys to browse, Enter to play the centre tape."></canvas>
 <div class="vig"></div>
+<noscript><style>.loader{display:none}</style><p style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;margin:0;background:#000;color:#fff"><a href="simple/" style="color:inherit;font-size:20px">Open the simple version</a></p></noscript>
 <div class="loader" id="loader" role="status"><div class="ld-in">
  <svg viewBox="0 0 640 268" aria-hidden="true"><g fill="none" stroke-width="9.7"><path class="rg" stroke="#F6E9CF" style="--c:807" d="M136 262A128.0 128.0 0 0 0 136 6A128.0 128.0 0 0 0 136 262H504A128.0 128.0 0 0 0 504 6A128.0 128.0 0 0 0 504 262"/><path class="rg" stroke="#E3231A" style="--c:748" d="M136 252.6A118.6 118.6 0 0 0 136 15.4A118.6 118.6 0 0 0 136 252.6H504A118.6 118.6 0 0 0 504 15.4A118.6 118.6 0 0 0 504 252.6"/><path class="rg" stroke="#FF6A2B" style="--c:689" d="M136 243.2A109.2 109.2 0 0 0 136 24.8A109.2 109.2 0 0 0 136 243.2H504A109.2 109.2 0 0 0 504 24.8A109.2 109.2 0 0 0 504 243.2"/><path class="rg" stroke="#FFC24D" style="--c:630" d="M136 233.8A99.8 99.8 0 0 0 136 34.2A99.8 99.8 0 0 0 136 233.8H504A99.8 99.8 0 0 0 504 34.2A99.8 99.8 0 0 0 504 233.8"/><path class="rg" stroke="#F6E9CF" style="--c:571" d="M136 224.4A90.4 90.4 0 0 0 136 43.6A90.4 90.4 0 0 0 136 224.4H504A90.4 90.4 0 0 0 504 43.6A90.4 90.4 0 0 0 504 224.4"/><path class="rg" stroke="#B3140F" style="--c:512" d="M136 215A81.0 81.0 0 0 0 136 53A81.0 81.0 0 0 0 136 215H504A81.0 81.0 0 0 0 504 53A81.0 81.0 0 0 0 504 215"/><path class="rg" stroke="#E3231A" style="--c:453" d="M136 205.6A71.6 71.6 0 0 0 136 62.4A71.6 71.6 0 0 0 136 205.6H504A71.6 71.6 0 0 0 504 62.4A71.6 71.6 0 0 0 504 205.6"/><path class="rg" stroke="#FF6A2B" style="--c:394" d="M136 196.2A62.2 62.2 0 0 0 136 71.8A62.2 62.2 0 0 0 136 196.2H504A62.2 62.2 0 0 0 504 71.8A62.2 62.2 0 0 0 504 196.2"/><path class="rg" stroke="#FFC24D" style="--c:335" d="M136 186.8A52.8 52.8 0 0 0 136 81.2A52.8 52.8 0 0 0 136 186.8H504A52.8 52.8 0 0 0 504 81.2A52.8 52.8 0 0 0 504 186.8"/></g><g class="hb" style="transform-origin:136px 134px"><circle cx="136" cy="134" r="33" fill="none" stroke="#fff" stroke-width="11"/><path d="M136.0 104.0L136.0 116.0M162.0 119.0L151.6 125.0M162.0 149.0L151.6 143.0M136.0 164.0L136.0 152.0M110.0 149.0L120.4 143.0M110.0 119.0L120.4 125.0" stroke="#fff" stroke-width="7"/></g><g class="hb" style="transform-origin:504px 134px"><circle cx="504" cy="134" r="33" fill="none" stroke="#fff" stroke-width="11"/><path d="M504.0 104.0L504.0 116.0M530.0 119.0L519.6 125.0M530.0 149.0L519.6 143.0M504.0 164.0L504.0 152.0M478.0 149.0L488.4 143.0M478.0 119.0L488.4 125.0" stroke="#fff" stroke-width="7"/></g></svg>
  <p>Loading tapes <span id="ldN" aria-hidden="true">0 / 8</span></p><a class="ld-s" href="simple/" data-simple>Skip to the simple version</a></div></div>
@@ -480,7 +486,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 </div></section>
 
 <div class="corner now" id="now" aria-live="polite"><div class="n" id="nowN">01 / 08</div><h2 id="nowT">Carta Brand Operating System</h2><p id="nowC">Brand Systems Design</p></div>
-<div class="corner nav"><p><span class="lg">Drag to browse. Tap a tape to play it.</span><span class="sm">Tap to play</span></p>
+<div class="corner nav"><p><span class="lg">Drag to browse. <span class="ck">Click</span><span class="tp">Tap</span> a tape to play it.</span><span class="sm">Tap to play</span></p>
 <button class="arw" id="prevB" aria-label="Previous tape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="arw" id="nextB" aria-label="Next tape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <nav class="sr" id="srnav" aria-label="Projects"></nav>
@@ -503,8 +509,8 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
  <div class="d-time"><span id="tC">00:00</span><div class="bar" id="bar" role="slider" aria-label="Progress through project" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="barF"></i><b id="barK"></b></div><span id="tT">00:00</span></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="media/lib/three.min.js"></script>
+<script src="media/lib/gsap.min.js"></script>
 <script>
 (()=>{
 /* ---------- Project data: add a tape by adding an object here ---------- */
@@ -515,9 +521,9 @@ const PROJECTS = [
   url:'https://www.oshsam.com/work/carta', motif:'system',
   env:'#E8E5E0', fx:{s:0,fg:'light',c:['#161615','#1F1F1E','#FF7F55','#F6F1EB']}, grad:['#FFC3AE','#D6D2CC','#FBEDE6'], paper:'#161616', ink:'#F2F0EC', a:'#FF6A3D', b:'#8C8C8C', c:'#FFC2AE',
   pal:['#141414','#F2F0EC','#FF6A3D','#8C8C8C','#FFC2AE'],
-  blocks:[{t:'video',embed:'https://player.vimeo.com/video/1197844338?h=0c13d527a9&background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1',url:'https://vimeo.com/1197844338',poster:'media/carta/carta-01.webp'},
+  blocks:[{t:'video',embed:'https://player.vimeo.com/video/1197844338?h=0c13d527a9&background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1',url:'https://vimeo.com/1197844338',poster:'media/carta/film.webp'},
    {t:'wide',src:['media/carta/carta-01.webp']},{t:'pair',src:['media/carta/carta-03.webp','media/carta/carta-05.webp']},
-   {t:'trio',src:['media/carta/carta-08.webp','media/carta/carta-09.webp','media/carta/carta-04.webp']},
+   {t:'trio',src:['media/carta/carta-04.webp','media/carta/carta-08.webp','media/carta/carta-09.webp']},
    {t:'pair',src:['media/carta/carta-02.webp','media/carta/carta-06.webp']},{t:'wide',src:['media/carta/carta-07.webp']}],
   images:['V6BD1FhIO74Eq6wYVG9MnfKys.png','bpTGJEaje5FWrA6iK0ljdqfCM.png','nLbxK9ddRfPmym3MyTmJaa8uYE.png','cnHbZD1tQAjd0dea8C4TKsMfo8.png','Y3fSC91NuMfT9aV2QJRiYq5jnzc.png'],
   secs:[{h:'',l:["Refreshing Carta’s brand was only half the job.", "The other half was figuring out how to make it work across an entire company."]},
@@ -617,7 +623,7 @@ const PROJECTS = [
     desc:'I was working on event graphics and got tired of making individual mockups every time the design changed.|So I built a tool that lets me preview artwork across stages, badges and posters without leaving the design process.', tags:['Event graphics','Live mockups','Best on desktop']},
    {name:'Robot QR', url:'robot-qr/', embed:'robot-qr/showcase', v:'media/sandbox/robot-qr.mp4', poster:'media/sandbox/robot-qr.webp', live:!matchMedia('(pointer:coarse)').matches,
     desc:'I came across Russ Cox’s work on embedding illustrations into functional QR codes and wanted to try it myself.|Naturally, I made one with my little robot.', tags:['Working QR codes','Pixel animation','Editable colors']},
-   {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', embed:'https://passport.cuppaosh.workers.dev/showcase', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', phone:true,
+   {name:'Passport Diary', url:'https://passport.cuppaosh.workers.dev/', embed:'https://passport.cuppaosh.workers.dev/showcase', v:'media/sandbox/passport.mp4', poster:'media/sandbox/passport.webp', still:'media/sandbox/passport-wide.webp', phone:true,
     desc:'I love traveling, but keeping track of every trip gets messy pretty quickly.|I built my own travel planner and gave it a little personality. Each trip gets a pixel-art passport stamp, which has become one of my favorite parts of using it.', tags:['Travel','Pixel art','Mobile-first']},
    {name:'Holo Omikuji', url:'https://omikuji.cuppaosh.workers.dev/', embed:'https://omikuji.cuppaosh.workers.dev/showcase', v:'media/sandbox/omikuji.mp4', poster:'media/sandbox/omikuji.webp',
     desc:'Inspired by the paper fortunes you draw at Japanese shrines, this started as a fun idea between friends.|I’m slowly turning it into a game, experimenting with character design, collectibles and different ways to play.', tags:['3D web','Daily fortune','Experiment']},
@@ -627,8 +633,53 @@ const PROJECTS = [
    {h:'',l:["Some started with a problem I wanted to solve.", "Others came from a random idea I couldn’t stop thinking about.", "I’ve been using AI to help turn those ideas into things I can actually use, play with and share."]}]}
 ].filter(p=>!p.hide); /* hide:true keeps a project here but takes it off both versions of the site */
 
+/* what each picture shows: read aloud by screen readers, and by search engines */
+const ALT = {'360/pe-00':'Elevator screen: “Moving North to South: A storm of urgent data requests. Time for a new standard?”',
+ '360/pe-01':'Campaign guidelines laid out: type, colour, layouts and a set of isometric illustrations',
+ '360/pe-02':'Conference booth banner: “Is your fund managing you?”, with broken spreadsheet cells tumbling down it',
+ '360/pe-03':'Phone showing the coffee chat invitation email',
+ '360/pe-04':'Black coffee cup with a “Fun(d) fact” about how long private equity investments are held',
+ '360/pe-05':'Digital screen above a New York subway entrance: “The New Standard in Private Equity”',
+ '360/pe-06':'Sidewalk sign outside a café: “Today’s coffee chat, on us.”',
+ '360/pe-stand':'New York newsstand wrapped in the campaign: “Pull fund data without pulling teeth”',
+ 'carta/carta-01':'The Carta brand system laid out in tiles: type, colour, icons, charts and illustration',
+ 'carta/carta-02':'Grid of brand elements: logo, palette, dot grid, tags, typefaces, icons and photography',
+ 'carta/carta-03':'Typography page: Libre Caslon titles with a coral accent, and tag styles',
+ 'carta/carta-04':'The Carta dot grid in black, white and coral, with its spacing scale',
+ 'carta/carta-05':'“Grab-and-go”, the asset hub, with cards for logos, icons, illustration, artwork and photography',
+ 'carta/carta-06':'Connector lines and curves drawn on the dot grid, in dark and light',
+ 'carta/carta-07':'A library of small isometric illustrations in coral and black',
+ 'carta/carta-08':'Ad templates in several sizes, each with a line illustration',
+ 'carta/carta-09':'Six social cards pairing one statistic with a gradient chart',
+ 'padel/padel-00':'Padel Haus business cards in cream and court green',
+ 'padel/padel-01':'Two coconuts branded with the Padel Haus logo, on folded towels beside the court',
+ 'padel/padel-02':'Green Padel Haus cap and a canvas tote on a café table',
+ 'padel/padel-03':'The club’s Instagram profile and a set of line icons',
+ 'padel/padel-04':'White entrance wall with the Padel Haus name in raised letters, its top cut to the shape of the logo',
+ 'padel/padel-05':'Brand guidelines laid out in tiles: logo, type, colour, photography and merchandise',
+ 'padel/padel-06':'Three paper cups: “Third Set Fuel.”, the logo, and “Serve. Sip. Repeat.”',
+ 'padel/padel-07':'Four social posts, including “Soft Opening” and “Get your coaching session now!”',
+ 'padel/padel-08':'Two players by the court in Padel Haus polo shirts, one with the tote bag',
+ 'warriors/warriors-00':'Black rally towel reading “Connectivity wins”, with the Warriors and Carta logos',
+ 'warriors/warriors-01':'Velvet gift pouch and an enamel pin set of the Bay Bridge',
+ 'warriors/warriors-02':'“Connectivity wins” on a screen in a lounge at the arena',
+ 'warriors/warriors-03':'The partnership toolkit: lockup, messages, pins, towel and foam hands',
+ 'warriors/warriors-04':'Basketball under a spotlight below the Golden State Warriors and Carta logos',
+ 'warriors/warriors-05':'Fans in Warriors colours holding foam hands and signs at the Carta photo wall',
+ 'warriors/warriors-06':'Carta stress ball on a desk beside a mug reading “Own equity. Build legacy.”',
+ 'podcast/podcast-00':'The Data Minute open in Spotify on a phone',
+ 'podcast/podcast-01':'The Data Minute cover: a coral chart sweeping out from a white dot',
+ 'podcast/podcast-02':'Eight thumbnail templates with spaces for guests and titles',
+ 'podcast/podcast-03':'Finished episode thumbnails, each with its guest and a coral title',
+ 'summit/posters':'Three Creative Summit posters: a doorway, an eye and a pigeon in a beret',
+ 'summit/guide':'Folded New York field guide listing coffee, food and bookshops, with the event ticket',
+ 'summit/workshops':'Taped-up “Workshops” sign with a big arrow on a glass office door',
+ 'summit/checkin':'“Check-in” table sign with name badges and markers',
+ 'summit/cap':'Navy cap embroidered with the summit’s eye'};
+const altOf=src=>ALT[String(src||'').replace(/^media\/|\.webp$/g,'')]||'';
+
 /* ---------- utilities ---------- */
-const N = PROJECTS.length, TAU = Math.PI*2;
+const HOME = document.title, N = PROJECTS.length, TAU = Math.PI*2;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2,'0');
@@ -641,7 +692,7 @@ const fmt = s => pad(Math.floor(s/60)) + ':' + pad(Math.floor(s%60));
 function rrect(c,x,y,w,h,r){ r=Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
 function fitFont(c,txt,w,st,size,maxW){ let s=size; c.font=F(w,s,st); while(c.measureText(txt).width>maxW && s>16){ s-=4; c.font=F(w,s,st); } return s; }
 
-document.querySelectorAll('[data-simple]').forEach(a=>a.addEventListener('click',()=>{ try{ localStorage.view='simple'; }catch(e){} })); if(location.search==='?tapes'){ try{ localStorage.view='tapes'; }catch(e){} history.replaceState(null,'',location.pathname); }
+document.querySelectorAll('[data-simple]').forEach(a=>a.addEventListener('click',()=>{ try{ localStorage.view='simple'; }catch(e){} })); if(location.search==='?tapes'){ try{ localStorage.view='tapes'; }catch(e){} history.replaceState(null,'',location.pathname+location.hash); }
 if (!window.THREE || !window.gsap) { $('#loader').textContent = 'The 3D libraries could not load. '; $('#loader').insertAdjacentHTML('beforeend','<a class="ld-s" href="simple/">Open the simple version</a>'); return; }
 
 /* ---------- sound (Web Audio, starts on first gesture) ---------- */
@@ -697,7 +748,8 @@ addEventListener('pointerdown', audioInit, {once:true}); addEventListener('keydo
 /* ---------- renderer, scene, studio ---------- */
 THREE.ColorManagement.legacyMode = false;
 const canvas = $('#stage');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+let renderer; try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'}); }
+catch(e){ const h=location.hash.slice(1); location.replace('simple/'+(PROJECTS.some(p=>p.id===h)?h+'/':'')); return; } /* no 3D here: straight to the simple version */
 renderer.setClearColor(0x000000, 0);
 const LITE = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth,innerHeight)<700; /* phones and tablets: lighter rendering */
 let DPR = Math.min(devicePixelRatio||1, LITE?1.5:2); renderer.setPixelRatio(DPR);
@@ -1606,10 +1658,24 @@ function updateCarousel(dt,t,now){
  });
 }
 
+/* ---------- addresses: every tape has its own link (#carta), and Back goes back a step instead of leaving ---------- */
+let quiet=false, foT=0;
+function go(h){ if(!quiet && location.hash.slice(1)!==h) history.pushState(null,'',h?'#'+h:location.pathname+location.search); }
+const want=()=>{ const h=location.hash.slice(1); if(h==='about') return h; const i=PROJECTS.findIndex(p=>p.id===h); return i<0?'':i; };
+function follow(){
+ clearTimeout(foT); const w=want(); if(tkEl) ticketClose(); if(lbSrc) lbClose(); quiet=true;
+ if(state==='carousel'){ if(w==='about') about(true); else if(w!==''){ offset=w*S; select(w); } }
+ else if(state==='about'){ if(w!=='about'){ about(false); if(w!=='') foT=setTimeout(follow,60); } }
+ else if(state==='project'&&!busy){ if(w===''||w==='about'){ eject(); if(w) foT=setTimeout(follow,400); } else if(w!==sel) goTrack(w,w>sel?1:-1); }
+ else foT=setTimeout(follow,200); /* mid-move: ask again when it settles */
+ quiet=false;
+}
+addEventListener('popstate',follow);
+
 /* ---------- about ---------- */
 let aboutT=0;
 function about(on){
- if(on ? state!=='carousel' : state!=='about') return; clearTimeout(aboutT); state=on?'about':'carousel'; if(!on){ paused=false; lastInteract=performance.now(); } drag=null; vel=0;
+ if(on ? state!=='carousel' : state!=='about') return; go(on?'about':''); clearTimeout(aboutT); state=on?'about':'carousel'; if(!on){ paused=false; lastInteract=performance.now(); } drag=null; vel=0;
  document.body.classList.toggle('about',on); const el=$('#about'), b=$('#navA'); b.textContent=on?'Work':'About'; b.setAttribute('aria-expanded',on); el.setAttribute('aria-hidden',!on); sfx.click();
  if(on){ el.scrollTop=0; el.focus({preventScroll:true}); aboutT=setTimeout(()=>{ if(state==='about') paused=true; },700); } else canvas.focus({preventScroll:true});
 }
@@ -1889,7 +1955,7 @@ $('#srnav').addEventListener('click',e=>{ const b=e.target.closest('button'); if
 /* ---------- cinematic: select, reveal, insert, play ---------- */
 const toCam=(tl,C,d,at,ease)=>{ tl.to(cam.pos,{x:C.pos.x,y:C.pos.y,z:C.pos.z,duration:d,ease:ease||'power2.inOut'},at); tl.to(cam.tgt,{x:C.tgt.x,y:C.tgt.y,z:C.tgt.z,duration:d,ease:ease||'power2.inOut'},at); };
 function select(i){
- if(state!=='carousel') return; state='seq'; sel=i; setDisplay(i,'stop'); const h=H[i]; document.body.classList.add('seq');
+ if(state!=='carousel') return; state='seq'; sel=i; go(PROJECTS[i].id); setDisplay(i,'stop'); const h=H[i]; document.body.classList.add('seq');
  audioInit(); sfx.click(); gsap.killTweensOf(H);
  const A=h.spin.rotation.y, base=Math.round(A/TAU)*TAU, sdir=h.spinV>=0?1:-1;
  PL.g.visible=true; PL.g.position.y=-30; PL.door.rotation.x=DOOR; h.root.visible=true; h.away=0; h.hov=0;
@@ -1937,8 +2003,8 @@ function playTape(){
  gsap.delayedCall(RM?.1:.4,enterProject);
 }
 function eject(){
- if(state!=='project' || busy) return; state='eject'; stopPlay(true); paused=false; sfx.key();
- const h=H[sel], K=PL.keys; offset=sel*S; document.title='Sam Osh Tapes'; document.body.classList.remove('proj'); $('#pt').classList.remove('on');
+ if(state!=='project' || busy) return; state='eject'; go(''); stopPlay(true); paused=false; sfx.key();
+ const h=H[sel], K=PL.keys; offset=sel*S; document.title=HOME; document.body.classList.remove('proj'); $('#pt').classList.remove('on');
  track.querySelectorAll('video').forEach(v=>v.pause());
  const tl=gsap.timeline({defaults:{ease:'power2.inOut'}, onComplete:()=>{
   PL.g.visible=false; h.spinA=h.spin.rotation.y; h.bobAmp=0; sel=-1; env.selK=0; state='carousel'; lastInteract=performance.now(); snapTarget=null;
@@ -2489,7 +2555,7 @@ const proj=$('#proj'), track=$('#track'), deck=$('#deck');
 let lines=[], active=-1, playing=false, autoT=null, busy=false, dur=180;
 const lio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }),{root:proj,rootMargin:'0px 0px -8% 0px'});
 function fig(p,k,cls,anim){ const src=p.images[k]?IMG+p.images[k]:''; return `<figure class="fig ${cls}"><div class="plate" data-k="${k}" ${anim?'data-anim="1"':''} data-src="${esc(src)}"><canvas></canvas></div></figure>`; }
-const mfig=(src,ratio,k,anim)=>`<figure class="fig"><div class="plate" style="aspect-ratio:${ratio}" data-k="${k}" ${anim?'data-anim="1"':''} data-src="${esc(src||'')}"><canvas></canvas></div></figure>`;
+const mfig=(src,ratio,k,anim)=>`<figure class="fig"${altOf(src)?` role="img" aria-label="${esc(altOf(src))}"`:''}><div class="plate" style="aspect-ratio:${ratio}" data-k="${k}" ${anim?'data-anim="1"':''} data-src="${esc(src||'')}"><canvas></canvas></div></figure>`;
 const CAN_EMBED=location.protocol==='https:' && !/claude/i.test(location.hostname);
 const CAN_FRAME=CAN_EMBED || location.hostname==='localhost';
 const TKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6.5" r="2.7"/><circle cx="6" cy="17.5" r="2.7"/><path d="M8.3 8L20 16.5M8.3 16L20 7.5"/></svg>';
@@ -2551,7 +2617,7 @@ function flat(B){ const out=[];
 /* no word left alone on a last line: tie the last two together, and keep short hyphenated words in one piece */
 function knit(root){ root.querySelectorAll('.cs-sec p,.cs-team p,.cs-meta dd,.sbx-txt p,.cs-in h2,.nx-t strong').forEach(e=>{ if(e.textContent.trim().split(/\s+/).length<3) return; const w=document.createTreeWalker(e,4), T=[]; let n; while(n=w.nextNode()){ n.data=n.data.replace(/\b([a-z]{2,7})-(?=[a-z]{2,7}\b)/gi,'$1-\u2060'); T.push(n); } for(const t of T.reverse()){ const d=t.data.replace(/\s+$/,''), k=d.lastIndexOf(' '); if(k>0){ t.data=d.slice(0,k)+'\u00a0'+t.data.slice(k+1); break; } if(d.trim()) break; } }); }
 function renderTrack(i){
- const p=PROJECTS[i], meta=p.noMeta?[]:[['Category',p.category],['Role',p.role],['Duration',p.duration]].filter(m=>m[1]);
+ const p=PROJECTS[i], meta=p.noMeta?[]:[['Role',p.role],['Duration',p.duration]].filter(m=>m[1]);
  const t=esc(p.title)+' &mdash;';
  let h=`<header class="cs-top"><div class="cs-row"><span><b>${pad(i+1)}</b> / ${pad(N)}</span><span>${esc(p.category||'')}</span></div><h1 class="sr">${esc(p.title)}</h1>
   <div class="cs-mq" aria-hidden="true"><div class="cs-mq-in">${('<span>'+t+'</span>').repeat(4)}</div></div></header>`;
@@ -2559,7 +2625,7 @@ function renderTrack(i){
  let copy=p.secs.map(sec).join('');
  if(p.team) copy+=`<div class="cs-team"><h2>Team</h2>${p.team.map(([r,n,d])=>`<p><b>${esc(r)}</b>${n?' '+esc(n):''} &mdash; ${esc(d)}</p>`).join('')}</div>`;
  if(meta.length) copy+=`<dl class="cs-meta">${meta.map(([k,v])=>`<div><dt>${k}:</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
- if(p.apps){ h+=sandboxHTML(p,copy); } else h+=`<section class="cs"><aside class="cs-copy"><div class="cs-in">${copy}</div></aside><div class="cs-media">${flat([...(p.lead?[p.lead]:[]),...(p.blocks||genBlocks(p))])}</div></section>`;
+ if(p.apps){ h+=sandboxHTML(p,copy); } else h+=`<section class="cs${p.blocks&&p.blocks[0].t==='grid'?'':' lf'}"><aside class="cs-copy"><div class="cs-in">${copy}</div></aside><div class="cs-media">${flat([...(p.lead?[p.lead]:[]),...(p.blocks||genBlocks(p))])}</div></section>`;
  const nx=PROJECTS[(i+1)%N];
  h+=`<section class="outro wrap"><button class="next" data-go="${(i+1)%N}">${nextSticker(nx)}<span class="nx-t"><small>Next track</small><strong>${esc(nx.title)}</strong></span></button>
   <footer class="foot"><a href="mailto:oshsamco@gmail.com">oshsamco@gmail.com</a><a href="https://linkedin.com/in/samuel-osh-0546108b">LinkedIn</a><a href="https://drive.google.com/file/d/11wD22cWhOMRHMv-TcjB63vSG7kF3cFfC/view?usp=sharing">Resume</a><span class="cp">©2026</span></footer></section>`;
@@ -2612,10 +2678,11 @@ track.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b)
 track.addEventListener('pointermove',e=>{ const b=e.target.closest('.next'); if(!b||RM) return; const r=b.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5, z=b.querySelector('.stk'); if(!z) return; z.style.setProperty('--fx',(x*260).toFixed(0)+'px'); z.style.setProperty('--fy',(y*200).toFixed(0)+'px'); z.style.setProperty('--ry',(x*22).toFixed(1)+'deg'); z.style.setProperty('--rx',(-y*18).toFixed(1)+'deg'); });
 let sRaf=0;
 /* a live preview can scroll itself into view as it starts, and take this page along with it. for a few seconds after one loads, a leap nobody asked for is put back */
-let hold=0, lastY=0, asked=0, rolled=0;
+let hold=0, lastY=0, lastT=0, asked=-1e9, rolled=-1e9;
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{ asked=performance.now(); },{passive:true,capture:true})); ['wheel','touchmove'].forEach(t=>addEventListener(t,()=>{ rolled=performance.now(); },{passive:true,capture:true}));
 track.addEventListener('load',e=>{ if(e.target.tagName==='IFRAME'&&e.target.closest('.sbx')) hold=performance.now()+9000; },true);
-proj.addEventListener('scroll',()=>{ const n=performance.now(), y=proj.scrollTop; if(n<hold&&!playing&&n-asked>900&&!seeking&&Math.abs(y-lastY)>proj.clientHeight*(n-rolled<900?.7:.25)) proj.scrollTop=lastY; else lastY=y; });
+proj.addEventListener('scroll',()=>{ const n=performance.now(), y=proj.scrollTop, d=Math.abs(y-lastY), dt=Math.min(120,Math.max(8,n-lastT)); lastT=n;
+ if(n<hold&&!playing&&!seeking&&n-asked>900&&d>proj.clientHeight*.25&&(n-rolled>6000||d/dt>10)) proj.scrollTop=lastY; else lastY=y; });
 proj.addEventListener('scroll',()=>{ if(!sRaf) sRaf=requestAnimationFrame(()=>{ sRaf=0; onScroll(); }); });
 function onScroll(){
  const vh=proj.clientHeight; let a=-1;
@@ -2641,7 +2708,7 @@ function startPlay(){ if(playing||state!=='project') return; playing=true; deck.
 function stopPlay(silent){ if(!playing) return; playing=false; deck.classList.remove('playing'); $('#kPlay').classList.remove('lit'); $('#kPlay').setAttribute('aria-pressed','false'); clearTimeout(autoT); hiss(false); if(!silent) sfx.key(); }
 ['wheel','touchstart'].forEach(ev=>proj.addEventListener(ev,()=>{ if(playing) stopPlay(); },{passive:true}));
 function goTrack(ni,dir){
- if(busy || state!=='project') return; ni=(ni+N)%N; busy=true; stopPlay(true);
+ if(busy || state!=='project') return; ni=(ni+N)%N; busy=true; go(PROJECTS[ni].id); stopPlay(true);
  sfx.whirr(.6); deck.classList.add('ff'); track.classList.add('out'); track.classList.toggle('r',dir<0);
  setTimeout(()=>{ swapSeated(ni); renderTrack(ni); track.classList.remove('out','r'); deck.classList.remove('ff'); busy=false; }, RM?60:460);
 }
@@ -2706,7 +2773,7 @@ let rT; addEventListener('resize',()=>{ resize(); clearTimeout(rT); rT=setTimeou
  const LBL=PROJECTS.map(()=>null);
  H.forEach((h,i)=>{ const meshes=h.model.children.filter(o=>o.isMesh&&o.material.map), old=meshes.slice(0,3).map(m=>m.material.map); meshes[0].material.map=labelTex(h.p,'A',LBL[i]); meshes[1].material.map=labelTex(h.p,'B'); meshes[2].material.map=spineTex(h.p); meshes.slice(0,3).forEach(m=>m.material.needsUpdate=true); old.forEach(t=>t.dispose()); });
  computeCams(); resize();
- offset=0; $('#loader').classList.add('done');
+ offset=(+want()||0)*S; $('#loader').classList.add('done'); if(want()!=='') setTimeout(follow,RM?60:950);
   cam.pos.copy(CAM.land.pos).add(new THREE.Vector3(0,2,16)); cam.tgt.copy(CAM.land.tgt); updateNow(true);
  gsap.to(cam.pos,{x:CAM.land.pos.x,y:CAM.land.pos.y,z:CAM.land.pos.z,duration:RM?.01:1.5,ease:'power3.out',onComplete:()=>{ if(state==='intro') state='carousel'; }});
  setTimeout(()=>{ if(state==='intro') state='carousel'; },RM?50:900);
