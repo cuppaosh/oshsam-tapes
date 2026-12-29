@@ -59,13 +59,15 @@ body.dark .vig{opacity:0}
 .tnav a,.tnav button:not(.snd){display:flex;align-items:center;min-height:38px;border:0;background:none;color:inherit;text-decoration:none;cursor:pointer;padding:0 12px;border-radius:999px;font:500 16px/1 Inter,Helvetica,Arial,sans-serif;letter-spacing:-.01em}
 .tnav a:hover,.tnav button:hover{background:rgba(128,128,128,.22)}
 .top :focus-visible{outline:2px solid var(--org);outline-offset:2px}
-body.seq .tnav a,body.seq #navA{opacity:0;pointer-events:none}
+body.seq .tnav a,body.seq #navA,body.seq #navC{opacity:0;pointer-events:none}@media(max-width:640px){.tnav #navC{display:none}}
 body.dark .top{color:var(--paper)}
 
 /* the top of oshsam.com: black, header, headline. the tapes' stage starts underneath and the tapes pass in front */
 .band{position:fixed;top:0;left:0;right:0;background:#000;color:#fff;border-bottom:1px solid #2d2d2d;padding:calc(env(safe-area-inset-top,0px) + 82px) max(4vw,16px,env(safe-area-inset-right,0px)) clamp(16px,2.6vh,28px) max(4vw,16px,env(safe-area-inset-left,0px));font-family:Inter,Helvetica,Arial,sans-serif;pointer-events:none}
 .band p{margin:0;font-weight:500;font-size:clamp(22px,3.6vw,68px);line-height:1.06;letter-spacing:-.05em;transition:opacity .45s;white-space:nowrap}
 .band br{display:none}
+.who{position:absolute;left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 146px);top:calc(env(safe-area-inset-top,0px) + 31px);font:400 16px/20px Inter,Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#a9a7a2;white-space:nowrap;transition:opacity .45s}body.seq .who{opacity:0}
+@media(max-width:900px){.who{position:static;margin-top:10px;font-size:clamp(13.500px,3.800vw,17px)}}@media(max-height:480px) and (min-width:740px){.band p{display:none}.band.band{padding-bottom:40px}.who{position:absolute;top:calc(env(safe-area-inset-top,0px) + 34px);left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 124px);margin:0;font-size:15px}.vw b,.tnav #navC{display:none}}
 /* a phone on its side: the headline shares the header row, which gives the tapes and the caption their own space */
 @media(max-height:480px) and (min-width:740px){.band{padding-top:calc(env(safe-area-inset-top,0px) + 31px);padding-bottom:11px;padding-left:calc(max(4vw,16px,env(safe-area-inset-left,0px)) + 122px)}.band p{font-size:24px}body .now{bottom:10px}body .now h2{max-width:none;font-size:22px;margin:0}body .now p{font-size:14px}body .nav{bottom:10px}}
 body.seq .band p{opacity:0}
@@ -337,6 +339,8 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
 .cs-meta{margin:36px 0 0;font-size:16px;line-height:1.5}
 .cs-meta div{display:flex;gap:10px;margin:0 0 20px}
 .cs-meta dt{color:#fff;flex:none}
+.cs-in.tight{font-size:16px;padding-block:46px 16px}.tight .cs-sec{margin-bottom:21px}.tight .cs-team{margin-top:30px}.tight .cs-team h2{margin-bottom:8px}.tight .cs-team p{margin-bottom:9px}.tight .cs-meta{margin-top:24px;font-size:15px}.tight .cs-meta div{margin-bottom:9px}
+.veil{position:fixed;left:0;top:0;width:max(300px,38.6%);height:96px;z-index:6;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s;background:linear-gradient(#050505 52%,rgba(5,5,5,0))}body.proj .veil{visibility:visible}body.proj.deep .veil{opacity:1}@media(max-width:860px){.veil{width:100%}}
 .cs-meta dd{margin:0;color:#a6a6a6}
 .cs-media{padding:24px max(24px,env(safe-area-inset-right,0px)) 24px 24px;display:flex;flex-direction:column;gap:24px;min-width:0}
 .cs-media .fig{margin:0}
@@ -406,7 +410,8 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
 #lb img{position:fixed;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:0 0}
 @media(max-width:860px){
  .cs-mq span{font-size:clamp(56px,19vw,96px)}
- .cs-mq{padding-block:20px}
+ .cs-mq{display:none}
+ .cs-top h1.sr{position:static;width:auto;height:auto;clip:auto;clip-path:none;overflow:visible;white-space:normal;margin:0;padding:22px 20px 24px;border-block:1px solid rgba(187,187,187,.2);font:500 clamp(40px,11.800vw,84px)/1 Inter,Helvetica,Arial,sans-serif;letter-spacing:-.045em;color:#fff;text-wrap:balance}
  .cs-in{color:#9a9a9a}
  .cs-team p{margin:0 0 14px}
  .cs-meta{margin-top:28px}
@@ -418,7 +423,7 @@ body:has(#stage:focus-visible) .now{outline:2px solid currentColor;outline-offse
  .cs-media{padding:20px 20px 28px;gap:16px}
  .cs-media .plate{border-radius:10px}
  /* the first picture comes before the words, so the work is on the first screen */
- .cs.lf{display:flex;flex-direction:column}.cs.lf .cs-media{display:contents}.cs.lf .cs-media>*{order:2;width:auto;margin:0 20px 16px}.cs.lf .cs-media>:first-child{order:0;margin:20px 20px 0}.cs.lf .cs-media>:last-child{margin-bottom:28px}.cs.lf .cs-copy{order:1;border-bottom:0}.cs.lf .cs-in{padding-bottom:36px}
+ .cs.lf{display:flex;flex-direction:column}.cs.lf .cs-media{display:contents}.cs.lf .cs-media>*{order:4;width:auto;margin:0 20px 16px}.cs.lf .cs-media>:first-child{order:0;margin:20px 20px 0}.cs.lf .cs-media>:nth-child(2){order:2;margin-bottom:0}.cs.lf .cs-media>:last-child{margin-bottom:28px}.cs.lf .cs-copy,.cs.lf .cs-in{display:contents}.cs.lf .cs-say{order:1;padding:34px 20px 6px;font:400 16px/1.45 'Fragment Mono',ui-monospace,monospace}.cs.lf .cs-crd{order:3;padding:28px 20px 34px;font:400 16px/1.45 'Fragment Mono',ui-monospace,monospace}.cs.lf .cs-crd>:first-child{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){.cs-mq-in{animation:none}.cs-media .plate img{transform:none!important}}
 
@@ -458,7 +463,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 
 <div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><canvas id="bg2"></canvas><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="wm" id="wm" aria-hidden="true"><span>Sam</span><span>Osh</span></div>
-<div class="band" id="band"><p>Brand, motion, <br>visual systems &amp; a little <br>bit of everything else.</p></div>
+<div class="band" id="band"><p>Brand, motion, <br>visual systems &amp; a little <br>bit of everything else.</p><div class="who">Sam Osh, brand and visual designer in New York</div></div>
 <div class="pt" id="pt" aria-hidden="true"></div>
 <canvas id="stage" tabindex="0" aria-label="Cassette carousel. Drag or use arrow keys to browse, Enter to play the centre tape."></canvas>
 <div class="vig"></div>
@@ -469,7 +474,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 
 <button class="back" id="backB" type="button" aria-label="Back to tapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to tapes</button>
 <header class="corner top"><button class="logo" id="homeB" type="button" aria-label="Osh, back to the tapes"><i class="lk" aria-hidden="true"></i><svg viewBox="0 0 869 257" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M46 0H237C265.5 0 283 17.5 283 46V211C283 239.5 265.5 257 237 257H46C17.5 257 0 239.5 0 211V46C0 17.5 17.5 0 46 0ZM75 64V193H208V64ZM356 0H573V62H384V97H527C555.5 97 573 114.5 573 143V211C573 239.5 555.5 257 527 257H310V195H498V158H356C327.5 158 310 140.5 310 112V46C310 17.5 327.5 0 356 0ZM600 0H675V97H795V0H869V257H795V160H675V257H600Z"/></svg></button>
-<nav class="tnav" aria-label="Site"><span class="vw" id="vwS" role="group" aria-label="Site version"><b aria-current="true">Tapes</b><a href="simple/" data-simple>Simple</a></span><button type="button" id="navA" aria-expanded="false" aria-controls="about">About</button><button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="sr" id="sndT">Sound on</span></button></nav></header>
+<nav class="tnav" aria-label="Site"><span class="vw" id="vwS" role="group" aria-label="Site version"><b aria-current="true">Tapes</b><a href="simple/" data-simple>Simple</a></span><button type="button" id="navA" aria-expanded="false" aria-controls="about">About</button><button type="button" id="navC">Contact</button><button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="sr" id="sndT">Sound on</span></button></nav></header>
 <section id="about" role="region" aria-label="About" tabindex="-1" aria-hidden="true"><div class="a-in">
  <div class="hero"><h1 class="o-hi"><span aria-hidden="true">Hello, I’m</span><span class="sr">Hello, I’m Sam</span><button type="button" id="samB" aria-label="Pause the changing name"><canvas id="samC" aria-hidden="true"></canvas></button></h1>
   <div class="h-bot"><canvas id="botC" aria-hidden="true"></canvas><svg class="h-ln" aria-hidden="true"><path/><path/><path/><circle r="0"/><circle r="0"/><circle r="0"/><path/><path/><path/><path/><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/></svg><button type="button" id="botB" aria-expanded="false" aria-label="Take the robot apart to see what I do. Press again to spin him, and once more to meet the pilot"></button><p class="h-tag">AI builds</p><p class="h-tag">Branding</p><p class="h-tag">Visual systems</p><p class="h-tag c">Traveler</p><p class="h-tag c">Collector</p><p class="h-tag c me">Sam</p><p class="h-tag c">Foodie</p></div>
@@ -492,7 +497,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 <nav class="sr" id="srnav" aria-label="Projects"></nav>
 
 <main id="proj" tabindex="-1" aria-label="Project"><div id="track"></div></main>
-<div id="lb" aria-hidden="true"></div>
+<div id="lb" aria-hidden="true"></div><i class="veil" aria-hidden="true"></i>
 
 <div class="deck" id="deck" role="group" aria-label="Playback controls">
  <div class="d-now">
@@ -1679,7 +1684,7 @@ function about(on){
  document.body.classList.toggle('about',on); const el=$('#about'), b=$('#navA'); b.textContent=on?'Work':'About'; b.setAttribute('aria-expanded',on); el.setAttribute('aria-hidden',!on); sfx.click();
  if(on){ el.scrollTop=0; el.focus({preventScroll:true}); aboutT=setTimeout(()=>{ if(state==='about') paused=true; },700); } else canvas.focus({preventScroll:true});
 }
-$('#navA').addEventListener('click',()=>about(state!=='about')); $('#homeB').addEventListener('click',()=>about(false)); $('#aboutX').addEventListener('click',()=>about(false));
+$('#navA').addEventListener('click',()=>about(state!=='about')); $('#navC').addEventListener('click',()=>{ const was=state==='about'; about(true); setTimeout(()=>$('#about').scrollTo({top:$('.slaps').closest('.a-row').offsetTop-110,behavior:RM?'auto':'smooth'}),was?0:RM?60:650); }); $('#homeB').addEventListener('click',()=>about(false)); $('#aboutX').addEventListener('click',()=>about(false));
 addEventListener('keydown',e=>{ if(state==='about'&&e.key==='Escape') about(false); });
 /* the stickers: foil turns with the pointer (or the scroll on a phone), and with a mouse you can pull one off and stick it somewhere else */
 { const box=$('.slaps'), A=$('#about'), L=[...box.querySelectorAll('.slap')]; let hd=null;
@@ -2243,7 +2248,7 @@ const BG2=(()=>{
   const g=H*.05, ox=W/2, oy=H*(tall?.485:.5), CO='#FF7F55', WH='#F6F1EB', INK='#1B1B1A', fs=tall?11.5:14, X=i=>ox+i*g, Y=j=>oy-j*g, LP=15; t%=LP;
   c.fillStyle='rgba(246,241,235,.24)'; const nx=Math.ceil(W/2/g), ny=Math.ceil(H/2/g)+1, d=2.4;
   for(let i=-nx;i<=nx;i++) for(let j=-ny;j<=ny;j++) c.fillRect(X(i)-d/2,Y(j)-d/2,d,d);
-  const Rg=tall?7.6:8, R=Rg*g, end=io(seg(t,13.2,14.3)), hd=(x,y,k,col)=>{ const q=(tall?8:10)*k; if(q>.4) box(x-q/2,y-q/2,q,q,col||WH); };
+  const Rg=tall?6.4:8, R=Rg*g, end=io(seg(t,13.2,14.3)), hd=(x,y,k,col)=>{ const q=(tall?8:10)*k; if(q>.4) box(x-q/2,y-q/2,q,q,col||WH); };
   /* 1. the handle comes in along the grid and draws the line */
   const x0=-W/2, xl=-R, run=io(seg(t,.2,1.35)), out1=io(seg(t,13.2,14)); c.strokeStyle=CO; c.lineWidth=1.6;
   if(run>0&&out1<1){ const hx=x0+(xl-x0)*run, tx=x0+(xl-x0)*out1; c.beginPath(); c.moveTo(ox+tx,oy); c.lineTo(ox+hx,oy); c.stroke(); if(run<1) hd(ox+hx,oy,1.1); }
@@ -2259,8 +2264,8 @@ const BG2=(()=>{
   EN.forEach(([a,k,i])=>hd(ox+Math.cos(a)*R,oy+Math.sin(a)*R,k,i%2?CO:WH));
   /* branches: [points], [node, label, value, format] */
   const pc=v=>v.toFixed(1)+'%', th=v=>Math.round(v).toLocaleString('en-US');
-  const q7=.7071*Rg, BR=tall?[[[[0,Rg],[0,8.7],[-4.6,8.7]],[[2,'CAP TABLE']],4.2],[[[0,8.7],[.6,8.7]],[[1,'FOUNDERS',70.6,pc]],5]]
-   :[[[[-q7,q7],[-7.2,7.2],[-10,7.2],[-15.6,7.2],[-17.5,7.2]],[[3,'FOUNDERS',70.6,pc],[2,'CAP TABLE']],4.2],
+  const q7=.7071*Rg, sp2=10+Math.max(5.6,206/g) /* room for a whole tag between the two */, BR=H<420?[]:tall?[[[[0,Rg],[0,8.7],[-4.6,8.7]],[[2,'CAP TABLE']],4.2],[[[0,8.7],[.6,8.7]],[[1,'FOUNDERS',70.6,pc]],5]]
+   :[[[[-q7,q7],[-7.2,7.2],[-10,7.2],[-sp2,7.2],[-sp2-1.9,7.2]],[[3,'FOUNDERS',70.6,pc],[2,'CAP TABLE']],4.2],
      [[[q7,q7],[7.2,7.2],[24,7.2]],[[1,'WATERFALL']],4.6],
      [[[q7,-q7],[7.2,-7.2],[24,-7.2]],[[1,'LPS',125000,th]],5]];
   mono(fs); c.textBaseline='middle'; c.textAlign='left'; const TGS=[];
@@ -2284,7 +2289,9 @@ const BG2=(()=>{
   const M=[0,1,0,4,2,3,4], s=tall?W*.148/PE.DX:H*.159/PE.DX, x=W/2-3.5*PE.DX*s+(tall?0:H*.065), y=(tall?H*.05:-H*.03)+(M.length*PE.DY+50)*s;
   /* faded as one picture, so nothing shows through the boxes */
   let k=c; if(al<.999){ off=off||document.createElement('canvas'); if(off.width!==cv.width||off.height!==cv.height){ off.width=cv.width; off.height=cv.height; } k=off.getContext('2d'); k.setTransform(1,0,0,1,0,0); k.clearRect(0,0,off.width,off.height); k.setTransform(dp,0,0,dp,0,0); }
-  else c.globalAlpha=1; PE.wall(k,RM?3.6:t%PE.LEN,M,s,x,y,H,tall?1.7:1); if(k!==c){ c.save(); c.setTransform(1,0,0,1,0,0); c.globalAlpha=al; c.drawImage(off,0,0); c.restore(); } }
+  else c.globalAlpha=1; PE.wall(k,RM?3.6:t%PE.LEN,M,s,x,y,H,tall?1.7:1);
+  { /* the lines fade out before they reach the caption */ let g; k.save(); if(tall){ g=k.createLinearGradient(0,H,0,H*.68); g.addColorStop(0,'rgba(10,10,10,1)'); g.addColorStop(.62,'rgba(10,10,10,.94)'); g.addColorStop(1,'rgba(10,10,10,0)'); } else { g=k.createLinearGradient(0,H,W*.16,H*.38); g.addColorStop(0,'rgba(10,10,10,1)'); g.addColorStop(.5,'rgba(10,10,10,.92)'); g.addColorStop(1,'rgba(10,10,10,0)'); } k.fillStyle=g; k.fillRect(0,tall?H*.66:H*.3,tall?W:W*.42,H); k.restore(); }
+  if(k!==c){ c.save(); c.setTransform(1,0,0,1,0,0); c.globalAlpha=al; c.drawImage(off,0,0); c.restore(); } }
 
  /* ---- Motion Archive ---- */
  let WK=null, asked=false;
@@ -2622,13 +2629,14 @@ function renderTrack(i){
  let h=`<header class="cs-top"><div class="cs-row"><span><b>${pad(i+1)}</b> / ${pad(N)}</span><span>${esc(p.category||'')}</span></div><h1 class="sr">${esc(p.title)}</h1>
   <div class="cs-mq" aria-hidden="true"><div class="cs-mq-in">${('<span>'+t+'</span>').repeat(4)}</div></div></header>`;
  const sec=s=>`<div class="cs-sec">${s.h?`<h2>${esc(s.h)}</h2>`:''}<p>${s.l.map(l=>`<span class="lw">${esc(l).replace(/&#39;/g,'’')}</span>`).join(' ')}</p></div>`;
- let copy=p.secs.map(sec).join('');
- if(p.team) copy+=`<div class="cs-team"><h2>Team</h2>${p.team.map(([r,n,d])=>`<p><b>${esc(r)}</b>${n?' '+esc(n):''} &mdash; ${esc(d)}</p>`).join('')}</div>`;
- if(meta.length) copy+=`<dl class="cs-meta">${meta.map(([k,v])=>`<div><dt>${k}:</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+ let copy=`<div class="cs-say">${p.secs.map(sec).join('')}</div>`, crd='';
+ if(p.team) crd+=`<div class="cs-team"><h2>Team</h2>${p.team.map(([r,n,d])=>`<p><b>${esc(r)}</b>${n?' '+esc(n):''} &mdash; ${esc(d)}</p>`).join('')}</div>`;
+ if(meta.length) crd+=`<dl class="cs-meta">${meta.map(([k,v])=>`<div><dt>${k}:</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+ if(crd) copy+=`<div class="cs-crd">${crd}</div>`;
  if(p.apps){ h+=sandboxHTML(p,copy); } else h+=`<section class="cs${p.blocks&&p.blocks[0].t==='grid'?'':' lf'}"><aside class="cs-copy"><div class="cs-in">${copy}</div></aside><div class="cs-media">${flat([...(p.lead?[p.lead]:[]),...(p.blocks||genBlocks(p))])}</div></section>`;
  const nx=PROJECTS[(i+1)%N];
  h+=`<section class="outro wrap"><button class="next" data-go="${(i+1)%N}">${nextSticker(nx)}<span class="nx-t"><small>Next track</small><strong>${esc(nx.title)}</strong></span></button>
-  <footer class="foot"><a href="mailto:oshsamco@gmail.com">oshsamco@gmail.com</a><a href="https://linkedin.com/in/samuel-osh-0546108b">LinkedIn</a><a href="https://drive.google.com/file/d/11wD22cWhOMRHMv-TcjB63vSG7kF3cFfC/view?usp=sharing">Resume</a><span class="cp">©2026</span></footer></section>`;
+  <footer class="foot"><a href="mailto:oshsamco@gmail.com">oshsamco@gmail.com</a><a href="https://linkedin.com/in/samuel-osh-0546108b">LinkedIn</a><a href="https://drive.google.com/file/d/11wD22cWhOMRHMv-TcjB63vSG7kF3cFfC/view?usp=sharing">Resume</a><span class="cp">©${new Date().getFullYear()}</span></footer></section>`;
  track.innerHTML=h; knit(track);
  lines=[...track.querySelectorAll('.lw')];
  document.title=p.title+' · Sam Osh'; dur=lines.length*7+40; active=-1; lyTgt=-1; clearTimeout(lyT); lyT=0; proj.scrollTop=lastY=0; hold=p.apps?performance.now()+20000:0;
@@ -2643,7 +2651,7 @@ function nextSticker(p){ const z=NXT[p.id]; if(!z) return ''; const u='media/sti
 /*NX end*/
 const SPLIT=matchMedia('(min-width:861px)');
 /* the copy column sticks; if it is taller than the screen it scrolls until its end clears the deck, then sticks */
-function fitCopy(){ const el=track.querySelector('.cs-in'); if(!el) return; const dk=deck.offsetHeight||70; el.style.top=Math.min(24, proj.clientHeight-el.offsetHeight-dk-16)+'px'; }
+function fitCopy(){ const el=track.querySelector('.cs-in'); if(!el) return; const dk=deck.offsetHeight||70; el.classList.remove('tight'); if(el.offsetHeight>proj.clientHeight-dk-40) el.classList.add('tight'); el.style.top=Math.min(24, proj.clientHeight-el.offsetHeight-dk-16)+'px'; }
 addEventListener('resize',()=>{ if(state==='project') fitCopy(); });
 const LK=1.2; // lines finish lighting a little before the media ends
 function splitGeo(){ const cs=track.querySelector('.cs'); const r=cs.getBoundingClientRect(), vh=proj.clientHeight; return {r,vh,start:vh*.4,range:Math.max(1,r.height-vh*.75)}; }
@@ -2653,12 +2661,13 @@ const lb=$('#lb'); let lbSrc=null;
 function liveSwap(f,im){ f.title='Four House Masks, live. Drag to turn them.'; f.style.opacity=0; f.style.transition='opacity .25s';
  const on=e=>{ if(e.source!==f.contentWindow||e.data!=='masks-ready') return; removeEventListener('message',on); f.contentWindow.postMessage({masks:im.currentTime||0},location.origin); setTimeout(()=>f.style.opacity=1,120); };
  addEventListener('message',on); setTimeout(()=>removeEventListener('message',on),30000); }
+let pan=null;
 function lbOpen(el,o={}){
- const r=el.getBoundingClientRect(), iw=o.w||el.naturalWidth||el.videoWidth||16, ih=o.h||el.naturalHeight||el.videoHeight||9, mw=Math.min(innerWidth*.92,1680), mh=innerHeight*.84, k=Math.min(mw/iw,mh/ih), w=iw*k, hh=ih*k, x=(innerWidth-w)/2, y=(innerHeight-hh)/2;
+ const r=el.getBoundingClientRect(), iw=o.w||el.naturalWidth||el.videoWidth||16, ih=o.h||el.naturalHeight||el.videoHeight||9, mw=Math.min(innerWidth*.92,1680), mh=innerHeight*.84, fit=Math.min(mw/iw,mh/ih), big=el.tagName==='IMG'&&!o.embed&&iw*fit<r.width*1.2, k=big?Math.max(r.width*1.5,Math.min(iw,r.width*2.3))/iw:fit, w=iw*k, hh=ih*k, x=(innerWidth-w)/2, y=(innerHeight-hh)/2;
  let im; if(el.tagName==='VIDEO'){ im=document.createElement('video'); im.src=el.currentSrc||el.src; im.muted=true; im.loop=true; im.playsInline=true; im.currentTime=el.currentTime||0; im.play().catch(()=>{}); } else { im=new Image(); im.src=el.src; im.alt=''; }
  Object.assign(im.style,{left:x+'px',top:y+'px',width:w+'px',height:hh+'px',objectFit:'cover'});
  const cl=document.createElement('button'); cl.type='button'; cl.className='lbx'; cl.textContent='Close';
- lb.replaceChildren(im,cl); lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); lbSrc={img:el,im}; el.style.visibility='hidden'; sfx.click();
+ lb.replaceChildren(im,cl); lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); lbSrc={img:el,im}; el.style.visibility='hidden'; sfx.click(); pan=big?{x:0,y:0,mx:Math.max(0,(w-innerWidth)/2+20),my:Math.max(0,(hh-innerHeight)/2+20),im,d:null,moved:0}:null; lb.style.touchAction=big?'none':'';
  const addPlayer=()=>{ if(!o.embed || lbSrc?.im!==im) return; const f=document.createElement('iframe'); f.className='lbf'; f.title='vimeo-player'; f.allow='autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin'; f.src=o.embed; if(o.live) liveSwap(f,im); Object.assign(f.style,{left:x+'px',top:y+'px',width:w+'px',height:hh+'px'}); lb.appendChild(f); };
  if(!RM) im.animate([{transform:`translate(${r.left-x}px,${r.top-y}px) scale(${r.width/w},${r.height/hh})`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=addPlayer; else addPlayer();
 }
@@ -2669,7 +2678,11 @@ function lbClose(){
  const r=img.getBoundingClientRect(), q=im.getBoundingClientRect();
  im.animate([{transform:'none'},{transform:`translate(${r.left-q.left}px,${r.top-q.top}px) scale(${r.width/q.width},${r.height/q.height})`}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=done;
 }
-lb.addEventListener('click',lbClose);
+const panTo=(x,y)=>{ pan.x=Math.max(-pan.mx,Math.min(pan.mx,x)); pan.y=Math.max(-pan.my,Math.min(pan.my,y)); pan.im.style.translate=pan.x.toFixed(1)+'px '+pan.y.toFixed(1)+'px'; };
+lb.addEventListener('pointerdown',e=>{ if(pan){ pan.moved=0; if(e.pointerType!=='mouse') pan.d={x:e.clientX-pan.x,y:e.clientY-pan.y,sx:e.clientX,sy:e.clientY}; } });
+lb.addEventListener('pointermove',e=>{ if(!pan||!lbSrc) return; if(e.pointerType==='mouse') panTo((.5-e.clientX/innerWidth)*2.2*pan.mx,(.5-e.clientY/innerHeight)*2.2*pan.my); else if(pan.d){ pan.moved=Math.max(pan.moved,Math.hypot(e.clientX-pan.d.sx,e.clientY-pan.d.sy)); panTo(e.clientX-pan.d.x,e.clientY-pan.d.y); } });
+['pointerup','pointercancel'].forEach(t=>lb.addEventListener(t,()=>{ if(pan) pan.d=null; }));
+lb.addEventListener('click',e=>{ if(pan&&pan.moved>8&&!e.target.closest('.lbx')){ pan.moved=0; return; } lbClose(); });
 addEventListener('keydown',e=>{ if(lbSrc && e.key==='Escape'){ e.stopImmediatePropagation(); e.preventDefault(); lbClose(); } },true);
 track.addEventListener('click',e=>{ const tk=e.target.closest('[data-ticket]'); if(tk){ ticketOpen(tk); return; } const mt=e.target.closest('.mt'); if(mt){ if(mt.dataset.embed){ if(CAN_EMBED){ e.preventDefault(); lbOpen(mt.querySelector('img'),{embed:mt.dataset.embed,w:16,h:9}); } } else { const v=mt.querySelector('video'); if(v) lbOpen(v,mt.dataset.live&&!RM?{embed:mt.dataset.live,live:1,w:16,h:9}:{}); } return; } const pl=e.target.closest('.cs-media .plate.real'); if(pl && !pl.classList.contains('vplate')){ const img=pl.querySelector('img'); if(img) lbOpen(img); } });
 proj.addEventListener('scroll',()=>{ if(lbSrc) lbClose(); },{passive:true});
@@ -2691,6 +2704,7 @@ function onScroll(){
  if(!RM && !LITE) plates.forEach(pl=>{ if(!vis.has(pl.el)) return; const r=pl.el.getBoundingClientRect(), q=Math.min(1,Math.max(0,(vh-r.top)/(vh*.85))); const z=1+.12*(1-q*q*(3-2*q)); const im=pl.el.querySelector('img')||pl.cv; if(im) im.style.transform=z>1.001?`scale(${z.toFixed(4)})`:''; });
  lyTgt=a; if(!lyT) lyStep(); if(LITE&&!RM){ const z=track.querySelector('.stk'); if(z){ const q=z.getBoundingClientRect().top; if(q<vh) z.style.setProperty('--fx',((vh-q)*.6).toFixed(0)+'px'); } }
  const max=proj.scrollHeight-proj.clientHeight, pr=max>0?Math.min(1,proj.scrollTop/max):0;
+ document.body.classList.toggle('deep',proj.scrollTop>(SPLIT.matches?(track.querySelector('.cs-top')?.offsetHeight||300)-40:60));
  $('#barF').style.width=pr*100+'%'; $('#barK').style.left=pr*100+'%'; $('#bar').setAttribute('aria-valuenow',Math.round(pr*100)); $('#tC').textContent=fmt(pr*dur);
 }
 /* lyrics advance one line at a time, even when the page is flung */
