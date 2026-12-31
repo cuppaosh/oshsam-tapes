@@ -1669,6 +1669,8 @@ const HOUSE=(()=>{
   slot(i,r,o,roll){ const a=(i-(N-1)/2)*TH, R=RO-3.55+1.1*r+2.2*o, t=5.45*Math.sin(-(roll||0)); return {x:Math.sin(a)*R+Math.cos(a)*t, y:YB+5.6+5.4*r+7.5*o, z:ZC+Math.cos(a)*R-Math.sin(a)*t, ry:a*(1-.35*r-.65*o), rx:-.06*r-.2*o, rz:roll||0, yaw:Math.PI/2-.36*r-.9*o}; },
   /* which tape is under a ray, as a number that runs smoothly from the first to the last */
   under(o,d){ const R=RO+.2, z0=o.z-ZC, a=d.x*d.x+d.z*d.z, b=2*(o.x*d.x+z0*d.z), c=o.x*o.x+z0*z0-R*R, q=b*b-4*a*c; if(q<0) return null; const t=(-b-Math.sqrt(q))/(2*a); return {f:Math.atan2(o.x+d.x*t,z0+d.z*t)/TH+(N-1)/2, y:o.y+d.y*t}; },
+  mini:{w:26.3,ar:.6,lo:560}, MS:{carta:.93,motion:.74,podcast:.72,summit:.98},
+  focus(){ g.updateMatrixWorld(true); return {c:dg.localToWorld(V3(0,.2,FACE)), n:V3(0,0,1).transformDirection(dg.matrixWorld), h:[26,19.5], w:[14.2,30]}; },
   zone:[YB-2.5,6.4], elev:.36, look:[0,2.9,-1], span:[22.8,21.4], lidW:15.7, wide:29.8
  };
 })();
@@ -1688,7 +1690,7 @@ const cam={pos:new THREE.Vector3(), tgt:new THREE.Vector3()};
 const CAM={}, bandH=()=>0; /* no band here: the room runs edge to edge */
 /* the size the backgrounds are drawn at. on the pod's screen they are drawn small and wide, so they read; when one fills the room it is drawn for the window it is in */
 const VP={w:innerWidth,h:innerHeight,mini:true};
-function vsize(mini){ VP.mini=mini; const f=Math.tan(15*Math.PI/180)*2; if(mini){ const px=CAM.land?innerHeight/(CAM.land.d*f):innerHeight/50; VP.w=Math.round(THREE.MathUtils.clamp(26.3*px/.56,560,1500)); VP.h=Math.round(VP.w*.6); } else { VP.w=innerWidth; VP.h=innerHeight; }
+function vsize(mini){ VP.mini=mini; const f=Math.tan(15*Math.PI/180)*2; if(mini){ const px=CAM.land?innerHeight/(CAM.land.d*f):innerHeight/50; const m=HOUSE.mini; VP.w=Math.round(THREE.MathUtils.clamp(m.w*px/.56,m.lo,1500)); VP.h=Math.round(VP.w*m.ar); } else { VP.w=innerWidth; VP.h=innerHeight; }
  bgEl.style.width=VP.w+'px'; bgEl.style.height=VP.h+'px'; courtCam(); }
 const bgEl=$('.bg'), p3cam=new THREE.PerspectiveCamera(30,1,.5,300);
 function courtCam(){ const f=Math.tan(Math.PI/12)*2, a=VP.w/VP.h, tall=a<.8, dl=tall?Math.max(11.8/.57/f,10.3/(f*a)):10/.56/f, ly=tall?-.55:.25; CAM.old={d:dl}; p3cam.aspect=a; p3cam.position.set(0,ly+3.15,dl); p3cam.lookAt(0,ly,0); p3cam.updateProjectionMatrix(); p3cam.updateMatrixWorld(true); } /* the Padel court keeps its own camera */
@@ -1701,7 +1703,7 @@ function computeCams(){
  else { y0=Hh<=480?8:18; y1=Hh-(Hh<=480?6:Math.round(Hh*.045)); u=(uT+uB)/(y1-y0); const nl=$('.tnav').getBoundingClientRect().left; if(W/2+HOUSE.lidW/u>nl-2){ y0=Math.max(y0,Hh<=480?52:72); u=(uT+uB)/(y1-y0); } u=Math.max(u,(HOUSE.lidW*2+2)/(W-2*Math.min(pr.right+10,W*.36))); }
  const d=Hh*u/f, L=new THREE.Vector3(...HOUSE.look).addScaledVector(up,((y0+y1)/2-Hh/2)*u+(uT-uB)/2);
  CAM.land={pos:L.clone().addScaledVector(dir,d), tgt:L, d};
- HOUSE.g.updateMatrixWorld(true); const c=PL.g.localToWorld(new THREE.Vector3(0,.2,FACE)), n=new THREE.Vector3(0,0,1).transformDirection(PL.g.matrixWorld), dp=fit(tall?26:19.5,tall?14.2:30); CAM.player={pos:c.clone().addScaledVector(n.clone().lerp(dir,.3).normalize(),dp), tgt:c};
+ { const F=HOUSE.focus(), dp=fit(F.h[tall?0:1],F.w[tall?0:1]); CAM.player={pos:F.c.clone().addScaledVector(F.n.clone().lerp(dir,.3).normalize(),dp), tgt:F.c}; }
  /* where a tape is held up to be looked at */
  const dh=Math.max(10.9/(f*(tall?.42:.6)), 7/(f*camera.aspect*.62)); CAM.hold={pos:CAM.land.pos.clone().addScaledVector(dir,-dh).addScaledVector(up,tall?dh*f*.05:.1), rx:-e};
 }
@@ -1724,7 +1726,7 @@ function updateNow(force){
  updateNow.t=setTimeout(()=>{ $('#nowN').textContent=pad(i+1)+' / '+pad(N); $('#nowT').textContent=p.title; $('#nowC').textContent=p.category.replace(/ (\S+)$/,'\u00a0$1'); el.classList.remove('swap'); },110);
 }
 function setCur(i,quietly){
- i=THREE.MathUtils.clamp(i,0,N-1); if(i===cur) return; if(bK<1&&bK<.5) bA=bA; else bA=bB; bB=i; bK=0; cur=i; updateNow(); setDisplay(i,'stop'); PL.kick=1;
+ i=THREE.MathUtils.clamp(i,0,N-1); if(i===cur) return; if(bK<1&&bK<.5) bA=bA; else bA=bB; bB=i; bK=0; cur=i; updateNow(); setDisplay(i,'stop'); if(HOUSE.show) HOUSE.show(i); PL.kick=1;
  if(!quietly){ sfx.rib(i); if(PT.touch&&navigator.vibrate) try{ navigator.vibrate(6); }catch(e){} }
 }
 sfx.rib=i=>{ nz({dur:.022,f:2300+i*170,q:3,g:.2}); tone({f:540+i*46,f2:420+i*40,dur:.035,g:.05,type:'triangle'}); };
@@ -1734,13 +1736,14 @@ function place(h,t){
  h.root.position.set(s.x,s.y+Math.sin(t*1.5+h.bobP)*.09*k,s.z); h.root.rotation.set(s.rx-PTR.y*.05*k,s.ry,s.rz); h.spin.rotation.y=s.yaw+PTR.x*.10*k; h.stand.rotation.set(0,0,Math.PI/2); h.root.scale.setScalar(1);
 }
 function updateCarousel(dt,t,now){
- const live=state==='carousel';
+ const live=state==='carousel'&&LID.k>.7;
  if(live&&!PT.in&&!RM&&!paused&&now-lastInteract>6500){ lastInteract=now-1300; setCur((cur+1)%N,true); } /* left alone, it leafs through by itself */
- const want=PT.in&&live?cur+THREE.MathUtils.clamp(PT.f-cur,-.6,.6)*.55:cur; fx+=(want-fx)*(1-Math.exp(-14*dt));
+ if(HOUSE.brush&&PT.in&&now-bT>240) PT.f=cur;
+ const to=PT.in&&live?cur+THREE.MathUtils.clamp(PT.f-cur,-.6,.6)*(HOUSE.brush?.9:.55):cur, want=HOUSE.wrap?to+N*Math.round((fx-to)/N):to; fx+=(want-fx)*(1-Math.exp(-(HOUSE.wrap?9:14)*dt)); HOUSE.turn=fx+SPIN.k;
  H.forEach((h,i)=>{
-  full(h,h.free||h.r>.03||h.o>.02); if(h.free) return; const d=i-fx, up=live||state==='about'?Math.exp(-d*d/.42):WAVE.k?Math.exp(-Math.pow(i-WAVE.f,2)/.9)*.55:0;
+  full(h,h.free||h.r>.03||h.o>.02); if(h.free) return; const d=HOUSE.wrap?i-fx-N*Math.round((i-fx)/N):i-fx, up=live||state==='about'?Math.exp(-d*d/.42):WAVE.k?Math.exp(-Math.pow(i-WAVE.f,2)/.9)*.55:0;
   const n=RM?1:2, st=dt/n; for(let q=0;q<n;q++){ h.rv+=((up-h.r)*190-h.rv*17)*st; h.r+=h.rv*st; } if(RM){ h.r=up; h.rv=0; }
-  h.o+=(0-h.o)*(1-Math.exp(-5.5*dt)); const lean=live&&Math.abs(d)>.3?-Math.sign(d)*.085*Math.exp(-Math.pow(Math.abs(d)-1,2)/.8):0; h.q+=(lean-h.q)*(1-Math.exp(-11*dt));
+  h.o+=(0-h.o)*(1-Math.exp(-5.5*dt)); const lean=live&&!HOUSE.wrap&&Math.abs(d)>.3?-Math.sign(d)*.085*Math.exp(-Math.pow(Math.abs(d)-1,2)/.8):0; h.q+=(lean-h.q)*(1-Math.exp(-11*dt));
   place(h,t); h.root.visible=true;
  });
  /* shadows are redrawn only while something moves */
@@ -1748,7 +1751,7 @@ function updateCarousel(dt,t,now){
  /* the dial turns to the tape's number */
  PL.na=PL.na??DA(cur); PL.na+=(DA(cur)-PL.na)*(1-Math.exp(-9*dt)); PL.needle.rotation.z=-PL.na;
 }
-const WAVE={k:0,f:-2};
+const WAVE={k:0,f:-2}, SPIN={k:0};
 /* the lit screen: find it on the page, and fit the animated backgrounds to it. as VW goes to 1 they leave the screen and fill the room */
 const sv3=new THREE.Vector3(), SR={x:0,y:0,rx:1,ry:1};
 function placeScreen(){
@@ -2030,18 +2033,23 @@ function samWord(cv){
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), PTR={x:0,y:0,tx:0,ty:0};
 addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||RM) return; PTR.tx=e.clientX/innerWidth*2-1; PTR.ty=e.clientY/innerHeight*2-1; });
 function aim(e){ const r=canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(ndc,camera); }
-function over(e,loose){ aim(e); const u=HOUSE.under(ray.ray.origin,ray.ray.direction); if(!u) return null; if(loose) return u; return u.y>HOUSE.zone[0]&&u.y<HOUSE.zone[1]&&u.f>-.8&&u.f<N-.2?u:null; }
+function over(e,loose){ aim(e); const u=HOUSE.under(ray.ray.origin,ray.ray.direction); if(!u) return null; if(loose) return u; return u.y>HOUSE.zone[0]&&u.y<HOUSE.zone[1]&&(HOUSE.brush?Math.abs(u.f)<1:u.f>-.8&&u.f<N-.2)?u:null; }
 function onScreen(e){ return Math.hypot((e.clientX-SR.x)/SR.rx,(e.clientY-SR.y)/SR.ry)<1; }
 const ride=u=>{ PT.f=THREE.MathUtils.clamp(u.f,0,N-1); lastInteract=performance.now(); if(Math.abs(u.f-cur)>.58) setCur(Math.round(PT.f)); };
+/* a round rack turns under the hand instead: brush across it and it goes with you, one tape at a time */
+let bx=null, bAcc=0, bT=0; const bStep=()=>Math.max(46,Math.min(96,(HOUSE.brush||1)*innerHeight/(CAM.land.d*Math.tan(Math.PI/12)*2)));
+function brush(x){ const n=performance.now(); if(bx===null) bAcc=0; else { if(n-bT>400) bAcc=0; bAcc+=THREE.MathUtils.clamp(x-bx,-260,260); const st=bStep(); while(Math.abs(bAcc)>st*.56){ const d=Math.sign(bAcc); bAcc-=d*st; setCur((cur-d+N)%N); } } bx=x; bT=n; lastInteract=n; PT.f=cur-bAcc/bStep(); }
+const trail=e=>{ const q=e.getCoalescedEvents?e.getCoalescedEvents():[]; (q.length?q:[e]).forEach(o=>brush(o.clientX)); }; /* every step of a fast stroke, even when frames are slow */
 let tc=null;
 canvas.addEventListener('pointerdown',e=>{ if(state!=='carousel') return; lastInteract=performance.now(); const u=over(e); PT.touch=e.pointerType!=='mouse';
- tc={x:e.clientX,y:e.clientY,t:e.timeStamp,zone:!!u,was:cur,up:u?Math.round(THREE.MathUtils.clamp(u.f,0,N-1)):-1,scr:onScreen(e),mv:0};
- if(PT.touch){ try{ canvas.setPointerCapture(e.pointerId); }catch(q){} if(u){ PT.in=true; ride(u); } } });
+ tc={x:e.clientX,y:e.clientY,t:e.timeStamp,zone:!!u,was:cur,up:u&&!HOUSE.brush?Math.round(THREE.MathUtils.clamp(u.f,0,N-1)):-1,scr:onScreen(e),mv:0};
+ if(PT.touch){ try{ canvas.setPointerCapture(e.pointerId); }catch(q){} if(u){ PT.in=true; if(HOUSE.brush){ bx=null; brush(e.clientX); } else ride(u); } } });
 canvas.addEventListener('pointermove',e=>{ if(state!=='carousel') return;
- if(e.pointerType==='mouse'){ const u=over(e); PT.in=!!u; PT.touch=false; if(u) ride(u); canvas.style.cursor=u||onScreen(e)?'pointer':''; }
- else if(tc){ tc.mv=Math.max(tc.mv,Math.hypot(e.clientX-tc.x,e.clientY-tc.y)); if(tc.zone){ const u=over(e,true); if(u) ride(u); } } });
+ if(e.pointerType==='mouse'){ const u=over(e); PT.in=!!u; PT.touch=false; if(HOUSE.brush){ if(u) trail(e); else bx=null; } else if(u) ride(u); canvas.style.cursor=u||onScreen(e)?'pointer':''; }
+ else if(tc){ tc.mv=Math.max(tc.mv,Math.hypot(e.clientX-tc.x,e.clientY-tc.y)); if(tc.zone){ if(HOUSE.brush) trail(e); else { const u=over(e,true); if(u) ride(u); } } } });
 canvas.addEventListener('pointerleave',()=>{ PT.in=false; });
-const lift=e=>{ if(!tc) return; const c=tc; tc=null; const touch=e.pointerType!=='mouse'; if(touch) PT.in=false; lastInteract=performance.now(); if(state!=='carousel'||e.type!=='pointerup') return;
+const lift=e=>{ if(!tc) return; const c=tc; tc=null; bx=null; const touch=e.pointerType!=='mouse'; if(touch) PT.in=false; lastInteract=performance.now(); if(state!=='carousel'||e.type!=='pointerup') return;
+ if(HOUSE.brush&&c.zone){ if(c.mv<12){ const sd=HOUSE.side(over(e,true)); sd?step(sd):select(cur); } return; } /* the front tape plays, one at the side comes round */
  if(!touch){ if(c.zone&&c.up>=0) select(cur); else if(c.scr&&onScreen(e)) select(cur); return; }
  const tap=c.mv<12&&e.timeStamp-c.t<500; /* first tap brings a tape up, a second plays it */
  if(tap&&(c.zone?c.up===c.was:c.scr)) select(cur); else if(!c.zone&&c.mv>=40&&Math.abs(e.clientX-c.x)>40) step(e.clientX<c.x?1:-1); };
@@ -2396,7 +2404,7 @@ const BG2=(()=>{
   /* the walk: 28 drawings, 55 source frames, 21 source px of travel per frame */
   const rate=9.2, step=42*(55/56)*2*s, sx=W/2-wf*.42+19*step, i0=Math.max(0,Math.floor((sx-W)/step)||0), i=i0+Math.max(0,Math.floor((t-.25)*rate)), X=k=>sx-k*step, gone=X(i)<-wf*1.15;
   c.globalAlpha=al; if(!WK) return;
-  const at=(k,x,fn)=>{ c.setTransform(dp*s,0,0,dp*s,dp*x,dp*(y0-hh+1)); fn(WK.f[k%28]); c.setTransform(dp,0,0,dp,0,0); };
+  const at=(k,x,fn)=>{ { const z=VP.mini&&MS.motion||1; c.setTransform(dp*s*z,0,0,dp*s*z,dp*((x-W/2)*z+W/2),dp*((y0-hh+1-H/2)*z+H/2)); } fn(WK.f[k%28]); c.setTransform(dp,0,0,dp,0,0); };
   /* key poses stay behind as onion skins, the drawings he has already walked through */
   const fade=1-io(seg(t,loop-2.6,loop-.5));
   for(let k=5;k<=i;k+=7){ const x=X(k); if(x<-wf*1.05||x>W) continue; const age=(i-k)/rate, on=seg(age,.1,.35); if(on<=0) continue; const key=((k-5)/7)%2===0;
@@ -2447,7 +2455,7 @@ const BG2=(()=>{
 
  const DO={carta,'360':sheet,motion,podcast,summit}, born={}; let frame=0;
  const LEAD={carta:4.6,'360':1.4,motion:2.2,podcast:1.8,summit:.5}; /* tune in partway, so the screen is never empty */
- const MS={carta:.93,motion:.8,podcast:.72,summit:.98}, mini=id=>{ const k=VP.mini&&MS[id]; if(k){ c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); } }; /* sit inside the oval */
+ const MS=HOUSE.MS, mini=id=>{ const k=VP.mini&&MS[id]; if(k){ c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); } }; /* sit inside the oval */
  const STILL={summit:3.4,carta:7.6,'360':2.6,motion:3.4,podcast:3};
  const one=(i,al,now)=>{ const id=PROJECTS[i].id, f=DO[id]; if(!f||al<.004) return; const b=born[id]; if(!b||frame-b.f>2) born[id]={t:now-(LEAD[id]||0),f:frame}; else b.f=frame; c.save(); c.globalAlpha=al; mini(id); f(RM?STILL[id]:now-born[id].t,al); c.restore(); used=true; };
  return { draw(now,A,B,K,D){ frame++; if(used){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); used=false; } if(D>.995) return; c.setTransform(dp,0,0,dp,0,0); one(A,(1-K)*(1-D),now); if(B!==A) one(B,K*(1-D),now); }, at(id,t){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.setTransform(dp,0,0,dp,0,0); c.save(); mini(id); DO[id](t,1); c.restore(); }, ready:()=>!!WK };
@@ -2860,8 +2868,9 @@ let rT; addEventListener('resize',()=>{ resize(); clearTimeout(rT); rT=setTimeou
  cam.pos.copy(CAM.land.pos); cam.tgt.copy(CAM.land.tgt); updateNow(true); lastInteract=performance.now()+1500; let up=()=>{ if(state==='intro'){ state='carousel'; lastInteract=performance.now(); } };
  if(RM){ LID.k=ON.k=SW.k=1; up(); }
  else { /* the lid opens, the screen comes on, and a ripple runs along the tapes */
-  cam.pos.lerp(CAM.land.tgt,-.16); toCam(gsap.timeline(),CAM.land,1.9,0,'power3.out'); gsap.to(LID,{k:1,duration:1.25,delay:.15,ease:'back.out(1.1)'}); gsap.to(ON,{k:1,duration:.5,delay:.95,ease:'steps(5)'}); gsap.to(SW,{k:1,duration:1.4,delay:.6});
-  WAVE.k=1; gsap.fromTo(WAVE,{f:-1.8},{f:N+.8,duration:1.0,delay:.7,ease:'sine.inOut',onComplete:()=>{ WAVE.k=0; up(); }}); setTimeout(up,2600); }
+  cam.pos.lerp(CAM.land.tgt,-.16); toCam(gsap.timeline(),CAM.land,1.9,0,'power3.out'); const od=HOUSE.wrap?2.1:1.25; gsap.to(LID,{k:1,duration:od,delay:.15,ease:HOUSE.wrap?'power1.inOut':'back.out(1.1)'}); gsap.to(ON,{k:1,duration:.5,delay:od-.3,ease:'steps(5)'}); gsap.to(SW,{k:1,duration:1.4,delay:.6});
+  if(HOUSE.wrap){ gsap.fromTo(SPIN,{k:-8},{k:0,duration:2.3,delay:.35,ease:'power3.out'}); setTimeout(up,1900); }
+  else { WAVE.k=1; gsap.fromTo(WAVE,{f:-1.8},{f:N+.8,duration:1.0,delay:.7,ease:'sine.inOut',onComplete:()=>{ WAVE.k=0; up(); }}); setTimeout(up,2600); } }
  tick(); if(P3) setTimeout(()=>P3.pre(),1500);
 })();
 })();
