@@ -458,13 +458,35 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 @media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"time time" "now keys";gap:8px 12px;padding-top:8px}.d-time{grid-area:time;justify-content:stretch}.bar{max-width:none}.d-now{grid-area:now}.d-keys{grid-area:keys;gap:4px;padding:4px}.key{width:44px}.mini{display:none}}
 @media(max-width:400px){.key{width:40px}}
 @media(prefers-reduced-motion:reduce){.ly{transform:none;transition:opacity .3s}#track{transition:opacity .2s}.mini .reel{animation:none}}
+
+/* ---------- home: one object in a room the colour of its tape ---------- */
+.room{position:fixed;inset:0;pointer-events:none;background:radial-gradient(75% 60% at 50% 42%,rgba(255,255,255,.34),rgba(255,255,255,0) 72%),linear-gradient(rgba(0,0,0,0) 62%,rgba(0,0,0,.13)),var(--room,#FF6B3D)}
+.bg{inset:0 auto auto 0;overflow:visible;transform-origin:0 0;will-change:transform,clip-path;background:var(--gnd,#0b0b0b);box-shadow:0 0 0 100vmax var(--gnd,#0b0b0b)}
+.vig{display:none}
+#stage{cursor:default}
+.band{background:none;border:0;color:#141414;padding-top:calc(env(safe-area-inset-top,0px) + 92px);transition:color .6s}
+body.fg-light .band{color:#F4F2EE}
+.band p{font-size:clamp(24px,2.35vw,40px);line-height:1.1;letter-spacing:-.045em}
+.band br{display:block}
+.nav{gap:12px}.nav p{max-width:none}
+.nav .tp{display:none}@media(pointer:coarse){.nav .tp{display:inline}.nav .ck{display:none}}
+.plb{display:flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 14px;border:0;border-radius:99px;background:#141414;color:#fff;font:500 16px/1 Inter,Helvetica,Arial,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .2s}
+.plb svg{width:20px;height:20px}.plb:hover{background:#000}
+body.fg-light .plb{background:#F4F1EA;color:#141414}
+.plb:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.top{color:#141414}body.fg-light .top,body.about .top{color:#F4F2EE}
+.vw{border-color:rgba(20,20,20,.35)}body.fg-light .vw,body.about .vw{border-color:rgba(244,242,238,.45)}
+@media(max-aspect-ratio:4/5){.band{padding-top:calc(env(safe-area-inset-top,0px) + 80px)}.band p{font-size:clamp(19px,5.35vw,40px);line-height:1.14;letter-spacing:-.035em}.band br{display:none}.band p{white-space:normal;max-width:16.4em;text-wrap:balance}}
+@media(max-width:640px){.nav{width:auto;gap:10px;flex-direction:column;align-items:flex-end}.nav .arw{display:none}.nav p{flex-basis:auto}.now{max-width:58vw}}
+@media(min-aspect-ratio:4/5) and (max-width:1180px){.nav{flex-wrap:wrap;justify-content:flex-end;width:224px}.nav p{flex-basis:100%}}
+@media(max-height:480px) and (min-width:640px){.band.band.band p{position:static;font-size:15px;line-height:1.25;letter-spacing:-.02em}.band.band.band{padding:calc(env(safe-area-inset-top,0px) + 62px) 0 0 max(4vw,16px,env(safe-area-inset-left,0px))}body .now{bottom:16px;max-width:30vw}body .nav{bottom:16px}body .now h2{font-size:20px;max-width:8.8em}}
+@media(max-width:360px){.nav p{display:none}}
 </style>
 
+<div class="room" aria-hidden="true"></div>
 <div class="bg" aria-hidden="true"><canvas id="bgfx"></canvas><canvas id="bg2"></canvas><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-<div class="wm" id="wm" aria-hidden="true"><span>Sam</span><span>Osh</span></div>
 <div class="band" id="band"><p>Brand, motion, <br>visual systems &amp; a little <br>bit of everything else.</p></div>
-<div class="pt" id="pt" aria-hidden="true"></div>
-<canvas id="stage" tabindex="0" aria-label="Cassette carousel. Drag or use arrow keys to browse, Enter to play the centre tape."></canvas>
+<canvas id="stage" tabindex="0" aria-label="Cassette player with a revolving rack of eight tapes. Use the arrow keys to browse, Enter to play."></canvas>
 <div class="vig"></div>
 <noscript><style>.loader{display:none}</style><p style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;margin:0;background:#000;color:#fff"><a href="simple/" style="color:inherit;font-size:20px">Open the simple version</a></p></noscript>
 <div class="loader" id="loader" role="status"><div class="ld-in">
@@ -490,7 +512,8 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 </div></section>
 
 <div class="corner now" id="now" aria-live="polite"><div class="n" id="nowN">01 / 08</div><h2 id="nowT">Carta Brand Operating System</h2><p id="nowC">Brand Systems Design</p></div>
-<div class="corner nav"><p><span class="lg">Drag to browse. <span class="ck">Click</span><span class="tp">Tap</span> a tape to play it.</span><span class="sm">Tap to play</span></p>
+<div class="corner nav"><p><span class="ck">Brush across to spin. <br>Click the front one to play.</span><span class="tp">Brush to spin. <br>Tap to play.</span></p>
+<button class="plb" id="playB" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play</button>
 <button class="arw" id="prevB" aria-label="Previous tape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="arw" id="nextB" aria-label="Next tape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <nav class="sr" id="srnav" aria-label="Projects"></nav>
@@ -520,7 +543,7 @@ body.proj .back{visibility:visible;transition:opacity .4s,transform .4s,backgrou
 /* ---------- Project data: add a tape by adding an object here ---------- */
 const IMG = 'https://framerusercontent.com/images/';
 const PROJECTS = [
- {id:'carta', duo:['CARTA','BRAND OS'], title:'Carta Brand Operating System', short:'Carta', sub:'Brand Operating System',
+ {id:'carta', room:'#FF6B3D', duo:['CARTA','BRAND OS'], title:'Carta Brand Operating System', short:'Carta', sub:'Brand Operating System',
   category:'Brand Systems Design', role:'Brand Systems, Art Direction, Illustration', duration:'4 months',
   url:'https://www.oshsam.com/work/carta', motif:'system',
   env:'#E8E5E0', fx:{s:0,fg:'light',c:['#161615','#1F1F1E','#FF7F55','#F6F1EB']}, grad:['#FFC3AE','#D6D2CC','#FBEDE6'], paper:'#161616', ink:'#F2F0EC', a:'#FF6A3D', b:'#8C8C8C', c:'#FFC2AE',
@@ -535,7 +558,7 @@ const PROJECTS = [
    {h:'',l:["My work covered illustration, motion, templates and asset libraries, with a focus on making the brand easier to use and maintain as the company grew."]},
    {h:'',l:["The goal was to spend less time producing the same things and more time designing new ones."]}],
   team:[['Creative Director','Dave Breckon','Vision & creative'],['Brand Designer','Sam Osh','Systems design, illustration, templates & asset libraries'],['Brand Designer','Darby Nelson','Implementation & documentation']]},
- {id:'summit', duo:['CREATIVE','SUMMIT'], title:'Creative Summit', short:'Creative Summit', sub:'New York, event identity',
+ {id:'summit', room:'#F6C21C', duo:['CREATIVE','SUMMIT'], title:'Creative Summit', short:'Creative Summit', sub:'New York, event identity',
   category:'Event Identity', role:'Visual Identity, Illustration, Print Design', duration:'',
   url:'', motif:'campaign',
   env:'#D9DFEF', fx:{s:0,fg:'light',c:['#0B36A0','#0F43BC','#F4651E','#F3EADB']}, grad:['#9DB6F2','#F5C518','#F3EADB'], paper:'#F5C518', ink:'#141414', a:'#1141B5', b:'#F3EADB', c:'#EF3E23',
@@ -546,7 +569,7 @@ const PROJECTS = [
   secs:[{h:'',l:["Carta brought its creative and product design teams together in New York, many of whom weren’t based in the city."]},
    {h:'',l:["I designed the summit around the idea of an admission ticket, inspired by the experience of exploring New York together.", "That idea carried through the posters, wayfinding, merchandise and a little neighborhood guide."]},
    {h:'',l:["I also revisited the project later, turning the original ticket into an interactive experience for the web."]}]},
- {id:'360', duo:['CARTA','360'], title:'360 Private Equity Campaign', short:'Carta 360', sub:'Private Equity Campaign',
+ {id:'360', room:'#EDE3D3', duo:['CARTA','360'], title:'360 Private Equity Campaign', short:'Carta 360', sub:'Private Equity Campaign',
   category:'Carta Campaign', role:'Campaign Lead, Art Direction, Visual Design', duration:'3 weeks',
   url:'https://www.oshsam.com/work/360campaign', motif:'campaign',
   env:'#ECE3DC', fx:{s:0,fg:'light',c:['#0B0B0B','#141414','#FF7043','#F4F1EC']}, grad:['#FFB08F','#D6D2CC','#F6ECE4'], paper:'#FF6A3D', ink:'#141414', a:'#141414', b:'#F4F1EA', c:'#F4F1EA',
@@ -557,7 +580,7 @@ const PROJECTS = [
    {h:'',l:["For Carta’s push into the PE market, we took familiar frustrations from the world of fund management and turned them into the campaign’s visual language.", "Think broken spreadsheets, complicated waterfalls and messy data."]},
    {h:'',l:["I led the visual development, from early concepts and illustrations to motion storyboards and executions across New York."]}],
   team:[['Creative Director','','Stakeholders, creative review & strategic direction'],['Campaign Lead','Sam Osh','Concept, art direction, illustration, motion storyboards & AI mockup workflows'],['Strategist','','Audience research & messaging strategy'],['Copywriter','','Campaign messaging & copy']]},
- {id:'padel', duo:['PADEL','HAUS'], title:'Padel Haus', short:'Padel Haus', sub:'Brand Identity',
+ {id:'padel', room:'#B9EE86', duo:['PADEL','HAUS'], title:'Padel Haus', short:'Padel Haus', sub:'Brand Identity',
   category:'Brand Identity', role:'Brand Strategy, Art Direction, Visual Identity', duration:'2 weeks',
   url:'https://www.oshsam.com/work/padelhaus', motif:'court',
   env:'#D4E6D1', fx:{s:0,fg:'light',c:['#1B5A35','#3C9A5C','#BDF27F','#F6F8E6']}, grad:['#C6FD94','#93CFAD','#F6F1E4'], paper:'#F6F1E4', ink:'#1E5B37', a:'#1E5B37', b:'#C6FD94', c:'#111111',
@@ -568,7 +591,7 @@ const PROJECTS = [
   secs:[{h:'',l:["A visual identity for a new padel club in Indonesia."]},
    {h:'',l:["Working alongside the founders, architects and interior designers, I developed a brand that felt at home both on and off the court."]},
    {h:'',l:["The identity takes cues from the simplicity of the architecture and the movement of the sport, extending across signage, merchandise and digital applications."]}]},
- {id:'warriors', duo:['GSW','× CARTA'], title:'Golden State Warriors × Carta', short:'GSW × Carta', sub:'Partnership Campaign',
+ {id:'warriors', room:'#2F5FCB', duo:['GSW','× CARTA'], title:'Golden State Warriors × Carta', short:'GSW × Carta', sub:'Partnership Campaign',
   category:'Partnership Campaign\u00a0/ Experiential Design', role:'Art Direction, Visual Design, Production', duration:'2 weeks',
   url:'https://www.oshsam.com/work/warriors', motif:'arena',
   env:'#E9E2DC', fx:{s:3,fg:'light',c:['#12306F','#2A57B4','#FFC72C','#0A1838']}, grad:['#FFB08F','#3A3F4A','#F4F1EA'], paper:'#141414', ink:'#F4F1EA', a:'#FFC72C', b:'#8C8C8C', c:'#FF6A3D',
@@ -578,7 +601,7 @@ const PROJECTS = [
   secs:[{h:'',l:["Carta’s partnership with the Warriors was a chance to take the brand somewhere a little different: the basketball court."]},
    {h:'',l:["I worked on the creative rollout, adapting Carta’s visual language for the Chase Center, from arena displays and rally towels to merchandise and digital content."]},
    {h:'',l:["The challenge was making it feel like Carta while embracing the energy of a live sporting event."]}]},
- {id:'motion', duo:['MOTION','ARCHIVE'], title:'Motion Archive', short:'Motion', sub:'Archive 2016 to 2026',
+ {id:'motion', room:'#F0502B', duo:['MOTION','ARCHIVE'], title:'Motion Archive', short:'Motion', sub:'Archive 2016 to 2026',
   blocks:[{t:'grid',items:[
    {v:'1197852833',h:'8d2809dd38',title:'Render',d:'0:07'},
    {v:'125976939',h:'cc7bdf9d0b',title:'Brass Skull Monkeys',d:'0:02'},
@@ -607,7 +630,7 @@ const PROJECTS = [
   secs:[{h:'Overview',l:["Confirm HR is a performance management","and employee engagement platform,","supporting feedback, recognition, check-ins and performance reviews."]},
    {h:'My role',l:["A custom illustration and iconography system","to make workplace experiences","feel more approachable and human."]},
    {h:'Deliverables',l:["Character illustrations, product visuals and iconography","for the platform, marketing,","onboarding and educational content."]}]},
- {id:'podcast', duo:['DATA','MINUTE'], title:'Data Minute Podcast', short:'Data Minute', sub:'Podcast Identity',
+ {id:'podcast', room:'#E8A48E', duo:['DATA','MINUTE'], title:'Data Minute Podcast', short:'Data Minute', sub:'Podcast Identity',
   category:'Podcast Identity', role:'Creative Direction, Visual Identity, Motion', duration:'', noMeta:true,
   url:'https://www.oshsam.com/work/podcast', motif:'wave',
   env:'#E6DDD8', fx:{s:0,fg:'light',c:['#131415','#1B1C1D','#FF7350','#F5F2EE']}, grad:['#FF8A5C','#3A2622','#F4E6DC'], paper:'#141516', ink:'#F2F2F2', a:'#FF6A3D', b:'#F2F2F2', c:'#FF6A3D',
@@ -617,7 +640,7 @@ const PROJECTS = [
   secs:[{h:'',l:["The Data Minute was Carta’s way of making startup and venture capital data a little more approachable."]},
    {h:'',l:["I developed the visual identity and motion language for the podcast, working with Peter Walker and the video and social teams to give each episode a consistent look."]},
    {h:'',l:["The series ran for 43 episodes across three seasons."]}]},
- {id:'sandbox', duo:['AI','SANDBOX'], title:'AI Sandbox', short:'AI Sandbox', sub:'Vibe-coded apps', wip:true,
+ {id:'sandbox', room:'#C3A6FF', duo:['AI','SANDBOX'], title:'AI Sandbox', short:'AI Sandbox', sub:'Vibe-coded apps', wip:true,
   category:'Side projects · In progress', role:'Concept, design and build, with AI', duration:'Ongoing',
   url:'', motif:'grid',
   env:'#DCD6EA', fx:{s:7,fg:'light',c:['#1A1238','#5B3BB8','#FF8FC4','#FFE3C2']}, grad:['#C6A8FF','#1B1626','#F2EEF8'], paper:'#121018', ink:'#F2EEF8', a:'#C6A8FF', b:'#F2EEF8', c:'#8FE6EA',
@@ -1500,9 +1523,7 @@ function buildTape(p,i){
  return {root,spin,stand,model,hubs,p,i,case:cs, away:0, hov:0, bobAmp:1, spinA:R()*TAU, spinV:(.32+R()*.5)*(R()<.5?-1:1), bobF:.55+R()*.5, bobP:R()*TAU};
 }
 
-/* ---------- build the player ---------- */
-/* a portrait player: the tape goes in the way it stands on the shelf, the door is hinged on the right like a book, and the controls sit on the chin */
-const PY=.4, SEATZ=.72, DOOR=2.15, PB=-9.1, PT=6.75; /* PB, PT: bottom and top of the body, from the middle of the tape */
+/* ---------- the player ---------- */
 function keyTex(kind){
  const cv=document.createElement('canvas'); cv.width=cv.height=128; const c=cv.getContext('2d'); c.fillStyle=kind==='play'?'#fff':'#141414';
  const tri=(x,dir)=>{ c.beginPath(); c.moveTo(x,40); c.lineTo(x,88); c.lineTo(x+dir*34,64); c.fill(); };
@@ -1521,96 +1542,178 @@ function setDisplay(i,state){
  let q=52; const t=p.short; do{ c.font=`500 ${q}px Inter, Helvetica, Arial, sans-serif`; q-=2; }while(c.measureText(t).width>664&&q>20); c.fillText(t,28,118);
  DISP.tex.needsUpdate=true;
 }
-function plateTex(){ /* top edge: the mark, and what it is */
- const cv=document.createElement('canvas'); cv.width=1440; cv.height=110; const c=cv.getContext('2d'); osx(c,8,30,200,'#fff'); c.fillStyle='rgba(255,255,255,.86)'; c.textBaseline='middle'; c.font=MONO(38); c.textAlign='right'; c.fillText('STEREO CASSETTE',1432,56);
- const t=new THREE.CanvasTexture(cv); t.encoding=THREE.sRGBEncoding; t.anisotropy=ANISO; return t;
+/* a softer studio than the black player needed: one big light from the front, so white has a shaded side */
+sun.intensity=1.75; sun.position.set(-11,24,20); rimL.intensity=.55; fillL.intensity=.28; rim.intensity=.5; Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:2,far:90}); sun.shadow.camera.updateProjectionMatrix(); scene.children.find(o=>o.isHemisphereLight).intensity=.5;
+/* ---------- the works: cassette well, door, keys, display. shared by every shell ----------
+   drawn flat: x right, y away from you, z up out of the deck. FACE is the surface of the deck */
+const FACE=1.72, SEATZ=.72, WY=1.45, DOOR=-1.85;
+const WIN=[[-4.25,-5.35],[4.25,-5.35],[-4.25,-2.2],[4.25,-2.2]], WINC=[0,-3.775]; /* the window, in the door's own space */
+const MT={
+ white:new THREE.MeshPhysicalMaterial({color:'#CFC8B9', roughness:.42, metalness:0, clearcoat:.9, clearcoatRoughness:.08, envMapIntensity:.42, side:THREE.DoubleSide}),
+ black:new THREE.MeshPhysicalMaterial({color:'#030303', roughness:.6, metalness:0, clearcoat:.3, clearcoatRoughness:.2, envMapIntensity:.13, side:THREE.DoubleSide}),
+ satin:new THREE.MeshStandardMaterial({color:'#0a0a0b', roughness:.8, envMapIntensity:.4, side:THREE.DoubleSide}),
+ chrome:new THREE.MeshStandardMaterial({color:'#e9ebee', metalness:1, roughness:.1, envMapIntensity:1.25}),
+ steel:new THREE.MeshStandardMaterial({color:'#7b7f85', metalness:.8, roughness:.38}),
+ orange:new THREE.MeshStandardMaterial({color:'#D23608', roughness:.62, envMapIntensity:.1, toneMapped:false}),
+ cream:new THREE.MeshPhysicalMaterial({color:'#CFC8B9', roughness:.45, clearcoat:.7, clearcoatRoughness:.12, envMapIntensity:.6}),
+ amber:new THREE.MeshPhysicalMaterial({color:'#D23404', roughness:.12, transparent:true, opacity:.72, clearcoat:.6, clearcoatRoughness:.08, envMapIntensity:.35, depthWrite:false, side:THREE.DoubleSide, toneMapped:false}),
+ smoke:new THREE.MeshPhysicalMaterial({color:'#0d0d0d', roughness:.04, transparent:true, opacity:.22, clearcoat:1, depthWrite:false, envMapIntensity:1.1})
+};
+const mk=(geo,mat,par,cast=true)=>{ const m=new THREE.Mesh(geo,mat); m.castShadow=cast; m.receiveShadow=true; par.add(m); return m; };
+const cvTex=(w,h,f)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; f(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=ANISO; return t; };
+const rrs=(x,y,w,h,r)=>{ const s=new THREE.Shape(); rr(s,x,y,w,h,r); return s; };
+const slab=(s,d,b=.05,cs=14)=>new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:cs});
+/* the tuning dial: eight stations, one for each tape */
+const DA=i=>(-.74+i/(N-1)*1.48)*Math.PI*.84; /* angle of station i, 0 is straight up */
+function dialTex(){ return cvTex(512,512,(c)=>{ c.fillStyle='#070504'; c.fillRect(0,0,512,512); c.translate(256,256);
+  ['#F6E9CF','#E3231A','#FF6A2B','#FFC24D'].forEach((k,i)=>{ c.strokeStyle=k; c.lineWidth=7; c.beginPath(); c.arc(0,0,92+i*17,0,TAU); c.stroke(); });
+  for(let i=0;i<=56;i++){ const a=DA(i/8), big=i%8===0; c.save(); c.rotate(a); c.strokeStyle=big?'#FFB15C':'rgba(255,130,60,.55)'; c.lineWidth=big?6:3; c.beginPath(); c.moveTo(0,-168); c.lineTo(0,big?-192:-181); c.stroke(); c.restore(); }
+  c.fillStyle='#FFC98E'; c.textAlign='center'; c.textBaseline='middle'; c.font=F(700,30); for(let i=0;i<8;i++){ const a=DA(i); c.fillText(i+1,Math.sin(a)*218,-Math.cos(a)*218); }
+ }); }
+function buildDeck(g,face,depth){
+ face.holes.push(rr(new THREE.Path(),-5.5,WY-3.62,11,7.24,.42));
+ mk(new THREE.ExtrudeGeometry(face,{depth,bevelEnabled:true,bevelThickness:.16,bevelSize:.16,bevelOffset:-.16,bevelSegments:4,curveSegments:72}).translate(0,0,FACE-depth-.16),MT.black,g);
+ const RG=new THREE.Group(); RG.position.y=WY; g.add(RG);
+ { const s=rrs(-5.52,-3.64,11.04,7.28,.4); s.holes.push(rr(new THREE.Path(),-5.42,-3.54,10.84,7.08,.34)); mk(slab(s,.05,.02),MT.chrome,RG,false).position.z=FACE-.03; }
+ const ls=rrs(-5.6,-3.72,11.2,7.44,.4); ls.holes.push(rr(new THREE.Path(),-5.42,-3.54,10.84,7.08,.3)); mk(slab(ls,2.95,0),MT.satin,RG,false).position.z=-1.45;
+ mk(new THREE.BoxGeometry(11,7.2,.1).translate(0,0,-1.45),MT.steel,RG);
+ const m=(geo,mat)=>mk(geo,mat,RG,false), cy=(r,h,x,y,z,s=32)=>new THREE.CylinderGeometry(r,r,h,s).rotateX(Math.PI/2).translate(x,y,z), bx=(w,h,d,x,y,z)=>new THREE.BoxGeometry(w,h,d).translate(x,y,z);
+ m(cy(2,.1,-3,.5,-1.33,64),MT.chrome); m(cy(.5,.16,-3,.5,-1.25),MT.steel); m(cy(.42,.62,3.3,-2.35,-.95),MT.satin); m(cy(.08,1.1,2.6,-2.4,-.85,12),MT.chrome); m(bx(1.1,.55,.7,0,-2.62,-.98),MT.chrome);
+ m(new THREE.BoxGeometry(4.2,.22,.12).rotateZ(-.42).translate(1.6,-.9,-1.32),MT.satin); m(cy(.55,.14,3.7,2.6,-1.32),M.hub); m(cy(.32,.14,4.5,1.6,-1.32),M.hub); m(bx(2.6,1.1,.08,3.5,.3,-1.37),MT.orange);
+ const spindles=[-2.13,2.13].map(x=>{ const s=new THREE.Group(); s.position.set(x,.5,0); RG.add(s); mk(cy(.17,2.2,0,0,-.3,20),M.hub,s,false); mk(cy(.45,.1,0,0,-1.35,28),M.hub,s,false); for(let k=0;k<3;k++) mk(new THREE.BoxGeometry(.06,.14,.6).translate(0,.24,.5).rotateZ(Math.PI/6+k*TAU/3),M.hub,s,false); return s; });
+ /* the door is hinged at the back, like a top loader */
+ const door=new THREE.Group(); door.position.set(0,3.5,FACE); RG.add(door);
+ const ds=rrs(-5.35,-6.95,10.7,6.9,.3); ds.holes.push(rr(new THREE.Path(),-4.25,-5.35,8.5,3.15,.55)); mk(slab(ds,.2,.05).translate(0,0,-.28),MT.white,door);
+ { const s=rrs(-4.34,-5.44,8.68,3.33,.6); s.holes.push(rr(new THREE.Path(),-4.25,-5.35,8.5,3.15,.55)); mk(slab(s,.05,.02).translate(0,0,-.03),MT.black,door,false); }
+ mk(new THREE.PlaneGeometry(8.7,3.3).translate(0,-3.775,-.2),MT.smoke,door,false).renderOrder=3;
+ mk(new THREE.PlaneGeometry(9.4,.62).translate(0,-6.18,.03),new THREE.MeshBasicMaterial({map:cvTex(1128,74,(c,w,h)=>{ c.fillStyle='#1a1917'; c.textBaseline='middle'; osx(c,0,17,128,'#1a1917'); c.font=MONO(30); c.textAlign='right'; c.fillText('STEREO CASSETTE',w,h/2+2); }),transparent:true,depthWrite:false}),door,false);
+ mk(new THREE.PlaneGeometry(9.4,.62).translate(0,-1.2,.03),new THREE.MeshBasicMaterial({map:cvTex(1128,74,(c,w,h)=>{ c.fillStyle='rgba(26,25,23,.75)'; c.textBaseline='middle'; c.font=MONO(30); c.fillText('SIDE A',0,h/2); c.textAlign='right'; c.fillText('C60  TYPE I',w,h/2); }),transparent:true,depthWrite:false}),door,false);
+ [-5.2,5.2].forEach(x=>mk(new THREE.BoxGeometry(.15,6.3,1.2).translate(x,-3.5,-.95),MT.steel,door,false));
+ /* five keys in one bank */
+ const keys={}, KW=2.02, KY=-4.05; mk(slab(rrs(-KW*2.5-.14,KY-1.02,KW*5+.28,2.04,.24),.06,.02),MT.satin,g,false).position.z=FACE-.02;
+ ['rew','play','stop','ff','eject'].forEach((k,i)=>{ const kg=new THREE.Group(); kg.position.set((i-2)*KW,KY,FACE); g.add(kg);
+  const s=rrs(-KW/2+.05,-.9,KW-.1,1.8,.2); mk(slab(s,.5,.09).translate(0,0,.06),k==='play'?MT.orange:MT.cream,kg);
+  const ic=new THREE.Mesh(new THREE.PlaneGeometry(1.45,1.45).translate(0,0,.68),new THREE.MeshBasicMaterial({map:keyTex(k==='eject'?'stop':k),transparent:true,toneMapped:false,depthWrite:false})); if(k==='stop'){ ic.material.map=cvTex(128,128,c=>{ c.fillStyle='#141414'; c.fillRect(44,44,40,40); }); } kg.add(ic); kg.userData.z=FACE; keys[k]=kg; });
+ const led=mk(new THREE.CylinderGeometry(.11,.11,.08,20).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:'#3a0b00',emissive:'#ff3a0a',emissiveIntensity:0,roughness:.3}),g,false); led.position.set(-5.9,KY+.62,FACE+.03);
+ const disp=(x,y,w)=>{ mk(slab(rrs(-w/2-.16,-w*.104-.16,w+.32,w*.208+.32,.2),.05,.02),MT.satin,g,false).position.set(x,y,FACE-.01); mk(new THREE.PlaneGeometry(w,w*150/720),new THREE.MeshBasicMaterial({map:DISP.tex,toneMapped:false}),g,false).position.set(x,y,FACE+.07); };
+ const dial=(x,y,r)=>{ mk(new THREE.TorusGeometry(r+.1,.17,14,72),MT.chrome,g,false).position.set(x,y,FACE+.04); const f=mk(new THREE.CircleGeometry(r,64),new THREE.MeshBasicMaterial({map:dialTex(),toneMapped:false}),g,false); f.position.set(x,y,FACE+.05);
+  const n=new THREE.Group(); n.position.set(x,y,FACE+.1); g.add(n); mk(new THREE.BoxGeometry(.07,r*.78,.05).translate(0,r*.39,.04),new THREE.MeshBasicMaterial({color:'#FFF6E6',toneMapped:false}),n,false); mk(new THREE.CylinderGeometry(r*.2,r*.24,.34,36).rotateX(Math.PI/2).translate(0,0,.14),MT.chrome,n,false); return {face:f,needle:n}; };
+ const knob=(x,y,r)=>{ mk(new THREE.PlaneGeometry(r*3.1,r*3.1),new THREE.MeshBasicMaterial({map:cvTex(256,256,c=>{ c.translate(128,128); for(let i=0;i<=20;i++){ c.save(); c.rotate((-.75+i/20*1.5)*Math.PI); c.fillStyle=i%5?'rgba(255,255,255,.5)':'#fff'; c.fillRect(-1.5,-120,3,i%5?10:18); c.restore(); } }),transparent:true,depthWrite:false}),g,false).position.set(x,y,FACE+.02);
+  const k=new THREE.Group(); k.position.set(x,y,FACE); k.rotation.z=-.7; g.add(k); mk(new THREE.CylinderGeometry(r*.94,r,.95,56).rotateX(Math.PI/2).translate(0,0,.47),MT.chrome,k); mk(new THREE.CylinderGeometry(r*.8,r*.8,.06,56).rotateX(Math.PI/2).translate(0,0,.96),MT.cream,k,false); mk(new THREE.BoxGeometry(.13,r*.62,.05).translate(0,r*.42,1),MT.orange,k,false); return k; };
+ return {g,door,keys,led,spindles,disp,dial,knob};
 }
-function doorTex(){
- const cv=document.createElement('canvas'); cv.width=1024; cv.height=108; const c=cv.getContext('2d'); c.textBaseline='middle';
- c.fillStyle='rgba(255,255,255,.7)'; c.fillRect(0,20,1024,3); c.fillStyle='#ffffff'; c.font=MONO(34); c.fillText('SIDE A',0,70); c.textAlign='right'; c.fillText('C60  TYPE I',1024,70);
- const t=new THREE.CanvasTexture(cv); t.encoding=THREE.sRGBEncoding; t.anisotropy=ANISO; return t;
-}
-function buildPlayer(){
- const g=new THREE.Group(); g.position.y=PY; g.visible=false; scene.add(g);
- const orange=new THREE.MeshPhysicalMaterial({color:'#1b1b1e', metalness:.88, roughness:.3, clearcoat:.65, clearcoatRoughness:.12, bumpMap:brushTex, bumpScale:.012, envMapIntensity:1.25});
- const glass=new THREE.MeshPhysicalMaterial({color:'#eef5fa', metalness:0, roughness:.03, transparent:true, opacity:.16, clearcoat:1, clearcoatRoughness:.02, envMapIntensity:2.4, depthWrite:false, side:THREE.DoubleSide});
- const black=new THREE.MeshPhysicalMaterial({color:'#ffffff', metalness:0, roughness:.02, transparent:true, opacity:.1, clearcoat:1, clearcoatRoughness:.02, envMapIntensity:2.2, depthWrite:false, side:THREE.DoubleSide});
- const frost=new THREE.MeshPhysicalMaterial({color:'#e6eaee', metalness:0, roughness:.6, transparent:true, opacity:.6, clearcoat:.5, depthWrite:false});
- const inner=new THREE.MeshStandardMaterial({color:'#6f7379', metalness:.7, roughness:.42});
- const rubber=new THREE.MeshStandardMaterial({color:'#121212', roughness:.85});
- const chrome=new THREE.MeshStandardMaterial({color:'#e4e6e9', metalness:1, roughness:.12});
- const te=new THREE.MeshStandardMaterial({color:'#B32600', roughness:.6, envMapIntensity:.35});
- const greyKey=new THREE.MeshStandardMaterial({color:'#dfe2e5', roughness:.42});
- const edge=new THREE.LineBasicMaterial({color:'#ffffff', transparent:true, opacity:.5});
- const edges=(geo,par=g)=>{ const l=new THREE.LineSegments(new THREE.EdgesGeometry(geo,28),edge); par.add(l); return l; };
- const smoke=new THREE.MeshPhysicalMaterial({color:'#0d0d0d', roughness:.04, transparent:true, opacity:.3, clearcoat:1, depthWrite:false, envMapIntensity:1.2});
- const keyGrey=new THREE.MeshStandardMaterial({color:'#cfd2d6', metalness:.9, roughness:.24});
- const add=(geo,mat,par=g,cast=true)=>{ const m=new THREE.Mesh(geo,mat); m.castShadow=cast; m.receiveShadow=true; par.add(m); return m; };
- /* RG holds the works, drawn landscape and stood on end with the tape */
- const RG=new THREE.Group(); RG.rotation.z=Math.PI/2; g.add(RG);
- const BW=9.3, bs=new THREE.Shape(); rr(bs,-BW/2,PB,BW,PT-PB,.85); bs.holes.push(rr(new THREE.Path(),-3.65,-5.55,7.3,11.1,.42));
- add(new THREE.ExtrudeGeometry(bs,{depth:3.2,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:4,curveSegments:16}).translate(0,0,-1.6),orange);
- const cap=new THREE.Shape(); rr(cap,-BW/2,PB,BW,PT-PB,.85); add(new THREE.ExtrudeGeometry(cap,{depth:.2,bevelEnabled:false,curveSegments:16}).translate(0,0,-1.7),orange);
- const ls=new THREE.Shape(); rr(ls,-5.42,-3.52,10.84,7.04,.36); ls.holes.push(rr(new THREE.Path(),-5.35,-3.45,10.7,6.9,.3));
- add(new THREE.ExtrudeGeometry(ls,{depth:2.75,bevelEnabled:false,curveSegments:12}).translate(0,0,-1.45),rubber,RG,false);
- add(new THREE.BoxGeometry(10.8,7,.1).translate(0,0,-1.45),inner,RG);
- const mech=(geo,mat)=>add(geo,mat,RG,false);
- mech(new THREE.CylinderGeometry(2.0,2.0,.1,64).rotateX(Math.PI/2).translate(-3.0,.5,-1.33),chrome);
- mech(new THREE.CylinderGeometry(.5,.5,.16,32).rotateX(Math.PI/2).translate(-3.0,.5,-1.25),inner);
- mech(new THREE.CylinderGeometry(.42,.42,.62,32).rotateX(Math.PI/2).translate(3.3,-2.35,-.95),rubber);
- mech(new THREE.CylinderGeometry(.08,.08,1.1,12).rotateX(Math.PI/2).translate(2.6,-2.4,-.85),chrome);
- mech(new THREE.BoxGeometry(1.1,.55,.7).translate(0,-2.62,-.98),chrome);
- mech(new THREE.BoxGeometry(4.2,.22,.12).rotateZ(-.42).translate(1.6,-.9,-1.32),rubber);
- mech(new THREE.CylinderGeometry(.55,.55,.14,24).rotateX(Math.PI/2).translate(3.7,2.6,-1.32),M.hub);
- mech(new THREE.CylinderGeometry(.32,.32,.14,20).rotateX(Math.PI/2).translate(4.5,1.6,-1.32),M.hub);
- mech(new THREE.BoxGeometry(2.6,1.1,.08).translate(3.5,.3,-1.37),te);
- [[2.7,.45,.5,.3],[3.5,.1,.3,.3],[4.3,.5,.45,.2],[3.1,.0,.2,.14],[4.2,.0,.28,.14]].forEach(([x,y,w,h])=>mech(new THREE.BoxGeometry(w,h,.12).translate(x,y,-1.3),rubber));
- const spindles=[];
- [-2.13,2.13].forEach(x=>{ const s=new THREE.Group(); s.position.set(x,.5,0); RG.add(s);
-  add(new THREE.CylinderGeometry(.17,.17,2.2,20).rotateX(Math.PI/2).translate(0,0,-.3),M.hub,s,false);
-  add(new THREE.CylinderGeometry(.45,.45,.1,28).rotateX(Math.PI/2).translate(0,0,-1.35),M.hub,s,false);
-  for(let k=0;k<3;k++) add(new THREE.BoxGeometry(.06,.14,.6).translate(0,.24,.5).rotateZ(Math.PI/6+k*TAU/3),M.hub,s,false);
-  spindles.push(s); });
- const door=new THREE.Group(); door.position.set(0,-3.5,1.72); RG.add(door);
- const ds=new THREE.Shape(); rr(ds,-5.35,.05,10.7,6.9,.32); ds.holes.push(rr(new THREE.Path(),-4.25,2.2,8.5,3.15,.55));
- const doorGeo=new THREE.ExtrudeGeometry(ds,{depth:.2,bevelEnabled:true,bevelThickness:.05,bevelSize:.05,bevelSegments:2,curveSegments:14}).translate(0,0,-.3);
- add(doorGeo,orange,door);
- add(new THREE.PlaneGeometry(8.7,3.3).translate(0,3.775,-.2),smoke,door,false).renderOrder=3;
- add(new THREE.PlaneGeometry(8.5,.9).translate(0,1.35,-.045),new THREE.MeshStandardMaterial({map:doorTex(),transparent:true,roughness:.5}),door,false);
- [-5.2,5.2].forEach(x=>add(new THREE.BoxGeometry(.15,6.4,1.25).translate(x,3.5,-.975),inner,door));
- add(new THREE.BoxGeometry(10.4,.12,1.25).translate(0,.3,-.975),inner,door);
- /* chin: one big orange play button, the display, three small keys */
- const keys={}, face=1.72, tag=(o,k)=>{ o.traverse(m=>m.userData.key=k); };
- const knob=(k,x,y,geo,mat,ic,sz,h)=>{ const kg=new THREE.Group(); kg.position.set(x,y,face); g.add(kg); add(geo.translate(0,0,h/2-.06),mat,kg); const top=new THREE.Mesh(new THREE.PlaneGeometry(sz,sz)  .translate(0,0,h+.04),new THREE.MeshBasicMaterial({map:keyTex(ic),transparent:true,toneMapped:false,depthWrite:false})); kg.add(top); kg.userData.z=face; keys[k]=kg; tag(kg,k); return kg; };
- add(new THREE.CylinderGeometry(1.24,1.24,.08,56).rotateX(Math.PI/2).translate(-3.02,-7.35,face),rubber,g,false);
- knob('play',-3.02,-7.35,new THREE.CylinderGeometry(1.04,1.1,.42,56).rotateX(Math.PI/2),te,'play',2.3,.42);
- [['rew',-.68],['ff',1.17],['stop',3.02]].forEach(([k,x])=>{ const sh=new THREE.Shape(); rr(sh,-.8,-.36,1.6,.72,.3); knob(k,x,-8.1,new THREE.ExtrudeGeometry(sh,{depth:.2,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:2,curveSegments:10}).translate(0,0,-.1),keyGrey,k,1.15,.3); });
- { const sh=new THREE.Shape(); rr(sh,-1.52,-7.36,5.38,1.2,.18); add(new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false,curveSegments:8}).translate(0,0,face-.02),rubber,g,false);
-  add(new THREE.PlaneGeometry(5.1,1.0625).translate(1.17,-6.76,face+.036),new THREE.MeshBasicMaterial({map:DISP.tex,toneMapped:false}),g,false); }
- const glowT=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'), q=x.createRadialGradient(32,32,0,32,32,32); q.addColorStop(0,'rgba(255,120,60,1)'); q.addColorStop(.25,'rgba(255,70,20,.45)'); q.addColorStop(1,'rgba(255,50,10,0)'); x.fillStyle=q; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
- const led=add(new THREE.CylinderGeometry(.09,.09,.06,20).rotateX(Math.PI/2).translate(4.05,-5.86,1.74),new THREE.MeshStandardMaterial({color:'#3a0b00',emissive:'#ff3a0a',emissiveIntensity:0,roughness:.3}),g,false);
- const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0})); glow.position.set(4.05,-5.86,1.8); glow.scale.setScalar(1.1); g.add(glow); led.onBeforeRender=()=>{ glow.material.opacity=Math.min(1,led.material.emissiveIntensity/4)*(.8+.2*Math.sin(HOLO.value*5)); };
- add(new THREE.PlaneGeometry(7.6,.58).translate(0,6.18,1.726),new THREE.MeshStandardMaterial({map:plateTex(),transparent:true,roughness:.5}),g,false);
- /* volume wheel, let into the right-hand edge */
- const wheel=add(new THREE.CylinderGeometry(.95,.95,.62,48).translate(4.05,3.2,.2),rubber);
- for(let k=0;k<30;k++){ const a=k/30*TAU; add(new THREE.BoxGeometry(.07,.62,.045).rotateY(-a).translate(4.05+Math.cos(a)*.955,3.2,.2+Math.sin(a)*.955),rubber,g,false); }
- return {g,door,keys,led,spindles,wheel,body:orange};
-}
+/* what shows through the screen: a hole in the 3D picture, with the animated background behind it. Padel is drawn into it directly */
+const HU={uT:{value:null},uC:{value:8},uN:{value:new THREE.Vector2(1,1)},uW:{value:0},uTop:{value:1e5},uHit:{value:new THREE.Vector3(0,0,-1)},uTm:{value:0},uOff:{value:new THREE.Vector2()},uScl:{value:1},uEl:{value:new THREE.Vector4(0,0,1,1)}};
+const PRINTGL=`uniform sampler2D uT; uniform float uC,uW,uTop,uTm,uScl; uniform vec2 uN,uOff; uniform vec3 uHit; uniform vec4 uEl;
+ vec4 printed(){ vec2 fc=(gl_FragCoord.xy-uOff)/uScl; if(fc.x<0.||fc.y<0.||fc.x>uN.x*uC||fc.y>uTop) return vec4(.027,.118,.062,smoothstep(0.,.5,uW)); vec2 q=fc/uC, id=floor(q), f=fract(q)-.5; vec4 s=texture2D(uT,(id+.5)/uN); float y=(id.y*uC)/uTop;
+  vec3 sky=vec3(.10,.42,.22)*(.10+.42*pow(1.-clamp((y-.28)/.72,0.,1.),1.6)+.05*sin(id.x*.21+uTm*.6)*sin(id.y*.17-uTm*.4)); vec3 col=mix(sky,s.rgb,s.a);
+  float L=max(col.r,max(col.g,col.b)); vec3 ink=col/max(L,.001);
+  if(uHit.z>0.){ float r=distance(id*uC,uHit.xy)/uTop, w=uHit.z*1.15; L+=.55*exp(-pow((r-w)/.05,2.))*exp(-uHit.z*2.4); }
+  L*=mix(.22,1.,smoothstep(.04,.30,y));
+  float r=clamp(pow(L,.62),.0,1.)*.56*smoothstep(0.,1.,uW), aa=.75/(uC*uScl); float d=length(f); float a=smoothstep(r+aa,r-aa,d);
+  ink=mix(ink,vec3(1.),.06); vec3 bg=vec3(.027,.118,.062); return vec4(mix(bg,ink,a),smoothstep(0.,.5,uW)); }`;
+const holeMat=new THREE.ShaderMaterial({uniforms:HU,blending:THREE.NoBlending,toneMapped:false,side:THREE.DoubleSide,vertexShader:'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',fragmentShader:PRINTGL+'\nvoid main(){ if(uW<.004){ gl_FragColor=vec4(0.); return; } vec4 p=printed(); gl_FragColor=vec4(p.rgb*p.a,p.a); }'});
+
+/* ---------- the capsule ----------
+   closed, a smooth white shell. the hood lifts off, turns over on its arm and is a round television; a rack of tapes stands where it was, on a base with a slot in its front */
+const FLOOR=-16.1;
+const HOUSE=(()=>{
+ const g=new THREE.Group(); scene.add(g); const V2=(x,y)=>new THREE.Vector2(x,y), V3=(x,y,z)=>new THREE.Vector3(x,y,z), YT=-11.1; /* top of the base */
+ /* ---- the base: a soft square, nearly flat across the front ---- */
+ const plan=(a,n=3.1)=>{ const c=Math.sin(a), s=Math.cos(a); return [Math.sign(c)*Math.pow(Math.abs(c),2/n),Math.sign(s)*Math.pow(Math.abs(s),2/n)]; };
+ const loft=(prof,n=120,k)=>{ const pos=[], ix=[], m=prof.length; for(let i=0;i<n;i++){ const [x,z]=plan(i/n*TAU,k); prof.forEach(([r,y])=>pos.push(x*r,y,z*r)); } for(let i=0;i<n;i++) for(let j=0;j<m-1;j++){ const a=i*m+j, b=((i+1)%n)*m+j; ix.push(a,b,a+1,a+1,b,b+1); } const q=new THREE.BufferGeometry(); q.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); q.setIndex(ix); q.computeVertexNormals(); return q; };
+ const bp=new THREE.SplineCurve([V2(12.9,-15.9),V2(13.9,-15.5),V2(14.2,-14.8),V2(13.75,-13),V2(13.2,-11.75),V2(12.7,-11.25),V2(12.1,YT)]).getPoints(36).map(p=>[p.x,p.y]).concat([[11.2,YT+.02],[8,YT+.02]]);
+ mk(loft(bp),MT.white,g); mk(loft([[12.4,-16.1],[13,-16.05],[13.1,-15.8],[12.7,-15.7]]),MT.chrome,g);
+ mk(new THREE.CylinderGeometry(11.9,12.05,.24,96),MT.black,g).position.y=YT+.05; const rim=mk(new THREE.TorusGeometry(11.9,.13,10,120).rotateX(Math.PI/2),MT.chrome,g,false); rim.position.y=YT+.17;
+ /* strips that lie on its front: a sheet bent to the face, from angle a0 to a1 */
+ const rAt=y=>{ for(let i=1;i<bp.length;i++) if(bp[i][1]>=y){ const a=bp[i-1], b=bp[i], k=(y-a[1])/(b[1]-a[1]); return a[0]+(b[0]-a[0])*k; } return 13; };
+ const angX=x=>{ let lo=-Math.PI/2, hi=Math.PI/2; for(let i=0;i<40;i++){ const m=(lo+hi)/2; plan(m)[0]*13.65<x?lo=m:hi=m; } return (lo+hi)/2; };
+ const strip=(x0,x1,y0,y1,off,mat)=>{ const n=48, h=5, pos=[], uv=[], ix=[]; for(let i=0;i<=n;i++){ const [px,pz]=plan(angX(x0+(x1-x0)*i/n)); for(let j=0;j<=h;j++){ const y=y0+(y1-y0)*j/h, r=rAt(y)+off; pos.push(px*r,y,pz*r); uv.push(i/n,j/h); if(i&&j){ const a=(i-1)*(h+1)+j-1, b=a+h+1; ix.push(a,b,a+1,a+1,b,b+1); } } }
+  const q=new THREE.BufferGeometry(); q.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); q.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); q.setIndex(ix); q.computeVertexNormals(); return mk(q,mat,g,false); };
+ /* one long smoked window with the display, the slot and the stations printed behind it */
+ const PW=21.2, P0=-14.75, P1=-12.0, face=(()=>{ const cv=document.createElement('canvas'); cv.width=2240; cv.height=275; const t=new THREE.CanvasTexture(cv); t.encoding=THREE.sRGBEncoding; t.anisotropy=ANISO; return {cv,t}; })();
+ const show=(i,on)=>{ const c=face.cv.getContext('2d'), p=PROJECTS[i]; c.clearRect(0,0,2240,275); c.fillStyle='#060505'; c.beginPath(); c.roundRect(0,0,2240,275,64); c.fill(); c.textBaseline='alphabetic'; c.textAlign='left';
+  c.fillStyle='#FF7A3D'; c.font=MONO(38); c.fillText(pad(i+1)+' / '+pad(N),64,100); c.textAlign='right'; c.fillText(on?'PLAY':'STOP',486,100); c.textAlign='left'; let q=62; do{ c.font=`500 ${q}px Inter, Helvetica, Arial, sans-serif`; q-=2; }while(c.measureText(p.short).width>424&&q>24); c.fillText(p.short,64,198);
+  for(let k=0;k<8;k++){ const x=1794+k*52, hot=k===i; c.fillStyle=hot?'#FF5A1F':'rgba(246,233,207,.55)'; c.fillRect(x-(hot?5:2),hot?62:84,hot?10:4,hot?72:50); c.fillStyle=hot?'#FFC98E':'rgba(246,233,207,.7)'; c.font=MONO(36); c.textAlign='center'; c.fillText(k+1,x,198); } face.t.needsUpdate=true; };
+ strip(-PW/2,PW/2,P0,P1,.07,new THREE.MeshBasicMaterial({map:face.t,transparent:true,toneMapped:false})).renderOrder=1;
+ /* the slot */
+ const SY=(P0+P1)/2, sz=(()=>{ const [,z]=plan(0); return z*rAt(SY); })();
+ { const o=rrs(-5.75,-1.02,11.5,2.04,.34); o.holes.push(rr(new THREE.Path(),-5.45,-.74,10.9,1.48,.2)); const f=mk(slab(o,.2,.06),MT.chrome,g,false); f.position.set(0,SY,sz-.06); f.rotation.x=-.2; const b=mk(new THREE.PlaneGeometry(11,1.6),new THREE.MeshBasicMaterial({color:'#010101'}),g,false); b.position.set(0,SY,sz+.1); b.rotation.x=-.2; b.renderOrder=2; }
+ const flap=mk(new THREE.BoxGeometry(10.7,1.3,.08).translate(0,-.65,0),MT.black,g,false); flap.position.set(0,SY+.7,sz+.06); flap.rotation.x=-.2;
+ const led=mk(new THREE.SphereGeometry(.13,16,12),new THREE.MeshStandardMaterial({color:'#3a0b00',emissive:'#ff3a0a',emissiveIntensity:0,roughness:.3}),g,false); led.visible=false;
+
+ /* ---- the rack: eight sides, one cover on each ---- */
+ const rack=new THREE.Group(); g.add(rack); const AP=8.55, RC=AP/Math.cos(Math.PI/8), oct=(r,h,y,mat,c)=>{ const m=mk(new THREE.CylinderGeometry(r,r,h,8,1).rotateY(Math.PI/8),mat,rack,c); m.position.y=y; m.material.flatShading=false; return m; };
+ oct(RC,11.2,YT+5.9,MT.satin); oct(RC+1.55,.34,YT+.32,MT.black,false); oct(RC+.5,.4,YT+11.7,MT.white); oct(RC-.6,.5,YT+12.05,MT.black,false);
+ { const m=mk(new THREE.CylinderGeometry(1.5,1.7,.9,40),MT.chrome,rack,false); m.position.y=YT+12.6; }
+ for(let i=0;i<8;i++){ const a=i*Math.PI/4, q=new THREE.Group(); q.rotation.y=a; rack.add(q); const l=mk(slab(rrs(-3.62,0,7.24,1.75,.3),.12,.03),MT.amber,q,false); l.position.set(0,YT+.5,AP+1.9); l.renderOrder=6; [-1,1].forEach(s=>mk(new THREE.BoxGeometry(.12,1.75,1.8),MT.amber,q,false).position.set(s*3.58,YT+1.4,AP+1.05)); }
+
+ /* ---- the hood, and the screen that slides up to its mouth ---- */
+ const hood=new THREE.Group(); hood.rotation.order='YXZ'; g.add(hood); const HR=11.75;
+ const hp=new THREE.SplineCurve([V2(HR-.35,0),V2(HR,.9),V2(HR+.05,4.5),V2(11.45,9),V2(10.2,13.4),V2(7.9,17.3),V2(4.9,20),V2(2.3,21.1),V2(.01,21.4)]).getPoints(70);
+ mk(new THREE.LatheGeometry(hp,120),MT.white,hood); mk(new THREE.LatheGeometry(hp.map(p=>V2(Math.max(.01,p.x-.5),p.y-.1)),72),MT.satin,hood,false);
+ const hAt=y=>{ for(let i=1;i<hp.length;i++) if(hp[i].y>=y){ const a=hp[i-1], b=hp[i]; return a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y); } return 1; };
+ for(let i=0;i<9;i++){ const y=11.2+i*.74, r=hAt(y); mk(new THREE.TorusGeometry(r-.02,.13,8,110).rotateX(Math.PI/2),MT.satin,hood,false).position.y=y; } /* speaker grooves */
+ mk(new THREE.TorusGeometry(HR-.1,.44,16,130).rotateX(Math.PI/2),MT.white,hood).position.y=.1; mk(new THREE.TorusGeometry(HR+.09,.1,8,130).rotateX(Math.PI/2),MT.orange,hood,false).position.y=2.6;
+ const scr=new THREE.Group(); scr.rotation.x=Math.PI/2; hood.add(scr); const SR0=9.7; /* its own x right, y up, z out of the mouth */
+ { const n=128, pos=[], ix=[], R=[[HR-.7,-.05],[SR0+.5,-.7],[SR0,-1.15]]; for(let i=0;i<=n;i++){ const a=i/n*TAU; R.forEach(([r,z])=>pos.push(Math.cos(a)*r,Math.sin(a)*r,z)); if(i){ const b=(i-1)*3; [0,1].forEach(k=>ix.push(b+k,b+k+3,b+k+1,b+k+1,b+k+3,b+k+4)); } } const q=new THREE.BufferGeometry(); q.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); q.setIndex(ix); q.computeVertexNormals(); mk(q,MT.black,scr,false); }
+ mk(new THREE.TorusGeometry(HR-.72,.11,10,130),MT.chrome,scr,false);
+ const disc=(z,mat)=>{ const m=mk(new THREE.CircleGeometry(SR0+.05,96),mat,scr,false); m.position.z=z; m.receiveShadow=false; return m; };
+ const hole=disc(-1.15,holeMat), blank=disc(-1.1,new THREE.MeshBasicMaterial({color:'#050505',transparent:true,toneMapped:false,depthWrite:false})); blank.renderOrder=1;
+ const glass=disc(-1.02,new THREE.MeshBasicMaterial({map:cvTex(768,768,(c,w)=>{ let q=c.createRadialGradient(w/2,w/2,w*.3,w/2,w/2,w*.52); q.addColorStop(0,'rgba(0,0,0,0)'); q.addColorStop(1,'rgba(0,0,0,.5)'); c.fillStyle=q; c.fillRect(0,0,w,w);
+  c.save(); c.beginPath(); c.arc(w/2,w/2,w*.455,0,TAU); c.arc(w*.535,w*.575,w*.50,0,TAU,true); c.clip('evenodd'); c.beginPath(); c.arc(w/2,w/2,w*.455,0,TAU); c.clip(); q=c.createLinearGradient(w*.08,w*.4,w*.7,w*.05); q.addColorStop(0,'rgba(255,255,255,0)'); q.addColorStop(.45,'rgba(255,255,255,.36)'); q.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=q; c.fillRect(0,0,w*.8,w*.6); c.restore(); }),transparent:true,toneMapped:false,depthWrite:false})); glass.renderOrder=2;
+ const glow=new THREE.PointLight('#ffffff',0,44,1.3); glow.position.set(0,-6,7); scr.add(glow);
+ /* the arm */
+ const arm=mk(new THREE.CylinderGeometry(.62,.62,1,28),MT.chrome,g), knee=mk(new THREE.SphereGeometry(1.05,28,20),MT.black,g), foot=mk(new THREE.CylinderGeometry(1.2,1.4,.7,36),MT.black,g); foot.position.set(0,YT+.3,-11.2); const J=V3(0,1.6,-HR-.05), jw=V3(), up=V3(0,1,0), dv=V3();
+ const PL={g:new THREE.Group(),door:null,keys:{},led,spindles:[],needle:new THREE.Object3D()}; g.add(PL.g);
+ const sm=(k,a,b)=>{ const x=Math.min(1,Math.max(0,(k-a)/(b-a))); return x*x*(3-2*x); };
+ const PI4=Math.PI/4, wrap=a=>a-TAU*Math.round(a/TAU);
+ const O={g,PL,lid:scr,hole,blank,glow,SC:[[0,0],[SR0,0],[-SR0,0],[0,SR0],[0,-SR0]],SCZ:-1.15,rack,flap,slotAt:V3(0,SY,sz),show,turn:0,wrap:true,brush:4.6,
+  /* up off the rack, over in the air, and the screen comes forward */
+  open(k){ const o=sm(k,0,.55), t=sm(k,.36,.92), tilt=t*Math.PI/2, look=t*(1-VW.k*.0);
+   hood.position.set(0,YT+.35+o*25.9-sm(k,.6,1)*1.15,-3.4*t); hood.rotation.set(-tilt+look*(.05+PTR.y*.05),(1-t)*-2.6*sm(k,.12,.5)+look*(-.2+PTR.x*.2)*SW.k,0); const inn=1-sm(k,.62,1); scr.position.set(0,12.9*inn,0); scr.scale.setScalar(1-.24*sm(inn,0,.7));
+   hood.updateMatrixWorld(true); hood.localToWorld(jw.copy(J)); g.worldToLocal(jw); dv.copy(jw).sub(foot.position); const L=dv.length(); arm.position.copy(foot.position).addScaledVector(dv,.5); arm.scale.y=L; arm.quaternion.setFromUnitVectors(up,dv.normalize()); knee.position.copy(jw); rack.rotation.y=-O.turn*PI4; },
+  slot(i,r,o){ const a=wrap((i-O.turn)*PI4), R=AP+.95+1.7*r+3.2*o; return {x:Math.sin(a)*R, y:YT+6.05+.5*r+2.2*o, z:Math.cos(a)*R, ry:a, rx:-.07*r-.12*o, rz:0, yaw:0}; },
+  under(o,d){ const t=(10.4-o.z)/d.z, x=o.x+d.x*t; return {f:x/12.6, y:o.y+d.y*t, x}; },
+  side(u){ return !u||Math.abs(u.x)<4.3?0:Math.sign(u.x); },
+  zone:[YT-.6,2.2], mini:{w:24.6,ar:.8,lo:420}, MS:{carta:.95,motion:.78,podcast:.6,summit:.8,'360':.9},
+  focus(){ return {c:V3(0,YT-1.2,9), n:V3(0,.52,.85).normalize(), h:[32,24], w:[16.5,32]}; },
+  elev:.3, look:[0,4.6,0], span:[23.2,26.2], lidW:12.6, wide:29.5
+ };
+ show(0); FREADY.then(()=>show(cur)); return O;
+})();
+const PL=HOUSE.PL;
 
 const H = PROJECTS.map(buildTape);
-const PL = buildPlayer();
+H.forEach(h=>{ h.root.rotation.order='YXZ'; Object.assign(h,{r:0,rv:0,o:0,q:0,free:false}); });
+/* standing in the tray a tape is mostly spine, so the works inside it are swapped for a plain block until it comes up. one hidden block casts its shadow */
+const castM=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+H.forEach(h=>{ h.root.traverse(o=>{ o.castShadow=false; }); const c=new THREE.Mesh(new THREE.BoxGeometry(9.7,6,.95),castM); c.castShadow=true; h.stand.add(c); h.case.clr=c;
+ const m=h.model.children[0].material; h.plain=new THREE.Mesh(new THREE.BoxGeometry(10,6.3,1.15),new THREE.MeshStandardMaterial({color:m.color?m.color.clone():'#ddd',roughness:.6})); h.stand.add(h.plain); });
+renderer.shadowMap.autoUpdate=false; let shN=0;
+const full=(h,on)=>{ if(h.model.visible!==on){ h.model.visible=on; h.plain.visible=!on; } };
 
 /* ---------- cameras ---------- */
 const cam={pos:new THREE.Vector3(), tgt:new THREE.Vector3()};
-const CAM={}, bandH=()=>$('#band').offsetHeight; /* black top; the stage is what is left below it */
+const CAM={}, bandH=()=>0; /* no band here: the room runs edge to edge */
+/* the size the backgrounds are drawn at. on the pod's screen they are drawn small and wide, so they read; when one fills the room it is drawn for the window it is in */
+const VP={w:innerWidth,h:innerHeight,mini:true};
+function vsize(mini){ VP.mini=mini; const f=Math.tan(15*Math.PI/180)*2; if(mini){ const px=CAM.land?innerHeight/(CAM.land.d*f):innerHeight/50; const m=HOUSE.mini; VP.w=Math.round(THREE.MathUtils.clamp(m.w*px/.56,m.lo,1500)); VP.h=Math.round(VP.w*m.ar); } else { VP.w=innerWidth; VP.h=innerHeight; }
+ bgEl.style.width=VP.w+'px'; bgEl.style.height=VP.h+'px'; courtCam(); }
+const bgEl=$('.bg'), p3cam=new THREE.PerspectiveCamera(30,1,.5,300);
+function courtCam(){ const f=Math.tan(Math.PI/12)*2, a=VP.w/VP.h, tall=a<.8, dl=tall?Math.max(11.8/.57/f,10.3/(f*a)):10/.56/f, ly=tall?-.55:.25; CAM.old={d:dl}; p3cam.aspect=a; p3cam.position.set(0,ly+3.15,dl); p3cam.lookAt(0,ly,0); p3cam.updateProjectionMatrix(); p3cam.updateMatrixWorld(true); } /* the Padel court keeps its own camera */
 function computeCams(){
- const f=Math.tan(camera.fov*Math.PI/360)*2, fit=(h,w)=>Math.max(h/f, w/(f*camera.aspect));
- const tall=camera.aspect<.8, bh=bandH(), st=(innerHeight-bh)/innerHeight; document.documentElement.style.setProperty('--band',bh+'px');
- const low=!tall&&innerHeight<=480, dl=tall?fit(11.8/(innerHeight<620?.5:.57)/st,10.3):fit(10/(low?.5:.56)/st,0), up=f*dl*bh/innerHeight/2; /* look higher, so the tapes sit in the middle of the stage */
- const tiny=tall&&innerHeight<620, ly=(tall?(tiny?-1.35:-.55):low?-2.1:.25)+up; CAM.land={pos:new THREE.Vector3(0,ly+3.15,dl), tgt:new THREE.Vector3(0,ly,0), d:dl};
- const ph=PT-PB, mid=PY+(PT+PB)/2, dp=fit(ph*(tall?1.24:1.36),9.6*1.2), ty=mid+(tall?ph*.03:-ph*.045); CAM.player={pos:new THREE.Vector3(0,ty+dp*.05,dp), tgt:new THREE.Vector3(0,ty,0)};
- CAM.closeZ=Math.max(4, dl-10/(.78*f));
-
+ const f=Math.tan(camera.fov*Math.PI/360)*2, fit=(h,w)=>Math.max(h/f, w/(f*camera.aspect)), tall=camera.aspect<.8, low=!tall&&innerHeight<=480;
+ const e=HOUSE.elev, dir=new THREE.Vector3(0,Math.sin(e),Math.cos(e)), up=new THREE.Vector3(0,Math.cos(e),-Math.sin(e)), W=innerWidth, Hh=innerHeight;
+ /* the space the type leaves: under the headline and over the caption when upright, the full height when wide. y0, y1 in pixels, u is units to a pixel */
+ const [uT,uB]=HOUSE.span, rg=document.createRange(), pr=(rg.selectNodeContents($('#band p')),rg.getBoundingClientRect()), h2=parseFloat(getComputedStyle($('#nowT')).fontSize)||28; let y0,y1,u;
+ if(tall){ y0=pr.bottom+10; y1=Hh-26-20-h2*2.1-(W<640?52:30)+(W<640?(Hh<620?0:9):-6); u=Math.max((uT+uB)/(y1-y0),HOUSE.wide/W); }
+ else { y0=Hh<=480?8:18; y1=Hh-(Hh<=480?6:Math.round(Hh*.045)); u=(uT+uB)/(y1-y0); const nl=$('.tnav').getBoundingClientRect().left; if(W/2+HOUSE.lidW/u>nl-2){ y0=Math.max(y0,Hh<=480?52:72); u=(uT+uB)/(y1-y0); } u=Math.max(u,(HOUSE.lidW*2+2)/(W-2*Math.min(pr.right+10,W*.36))); }
+ const d=Hh*u/f, L=new THREE.Vector3(...HOUSE.look).addScaledVector(up,((y0+y1)/2-Hh/2)*u+(uT-uB)/2);
+ CAM.land={pos:L.clone().addScaledVector(dir,d), tgt:L, d};
+ { const F=HOUSE.focus(), dp=fit(F.h[tall?0:1],F.w[tall?0:1]); CAM.player={pos:F.c.clone().addScaledVector(F.n.clone().lerp(dir,.3).normalize(),dp), tgt:F.c}; }
+ /* where a tape is held up to be looked at */
+ const dh=Math.max(10.9/(f*(tall?.42:.6)), 7/(f*camera.aspect*.62)); CAM.hold={pos:CAM.land.pos.clone().addScaledVector(dir,-dh).addScaledVector(up,tall?dh*f*.05:.1), rx:-e};
 }
 function resize(){
  renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); computeCams();
@@ -1618,49 +1721,58 @@ function resize(){
  if(state==='project'){ cam.pos.copy(CAM.player.pos); cam.tgt.copy(CAM.player.tgt); }
 }
 
-/* ---------- carousel ---------- */
-const S=9.2, TOTAL=N*S, AUTO=RM?0:-.42; /* about 22 s a tape, so the scene behind has time to play */
-let state='intro', sel=-1, offset=0, vel=0, sv=0, autoF=0, lastInteract=-1e9, snapTarget=null, drag=null, reelsOn=false, paused=false;
-const env={dark:0, selK:0};
-const envRGB=PROJECTS.map(p=>hexRGB(p.env)), gradRGB=PROJECTS.map(p=>(p.grad||[p.env,p.env,p.env]).map(hexRGB)), lastCss={};
-const wrapX = i => ((i*S - offset) % TOTAL + TOTAL*1.5) % TOTAL - TOTAL/2;
-const centerIdx = () => ((Math.round(offset/S)%N)+N)%N;
-const PART={carta:2.6,'360':4.2,podcast:2.2}, PIDX=Object.fromEntries(PROJECTS.map((p,i)=>[p.id,i]));
+/* ---------- the tray ---------- */
+let state='intro', sel=-1, cur=0, fx=0, lastInteract=0, reelsOn=false, paused=false;
+const VW={k:0}, SW={k:0}, LID={k:0}, ON={k:0}, PT={in:false,f:0}; /* VW: the picture on the screen 0, or filling the room 1. SW: camera sway. LID, ON: lid open, screen lit */
+const envRGB=PROJECTS.map(p=>hexRGB(p.room)), lastCss={}, roomRGB=envRGB[0].slice();
+let bA=0, bB=0, bK=1;
+const centerIdx=()=>cur;
 let shownIdx=-1;
 function updateNow(force){
- const i=centerIdx(); if(i===shownIdx && !force) return; shownIdx=i; const p=PROJECTS[i], el=$('#now');
+ const i=cur; if(i===shownIdx && !force) return; shownIdx=i; const p=PROJECTS[i], el=$('#now');
  el.classList.add('swap'); clearTimeout(updateNow.t);
- updateNow.t=setTimeout(()=>{ $('#nowN').textContent=pad(i+1)+' / '+pad(N); $('#nowT').textContent=p.title; $('#nowC').textContent=p.category.replace(/ (\S+)$/,'\u00a0$1'); el.classList.remove('swap'); },180);
+ updateNow.t=setTimeout(()=>{ $('#nowN').textContent=pad(i+1)+' / '+pad(N); $('#nowT').textContent=p.title; $('#nowC').textContent=p.category.replace(/ (\S+)$/,'\u00a0$1'); el.classList.remove('swap'); },110);
+}
+function setCur(i,quietly){
+ i=THREE.MathUtils.clamp(i,0,N-1); if(i===cur) return; if(bK<1&&bK<.5) bA=bA; else bA=bB; bB=i; bK=0; cur=i; updateNow(); setDisplay(i,'stop'); if(HOUSE.show) HOUSE.show(i); PL.kick=1;
+ if(!quietly){ sfx.rib(i); if(PT.touch&&navigator.vibrate) try{ navigator.vibrate(6); }catch(e){} }
+}
+sfx.rib=i=>{ nz({dur:.022,f:2300+i*170,q:3,g:.2}); tone({f:540+i*46,f2:420+i*40,dur:.035,g:.05,type:'triangle'}); };
+/* stand tape h in its place in the tray */
+function place(h,t){
+ const s=HOUSE.slot(h.i,h.r,h.o,h.q), k=RM?0:h.r;
+ h.root.position.set(s.x,s.y+Math.sin(t*1.5+h.bobP)*.09*k,s.z); h.root.rotation.set(s.rx-PTR.y*.05*k,s.ry,s.rz); h.spin.rotation.y=s.yaw+PTR.x*.10*k; h.stand.rotation.set(0,0,Math.PI/2); h.root.scale.setScalar(1);
 }
 function updateCarousel(dt,t,now){
- if(state==='carousel'){
-  if(drag){ autoF=0; }
-  else if(Math.abs(vel)>.8){ offset+=vel*dt; vel*=Math.exp(-3.2*dt); lastInteract=now; }
-  else if(now-lastInteract<1000 || snapTarget!==null && Math.abs(snapTarget-offset)>.02){
-   vel=0; autoF=0; const tg=snapTarget!==null?snapTarget:Math.round(offset/S)*S; offset+=(tg-offset)*(1-Math.exp(-7*dt));
-   if(snapTarget!==null && Math.abs(snapTarget-offset)<.02) { snapTarget=null; lastInteract=now; }
-  } else if(camera.aspect<.8){ autoF=0; offset+=(Math.round(offset/S)*S-offset)*(1-Math.exp(-7*dt)); } /* one tape at a time on a phone: it stays in the middle */
-  else { autoF=Math.min(1,autoF+dt*.9); offset-=AUTO*autoF*dt; }
-  const target = drag ? drag.v : (Math.abs(vel)>.01 ? vel : -AUTO*autoF);
-  sv += (target-sv)*(1-Math.exp(-6*dt));
-  updateNow();
- } else sv*=Math.exp(-4*dt);
- /* on wide screens the neighbours step aside for the scenes that need the room */
- let part=0; if(camera.aspect>=.8) for(const id in PART){ const k=Math.max(0,1-Math.abs(wrapX(PIDX[id]))/S); part+=PART[id]*k*k*(3-2*k); }
+ const live=state==='carousel'&&LID.k>.7;
+ if(live&&!PT.in&&!RM&&!paused&&now-lastInteract>6500){ lastInteract=now-1300; setCur((cur+1)%N,true); } /* left alone, it leafs through by itself */
+ if(HOUSE.brush&&PT.in&&now-bT>240) PT.f=cur;
+ const to=PT.in&&live?cur+THREE.MathUtils.clamp(PT.f-cur,-.6,.6)*(HOUSE.brush?.9:.55):cur, want=HOUSE.wrap?to+N*Math.round((fx-to)/N):to; fx+=(want-fx)*(1-Math.exp(-(HOUSE.wrap?9:14)*dt)); HOUSE.turn=fx+SPIN.k;
  H.forEach((h,i)=>{
-  if(i===sel) return;
-  const x0=wrapX(i), x=x0+Math.sign(x0)*Math.min(1,Math.abs(x0)/S)*part, c=Math.max(0,1-Math.abs(x)/S), cs=c*c*(3-2*c);
-  h.bobAmp=Math.min(1,h.bobAmp+dt*.7);
-  const push=(x>=0?1:-1)*h.away*36, k=RM?.15:1;
-  h.root.position.set(x+push, .25+Math.sin(t*h.bobF+h.bobP)*.24*h.bobAmp*k, -x*x*.011+cs*1.5);
-  if(h.case) h.spinA=Math.round(h.spinA/TAU)*TAU+Math.sin(t*.45+h.bobP)*.55*k; else h.spinA+=h.spinV*dt*k;
-  h.root.rotation.set(-PTR.y*.28*cs,0,THREE.MathUtils.clamp(-sv*.03,-.32,.32));
-  h.spin.rotation.y=h.spinA+THREE.MathUtils.clamp(sv*.05,-.9,.9)+PTR.x*.45*cs;
-  h.stand.rotation.x=Math.sin(t*.7+h.bobP)*.06*h.bobAmp*k;
-  const sc=.88+.2*cs+h.hov*.04; h.root.scale.setScalar(sc);
-  h.root.visible=h.away<.99;
+  full(h,h.free||h.r>.03||h.o>.02); if(h.free) return; const d=HOUSE.wrap?i-fx-N*Math.round((i-fx)/N):i-fx, up=live||state==='about'?Math.exp(-d*d/.42):WAVE.k?Math.exp(-Math.pow(i-WAVE.f,2)/.9)*.55:0;
+  const n=RM?1:2, st=dt/n; for(let q=0;q<n;q++){ h.rv+=((up-h.r)*190-h.rv*17)*st; h.r+=h.rv*st; } if(RM){ h.r=up; h.rv=0; }
+  h.o+=(0-h.o)*(1-Math.exp(-5.5*dt)); const lean=live&&!HOUSE.wrap&&Math.abs(d)>.3?-Math.sign(d)*.085*Math.exp(-Math.pow(Math.abs(d)-1,2)/.8):0; h.q+=(lean-h.q)*(1-Math.exp(-11*dt));
+  place(h,t); h.root.visible=true;
  });
+ /* shadows are redrawn only while something moves */
+ { shN++; const mv=state!=='carousel'||LID.k<.999||H.some(h=>Math.abs(h.rv)>.03||h.o>.01); if(shN<4||(mv?(!LITE||shN%2===0):shN%40===0)) renderer.shadowMap.needsUpdate=true; }
+ /* the dial turns to the tape's number */
+ PL.na=PL.na??DA(cur); PL.na+=(DA(cur)-PL.na)*(1-Math.exp(-9*dt)); PL.needle.rotation.z=-PL.na;
 }
+const WAVE={k:0,f:-2}, SPIN={k:0};
+/* the lit screen: find it on the page, and fit the animated backgrounds to it. as VW goes to 1 they leave the screen and fill the room */
+const sv3=new THREE.Vector3(), SR={x:0,y:0,rx:1,ry:1};
+function placeScreen(){
+ const W=innerWidth, Hh=innerHeight, P=HOUSE.SC.map(([x,y])=>{ sv3.set(x,y,HOUSE.SCZ); HOUSE.lid.localToWorld(sv3).project(camera); return [(sv3.x+1)/2*W,(1-sv3.y)/2*Hh]; });
+ const x=(P[1][0]+P[2][0])/2, y=(P[3][1]+P[4][1])/2, rx=Math.max(1,Math.abs(P[1][0]-P[2][0])/2), ry=Math.max(1,Math.abs(P[3][1]-P[4][1])/2); Object.assign(SR,{x,y,rx,ry});
+ const k=VW.k, mini=k<.004; if(mini!==VP.mini){ vsize(mini); dispatchEvent(new Event('vp')); PL.kick=Math.max(PL.kick||0,mini?.6:2); } /* the picture is redrawn for its new size behind a blink of the screen */
+ const w=VP.w, h=VP.h, ks=Math.min(1,k/.62), q=ks*ks*(3-2*ks), s0=Math.max(2*rx/w,2*ry/h)*1.03, S=s0+(1-s0)*q, X=(x-w*s0/2)*(1-q), Y=(y-h*s0/2)*(1-q);
+ const u=k*k*(1.6-.6*k), g=u*Math.hypot(W,Hh)*1.05, ex=rx+2+g, ey=ry+2+g;
+ if(k>.999){ bgEl.style.transform='none'; bgEl.style.clipPath='none'; }
+ else { bgEl.style.transform=`translate(${X.toFixed(2)}px,${Y.toFixed(2)}px) scale(${S.toFixed(5)})`; bgEl.style.clipPath=`ellipse(${(ex/S).toFixed(1)}px ${(ey/S).toFixed(1)}px at ${((x-X)/S).toFixed(1)}px ${((y-Y)/S).toFixed(1)}px)`; }
+ const pr=renderer.getPixelRatio(); HU.uScl.value=k>.999?1:S; HU.uOff.value.set(k>.999?0:X*pr,k>.999?0:(Hh-Y-h*S)*pr); HU.uEl.value.set(x*pr,(Hh-y)*pr,k>.999?1e6:ex*pr,k>.999?1e6:ey*pr);
+}
+addEventListener('resize',()=>{ computeCams(); vsize(VP.mini); });
 
 /* ---------- addresses: every tape has its own link (#carta), and Back goes back a step instead of leaving ---------- */
 let quiet=false, foT=0;
@@ -1668,7 +1780,7 @@ function go(h){ if(!quiet && location.hash.slice(1)!==h) history.pushState(null,
 const want=()=>{ const h=location.hash.slice(1); if(h==='about') return h; const i=PROJECTS.findIndex(p=>p.id===h); return i<0?'':i; };
 function follow(){
  clearTimeout(foT); const w=want(); if(tkEl) ticketClose(); if(lbSrc) lbClose(); quiet=true;
- if(state==='carousel'){ if(w==='about') about(true); else if(w!==''){ offset=w*S; select(w); } }
+ if(state==='carousel'){ if(w==='about') about(true); else if(w!=='') select(w); }
  else if(state==='about'){ if(w!=='about'){ about(false); if(w!=='') foT=setTimeout(follow,60); } }
  else if(state==='project'&&!busy){ if(w===''||w==='about'){ eject(); if(w) foT=setTimeout(follow,400); } else if(w!==sel) goTrack(w,w>sel?1:-1); }
  else foT=setTimeout(follow,200); /* mid-move: ask again when it settles */
@@ -1679,7 +1791,7 @@ addEventListener('popstate',follow);
 /* ---------- about ---------- */
 let aboutT=0;
 function about(on){
- if(on ? state!=='carousel' : state!=='about') return; go(on?'about':''); clearTimeout(aboutT); state=on?'about':'carousel'; if(!on){ paused=false; lastInteract=performance.now(); } drag=null; vel=0;
+ if(on ? state!=='carousel' : state!=='about') return; go(on?'about':''); clearTimeout(aboutT); state=on?'about':'carousel'; if(!on){ paused=false; lastInteract=performance.now(); } PT.in=false;
  document.body.classList.toggle('about',on); const el=$('#about'), b=$('#navA'); b.textContent=on?'Work':'About'; b.setAttribute('aria-expanded',on); el.setAttribute('aria-hidden',!on); sfx.click();
  if(on){ el.scrollTop=0; el.focus({preventScroll:true}); aboutT=setTimeout(()=>{ if(state==='about') paused=true; },700); } else canvas.focus({preventScroll:true});
 }
@@ -1925,115 +2037,105 @@ function samWord(cv){
 /*HELLO end*/
 
 /* ---------- picking + input ---------- */
+/* no dragging: the tray follows the pointer. move a mouse, or slide a finger, across the spines and each tape comes up as you pass */
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), PTR={x:0,y:0,tx:0,ty:0};
 addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||RM) return; PTR.tx=e.clientX/innerWidth*2-1; PTR.ty=e.clientY/innerHeight*2-1; });
-function pick(e){
- const r=canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(ndc,camera);
- const hit=ray.intersectObjects(H.map(h=>h.root),true)[0]; if(!hit) return -1;
- let o=hit.object; while(o && o.userData.idx===undefined) o=o.parent; return o?o.userData.idx:-1;
-}
-const wpp=()=>2*cam.pos.z*Math.tan(camera.fov*Math.PI/360)*camera.aspect/innerWidth;
-let hovT=0;
-const surf=[canvas], onS=(ev,fn)=>surf.forEach(el=>el.addEventListener(ev,fn));
-onS('pointerdown',e=>{ if(state!=='carousel') return; if(e.target.closest('button,a')) return; drag={x0:e.clientX,y0:e.clientY,t0:performance.now(),x:e.clientX,y:e.clientY,el:e.currentTarget,t:performance.now(),moved:0,v:0}; vel=0; snapTarget=null; lastInteract=performance.now(); if(state==='carousel') canvas.setPointerCapture(e.pointerId); canvas.classList.add('grabbing'); });
-onS('pointermove',e=>{
- if(drag){ const dx=e.clientX-drag.x, w=wpp(), tn=performance.now(), dtm=Math.max(8,tn-drag.t)/1000; drag.x=e.clientX; drag.moved+=Math.abs(dx); offset-=dx*w; drag.v+=(-dx*w/dtm-drag.v)*.4; drag.t=tn; lastInteract=tn; return; }
- if(state!=='carousel' || e.pointerType!=='mouse') return; const tn=performance.now(); if(tn-hovT<60) return; hovT=tn;
- const i=pick(e); H.forEach((h,k)=>gsap.to(h,{hov:k===i?1:0,duration:.3,overwrite:true})); e.currentTarget.style.cursor=i>=0?'pointer':'';
-});
-const endDrag=e=>{ if(!drag) return; canvas.classList.remove('grabbing');
- const far=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0), quick=performance.now()-drag.t0<600; if(e.type==='pointerup'&&(drag.moved<7||far<(quick?18:10)&&drag.moved<40)){ const i=pick(e); if(i>=0){ drag=null; select(i); return; } }
- else if(performance.now()-drag.t<90) vel=drag.v;
- drag=null; lastInteract=performance.now(); };
-onS('pointerup',endDrag); onS('pointercancel',endDrag);
-canvas.addEventListener('wheel',e=>{ if(state!=='carousel') return; e.preventDefault(); const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; offset+=d*wpp()*.5; vel=0; snapTarget=null; lastInteract=performance.now(); },{passive:false});
-const step=d=>{ if(state!=='carousel') return; snapTarget=(Math.round(offset/S)+d)*S; vel=0; lastInteract=performance.now(); sfx.click(); };
-$('#prevB').addEventListener('click',()=>step(-1)); $('#nextB').addEventListener('click',()=>step(1));
+function aim(e){ const r=canvas.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(ndc,camera); }
+function over(e,loose){ aim(e); const u=HOUSE.under(ray.ray.origin,ray.ray.direction); if(!u) return null; if(loose) return u; return u.y>HOUSE.zone[0]&&u.y<HOUSE.zone[1]&&(HOUSE.brush?Math.abs(u.f)<1:u.f>-.8&&u.f<N-.2)?u:null; }
+function onScreen(e){ return Math.hypot((e.clientX-SR.x)/SR.rx,(e.clientY-SR.y)/SR.ry)<1; }
+const ride=u=>{ PT.f=THREE.MathUtils.clamp(u.f,0,N-1); lastInteract=performance.now(); if(Math.abs(u.f-cur)>.58) setCur(Math.round(PT.f)); };
+/* a round rack turns under the hand instead: brush across it and it goes with you, one tape at a time */
+let bx=null, bAcc=0, bT=0; const bStep=()=>Math.max(46,Math.min(96,(HOUSE.brush||1)*innerHeight/(CAM.land.d*Math.tan(Math.PI/12)*2)));
+function brush(x){ const n=performance.now(); if(bx===null) bAcc=0; else { if(n-bT>400) bAcc=0; bAcc+=THREE.MathUtils.clamp(x-bx,-260,260); const st=bStep(); while(Math.abs(bAcc)>st*.56){ const d=Math.sign(bAcc); bAcc-=d*st; setCur((cur-d+N)%N); } } bx=x; bT=n; lastInteract=n; PT.f=cur-bAcc/bStep(); }
+const trail=e=>{ const q=e.getCoalescedEvents?e.getCoalescedEvents():[]; (q.length?q:[e]).forEach(o=>brush(o.clientX)); }; /* every step of a fast stroke, even when frames are slow */
+let tc=null;
+canvas.addEventListener('pointerdown',e=>{ if(state!=='carousel') return; lastInteract=performance.now(); const u=over(e); PT.touch=e.pointerType!=='mouse';
+ tc={x:e.clientX,y:e.clientY,t:e.timeStamp,zone:!!u,was:cur,up:u&&!HOUSE.brush?Math.round(THREE.MathUtils.clamp(u.f,0,N-1)):-1,scr:onScreen(e),mv:0};
+ if(PT.touch){ try{ canvas.setPointerCapture(e.pointerId); }catch(q){} if(u){ PT.in=true; if(HOUSE.brush){ bx=null; brush(e.clientX); } else ride(u); } } });
+canvas.addEventListener('pointermove',e=>{ if(state!=='carousel') return;
+ if(e.pointerType==='mouse'){ const u=over(e); PT.in=!!u; PT.touch=false; if(HOUSE.brush){ if(u) trail(e); else bx=null; } else if(u) ride(u); canvas.style.cursor=u||onScreen(e)?'pointer':''; }
+ else if(tc){ tc.mv=Math.max(tc.mv,Math.hypot(e.clientX-tc.x,e.clientY-tc.y)); if(tc.zone){ if(HOUSE.brush) trail(e); else { const u=over(e,true); if(u) ride(u); } } } });
+canvas.addEventListener('pointerleave',()=>{ PT.in=false; });
+const lift=e=>{ if(!tc) return; const c=tc; tc=null; bx=null; const touch=e.pointerType!=='mouse'; if(touch) PT.in=false; lastInteract=performance.now(); if(state!=='carousel'||e.type!=='pointerup') return;
+ if(HOUSE.brush&&c.zone){ if(c.mv<12){ const sd=HOUSE.side(over(e,true)); sd?step(sd):select(cur); } return; } /* the front tape plays, one at the side comes round */
+ if(!touch){ if(c.zone&&c.up>=0) select(cur); else if(c.scr&&onScreen(e)) select(cur); return; }
+ const tap=c.mv<12&&e.timeStamp-c.t<500; /* first tap brings a tape up, a second plays it */
+ if(tap&&(c.zone?c.up===c.was:c.scr)) select(cur); else if(!c.zone&&c.mv>=40&&Math.abs(e.clientX-c.x)>40) step(e.clientX<c.x?1:-1); };
+canvas.addEventListener('pointerup',lift); canvas.addEventListener('pointercancel',lift);
+let whA=0, whT=0; canvas.addEventListener('wheel',e=>{ if(state!=='carousel') return; e.preventDefault(); const n=performance.now(), d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; lastInteract=n; if(n-whT>260) whA=0; whT=n; whA+=d; if(Math.abs(whA)>55){ step(Math.sign(whA)); whA=0; } },{passive:false});
+const step=d=>{ if(state!=='carousel') return; lastInteract=performance.now(); PT.in=false; setCur((cur+d+N)%N); };
+$('#prevB').addEventListener('click',()=>step(-1)); $('#nextB').addEventListener('click',()=>step(1)); $('#playB').addEventListener('click',()=>select(cur));
 addEventListener('keydown',e=>{
- if(state==='carousel'){ if(e.key==='ArrowLeft'){ step(-1); e.preventDefault(); } if(e.key==='ArrowRight'){ step(1); e.preventDefault(); } if((e.key==='Enter'||e.key===' ') && document.activeElement===canvas){ select(centerIdx()); e.preventDefault(); } }
+ if(state==='carousel'){ if(e.key==='ArrowLeft'){ step(-1); e.preventDefault(); } if(e.key==='ArrowRight'){ step(1); e.preventDefault(); } if((e.key==='Enter'||e.key===' ') && document.activeElement===canvas){ select(cur); e.preventDefault(); } }
  else if(state==='project'){ if(e.key==='Escape') eject(); if(e.key===' ' && !/^(BUTTON|A)$/.test(document.activeElement.tagName)){ e.preventDefault(); playing?stopPlay():startPlay(); } if(e.key==='ArrowRight' && e.shiftKey) goTrack(sel+1,1); if(e.key==='ArrowLeft' && e.shiftKey) goTrack(sel-1,-1); }
 });
 $('#srnav').innerHTML=PROJECTS.map((p,i)=>`<button data-i="${i}">Play ${esc(p.title)}</button>`).join('');
 $('#srnav').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) select(+b.dataset.i); });
 
-/* ---------- cinematic: select, reveal, insert, play ---------- */
+/* ---------- cinematic: pick up, look, open, play ---------- */
+const Q=()=>new THREE.Quaternion(), V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const toCam=(tl,C,d,at,ease)=>{ tl.to(cam.pos,{x:C.pos.x,y:C.pos.y,z:C.pos.z,duration:d,ease:ease||'power2.inOut'},at); tl.to(cam.tgt,{x:C.tgt.x,y:C.tgt.y,z:C.tgt.z,duration:d,ease:ease||'power2.inOut'},at); };
+/* carry something along a curve: over a high point, turning as it goes. ends are read when the move begins */
+function carry(tl,o,to,via,d,at,ease){ const s={k:0}, a=V(), qa=Q(); let e; tl.to(s,{k:1,duration:d,ease:ease||'power2.inOut',onStart:()=>{ a.copy(o.position); qa.copy(o.quaternion); e=to(); },onUpdate:()=>{ if(!e) return; const k=s.k, u=1-k; o.position.set(u*u*a.x+2*u*k*(via?via(a,e.p).x:(a.x+e.p.x)/2)+k*k*e.p.x, u*u*a.y+2*u*k*(via?via(a,e.p).y:(a.y+e.p.y)/2)+k*k*e.p.y, u*u*a.z+2*u*k*(via?via(a,e.p).z:(a.z+e.p.z)/2)+k*k*e.p.z); o.quaternion.copy(qa).slerp(e.q,k); }},at); }
+/* where an empty case stands while its tape is playing */
+function slotPose(i,r=0,o=0){ const s=HOUSE.slot(i,r,o,0), q=Q().setFromEuler(new THREE.Euler(s.rx,s.ry,s.rz,'YXZ')); q.multiply(Q().setFromAxisAngle(V(0,1,0),s.yaw)).multiply(Q().setFromAxisAngle(V(0,0,1),Math.PI/2)); return {p:V(s.x,s.y,s.z),q,s}; }
+/* flat, label up, short of the slot by z */
+const slotFace=(z,y=0)=>{ const s=HOUSE.slotAt; return {p:V(s.x,s.y+y,s.z+z), q:Q().setFromEuler(new THREE.Euler(-Math.PI/2,0,0,'YXZ'))}; };
 function select(i){
- if(state!=='carousel') return; state='seq'; sel=i; go(PROJECTS[i].id); setDisplay(i,'stop'); const h=H[i]; document.body.classList.add('seq');
- audioInit(); sfx.click(); gsap.killTweensOf(H);
- const A=h.spin.rotation.y, base=Math.round(A/TAU)*TAU, sdir=h.spinV>=0?1:-1;
- PL.g.visible=true; PL.g.position.y=-30; PL.door.rotation.x=DOOR; h.root.visible=true; h.away=0; h.hov=0;
- const c=h.case, tl=gsap.timeline({defaults:{ease:'power2.inOut'}, onComplete:playTape});
- H.forEach((o,k)=>{ if(k!==i) tl.to(o,{away:1,duration:.8,ease:'power2.in'},0); });
- tl.to(env,{selK:1,duration:.8},0); tl.to(env,{dark:1,duration:.75,ease:'power1.inOut'},.05);
- // the case comes forward and opens
- tl.to(h.root.position,{x:0,y:1.1,z:CAM.closeZ,duration:.55,ease:'power3.out'},0);
- tl.to(h.root.rotation,{x:0,z:0,duration:.45},0); tl.to(h.root.scale,{x:1,y:1,z:1,duration:.5},0); tl.to(h.stand.rotation,{x:0,duration:.45},0);
- tl.to(h.spin.rotation,{y:base,duration:.5},0);
- const T0=c?.78:.25;
- if(c){
-  if(c.obi){ const o=c.obi.g; tl.call(()=>sfx.slide(),null,.16); tl.to(o.position,{y:9,duration:.5,ease:'power2.in'},.16); tl.to(o.position,{x:-5,z:1.2,duration:.32,ease:'power1.in'},.36); tl.to(o.rotation,{z:.35,x:.5,duration:.34,ease:'power1.in'},.34); tl.call(()=>{ o.visible=false; },null,.7); }
-  tl.call(()=>sfx.open(),null,.46); tl.to(c.lid.rotation,{x:-1.95,duration:.38,ease:'power2.out'},.46);
-  tl.call(()=>scene.attach(c.grp),null,T0);
-  tl.to(c.grp.position,{y:'-=16',z:'-=3',duration:.8,ease:'power2.in'},T0+.02); tl.to(c.grp.rotation,{z:'+=.5',duration:.8,ease:'power2.in'},T0+.02);
-  tl.to(c,{fade:0,duration:.45,onUpdate:()=>caseFade(h,c.fade)},T0+.08); tl.call(()=>{ c.grp.visible=false; },null,T0+.85);
- }
- // the tape turns once in the air, still upright, while the player comes up underneath with its door open
- tl.call(()=>sfx.slide(),null,T0);
- tl.to(h.root.position,{x:0,y:PY,z:7,duration:1.05,ease:'power2.inOut'},T0);
- tl.to(h.spin.rotation,{y:base+sdir*TAU,duration:1.05},T0);
- toCam(tl,CAM.player,1.15,T0);
- tl.to(PL.g.position,{y:PY,duration:1.0,ease:'power3.out'},T0+.1);
- tl.call(()=>sfx.open(),null,T0+.6);
- // it drops into the well and the door shuts over it
- tl.to(h.root.position,{z:SEATZ,duration:.34,ease:'power2.in'},T0+1.12);
- tl.call(()=>{ sfx.click(); seat(h); document.body.classList.add('dark'); showTitle(i); },null,T0+1.47);
- tl.to(PL.door.rotation,{x:0,duration:.42,ease:'power2.in'},T0+1.52);
- tl.call(()=>sfx.clack(),null,T0+1.94);
- tl.to(PL.g.position,{z:-.12,duration:.05,yoyo:true,repeat:1},T0+1.94);
- tl.to({},{duration:.12},T0+2.0);
- seqT=tl; tl.timeScale(RM?2.2:1.25);
+ if(state!=='carousel') return; setCur(i,true); state='seq'; sel=i; go(PROJECTS[i].id); setDisplay(i,'stop'); const h=H[i], c=h.case; document.body.classList.add('seq'); PT.in=false; canvas.style.cursor='';
+ audioInit(); sfx.slide(); h.free=true; h.rv=0; h.q=0;
+ const tl=gsap.timeline({defaults:{ease:'power2.inOut'}, onComplete:playTape}), HP=CAM.hold;
+ /* off the rack and up to you, while its picture leaves the screen and fills the room */
+ carry(tl,h.root,()=>({p:HP.pos.clone(),q:Q().setFromEuler(new THREE.Euler(HP.rx,0,0,'YXZ'))}),(a,b)=>V(a.x*.6,b.y+1,(a.z+b.z)/2),.78,0,'power3.inOut');
+ tl.fromTo(h.spin.rotation,{y:h.spin.rotation.y},{y:RM?0:TAU,duration:1.0,ease:'power2.inOut'},.04); tl.to(SW,{k:.35,duration:.6},0);
+ tl.to(VW,{k:1,duration:.95,ease:'power2.inOut'},.06);
+ const T0=1.5;
+ if(c.obi){ const o=c.obi.g; tl.call(()=>sfx.slide(),null,T0-.36); tl.to(o.position,{y:9.5,duration:.4,ease:'power2.in'},T0-.36); tl.to(o.position,{x:-6,z:1.4,duration:.34,ease:'power1.in'},T0-.18); tl.to(o.rotation,{z:.4,x:.5,duration:.34,ease:'power1.in'},T0-.2); tl.call(()=>{ o.visible=false; },null,T0+.17); }
+ tl.call(()=>sfx.open(),null,T0-.1); tl.to(c.lid.rotation,{x:-1.95,duration:.34,ease:'power2.out'},T0-.1);
+ tl.call(()=>scene.attach(c.grp),null,T0+.2);
+ carry(tl,c.grp,()=>slotPose(i),(a,b)=>V(b.x-9,(a.y+b.y)/2+2,b.z+12),.85,T0+.22,'power2.inOut'); tl.to(c.lid.rotation,{x:0,duration:.4,ease:'power2.in'},T0+.36);
+ tl.call(()=>{ sfx.click(); if(c.obi){ c.obi.g.position.set(0,0,0); c.obi.g.rotation.set(0,0,0); c.obi.g.visible=true; } },null,T0+1.06);
+ /* the tape lies flat in front of the slot; the camera leans in */
+ carry(tl,h.root,()=>slotFace(7,.4),(a,b)=>V(4,(a.y+b.y)/2+2,Math.max(a.z,b.z)*.6+10),1.0,T0+.24,'power2.inOut'); tl.to(h.stand.rotation,{z:0,duration:.8},T0+.34);
+ toCam(tl,CAM.player,1.05,T0+.2); tl.to(SW,{k:0,duration:.8},T0+.2);
+ tl.to(HOUSE.flap.rotation,{x:1.35,duration:.2},T0+1.12);
+ /* a push, then the machine takes it */
+ carry(tl,h.root,()=>slotFace(1.6),null,.34,T0+1.2,'power2.out'); tl.call(()=>sfx.click(),null,T0+1.28);
+ tl.call(()=>{ sfx.whirr(.5); PL.led.material.emissiveIntensity=4; HOUSE.show(i,true); },null,T0+1.6); carry(tl,h.root,()=>slotFace(-5.6),null,.5,T0+1.62,'power1.inOut');
+ tl.to(HOUSE.flap.rotation,{x:-.2,duration:.16,ease:'power2.in'},T0+2.12); tl.call(()=>{ sfx.clack(); h.root.visible=false; },null,T0+2.2);
+ /* and the picture goes back into the television with it */
+ toCam(tl,CAM.land,.95,T0+1.92,'power2.inOut'); tl.to(VW,{k:0,duration:.72,ease:'power3.inOut'},T0+1.95); tl.to({},{duration:.02},T0+2.72);
+ seqT=tl; tl.timeScale(RM?2.6:1.15);
 }
 let seqT=null;
 /* anyone in a hurry can press again, or hit a key, to run through it */
-const hurry=()=>{ if(state==='seq'&&seqT&&seqT.time()>.15) seqT.timeScale(4); };
+const hurry=()=>{ if(state==='seq'&&seqT&&seqT.time()>.2) seqT.timeScale(4); };
 addEventListener('pointerdown',hurry); addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '||e.key==='Escape') hurry(); });
-function seat(h){ PL.g.attach(h.root); h.root.position.set(0,0,SEATZ); h.root.rotation.set(0,0,0); h.root.scale.setScalar(1); h.spin.rotation.y=0; h.stand.rotation.set(0,0,Math.PI/2); }
-/* the tape is in: the player starts itself and the camera goes through the window into the project */
-function playTape(){
- state='start'; sfx.key(); const k=PL.keys.play;
- gsap.to(k.position,{z:k.userData.z-.2,duration:.09,ease:'power2.out'});
- gsap.delayedCall(.1,()=>{ reelsOn=true; PL.led.material.emissiveIntensity=4; setDisplay(sel,'play'); });
- gsap.delayedCall(RM?.1:.4,enterProject);
-}
+function playTape(){ state='start'; sfx.key(); PL.kick=1; setDisplay(sel,'play'); gsap.delayedCall(RM?.05:.12,enterProject); }
 function eject(){
  if(state!=='project' || busy) return; state='eject'; go(''); stopPlay(true); paused=false; sfx.key();
- const h=H[sel], K=PL.keys; offset=sel*S; document.title=HOME; document.body.classList.remove('proj'); $('#pt').classList.remove('on');
+ const i=sel, h=H[i], c=h.case; setCur(i,true); fx=i; HOUSE.turn=i; bA=bB; bK=1; park(h); H.forEach(o=>{ if(!o.free) place(o,T); }); updateNow(true); document.title=HOME; document.body.classList.remove('proj');
  track.querySelectorAll('video').forEach(v=>v.pause());
  const tl=gsap.timeline({defaults:{ease:'power2.inOut'}, onComplete:()=>{
-  PL.g.visible=false; h.spinA=h.spin.rotation.y; h.bobAmp=0; sel=-1; env.selK=0; state='carousel'; lastInteract=performance.now(); snapTarget=null;
-  document.body.classList.remove('seq'); updateNow(true); canvas.focus({preventScroll:true}); }});
+  sel=-1; state='carousel'; lastInteract=performance.now(); document.body.classList.remove('seq'); updateNow(true); canvas.focus({preventScroll:true}); }});
  if(!RM){ const st={k:1}; proj.classList.add('iris');
-  tl.to(st,{k:0,duration:.7,ease:'power1.in',onUpdate:()=>irisFrame(st.k),onComplete:()=>{ proj.classList.remove('show','iris'); proj.style.clipPath=''; proj.style.opacity=''; }},0); }
- else { cam.pos.copy(CAM.player.pos); cam.tgt.copy(CAM.player.tgt); proj.classList.remove('show'); }
- // back out of the window, door open, tape out, home
- const t0=.45; toCam(tl,CAM.player,.75,0,'power2.out'); toCam(tl,CAM.land,1.15,t0+.65);
- tl.to(K.play.position,{z:K.play.userData.z,duration:.08},t0+.05); tl.to(K.stop.position,{z:K.stop.userData.z-.14,duration:.07,yoyo:true,repeat:1},t0+.05);
- tl.call(()=>{ reelsOn=false; PL.led.material.emissiveIntensity=0; setDisplay(sel,'stop'); sfx.open(); },null,t0+.16);
- tl.to(PL.door.rotation,{x:DOOR,duration:.34,ease:'power2.out'},t0+.18);
- tl.to(h.root.position,{z:7,duration:.42,ease:'power2.out'},t0+.4);
- tl.call(()=>{ scene.attach(h.root); },null,t0+.83);
- tl.call(()=>document.body.classList.remove('dark'),null,t0+.8); tl.to(env,{dark:0,duration:.8},t0+.75);
- tl.to(h.root.position,{x:0,y:.25,z:1.5,duration:.95},t0+.84);
- const cs=1.08; tl.to(h.root.scale,{x:cs,y:cs,z:cs,duration:.9},t0+.84);
- tl.to(PL.g.position,{y:-30,duration:.75,ease:'power2.in'},t0+.72);
- if(h.case){ tl.call(()=>restoreCase(h,0),null,t0+1.1); tl.to(h.case,{fade:1,duration:.6,onUpdate:()=>caseFade(h,h.case.fade)},t0+1.12); if(h.case.obi) tl.fromTo(h.case.obi.g.position,{y:7},{y:0,duration:.6,ease:'power3.out',immediateRender:false},t0+1.22); }
- H.forEach((o,k)=>{ if(k!==sel){ o.bobAmp=1; tl.to(o,{away:0,duration:1.0,ease:'power2.out'},t0+.9); } });
- if(RM) tl.timeScale(2.2);
+  tl.to(st,{k:0,duration:.75,ease:'power1.in',onUpdate:()=>irisFrame(st.k),onComplete:()=>{ proj.classList.remove('show','iris'); proj.style.clipPath=''; proj.style.opacity=''; }},0); }
+ else proj.classList.remove('show');
+ /* out of the screen, and the tape comes out of the slot to meet its case on the rack */
+ toCam(tl,CAM.land,.95,0,'power2.out'); tl.to(SW,{k:1,duration:1},.7);
+ const t0=.72, rest=()=>{ const s=HOUSE.slot(i,1,1); return {p:V(s.x,s.y,s.z),q:Q().setFromEuler(new THREE.Euler(s.rx,s.ry,0,'YXZ'))}; };
+ tl.call(()=>{ sfx.whirr(.4); PL.led.material.emissiveIntensity=0; setDisplay(i,'stop'); HOUSE.show(i); h.root.visible=true; const f=slotFace(-5.6); h.root.position.copy(f.p); h.root.quaternion.copy(f.q); h.stand.rotation.set(0,0,0); h.spin.rotation.set(0,0,0); },null,t0);
+ tl.to(HOUSE.flap.rotation,{x:1.35,duration:.14},t0); carry(tl,h.root,()=>slotFace(6),null,.4,t0+.05,'power2.out'); tl.to(HOUSE.flap.rotation,{x:-.2,duration:.16},t0+.62);
+ carry(tl,h.root,rest,(a,b)=>V(3,(a.y+b.y)/2,b.z+7),.62,t0+.46); tl.to(h.stand.rotation,{z:Math.PI/2,duration:.5},t0+.5);
+ carry(tl,c.grp,()=>slotPose(i,1,1),null,.5,t0+.42,'power2.out'); tl.to(c.lid.rotation,{x:-1.9,duration:.3},t0+.42); tl.to(c.lid.rotation,{x:0,duration:.24,ease:'power2.in'},t0+.98);
+ tl.call(()=>{ sfx.clack(); restoreCase(h,1); h.r=1; h.rv=0; h.o=1; h.q=0; h.free=false; },null,t0+1.24); tl.to({},{duration:.1},t0+1.26);
+ seqT=tl; if(RM) tl.timeScale(2.4);
 }
+/* next or previous from inside a project: the tapes change places while you are not looking */
+function park(h){ const s=slotPose(h.i); scene.add(h.case.grp); h.case.grp.position.copy(s.p); h.case.grp.quaternion.copy(s.q); h.case.grp.scale.setScalar(1); h.case.lid.rotation.x=0; h.case.grp.visible=true; }
 function swapSeated(ni){
- const o=H[sel]; if(o.case) restoreCase(o,1); scene.attach(o.root); o.root.rotation.set(0,0,0); o.root.scale.setScalar(1); o.stand.rotation.set(0,0,Math.PI/2); o.spin.rotation.y=o.spinA; o.away=1; o.bobAmp=0; o.root.visible=false;
- setDisplay(ni,'play'); const h=H[ni]; if(h.case) h.case.grp.visible=false; PL.g.add(h.root); h.root.position.set(0,0,SEATZ); h.root.rotation.set(0,0,0); h.root.scale.setScalar(1); h.spin.rotation.y=0; h.stand.rotation.set(0,0,Math.PI/2); h.away=0; h.root.visible=true; sel=ni;
+ const o=H[sel]; restoreCase(o,1); o.free=false; o.root.visible=true; o.r=o.rv=o.o=o.q=0;
+ setDisplay(ni,'play'); sel=ni; setCur(ni,true); fx=ni; HOUSE.turn=ni; HOUSE.show(ni,true); const h=H[ni]; h.free=true; park(h); h.root.visible=false; place(o,T);
 }
 
 /* ---------- shader backgrounds: one style per tape, blended as the carousel turns ---------- */
@@ -2217,8 +2319,8 @@ const BG=(()=>{
  const U={}; ['uR','uT','uK','uD','uSA','uSB','uS','uA0','uA1','uA2','uA3','uB0','uB1','uB2','uB3'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
  const PAL=PROJECTS.map(p=>p.fx.c.map(h=>hexRGB(h).map(v=>v/255)));
  let sc=1;
- const size=()=>{ sc=LITE?Math.min(devicePixelRatio||1,2)*.5:Math.max(1,Math.min(devicePixelRatio||1,2)*.65); cv.width=Math.max(2,Math.round(innerWidth*sc)); cv.height=Math.max(2,Math.round((innerHeight-bandH())*sc)); gl.viewport(0,0,cv.width,cv.height); };
- size(); addEventListener('resize',size); $('.bg').classList.add('fx');
+ const size=()=>{ sc=LITE?Math.min(devicePixelRatio||1,2)*.5:Math.max(1,Math.min(devicePixelRatio||1,2)*.65); cv.width=Math.max(2,Math.round(VP.w*sc)); cv.height=Math.max(2,Math.round(VP.h*sc)); gl.viewport(0,0,cv.width,cv.height); };
+ size(); addEventListener('resize',size); addEventListener('vp',size); $('.bg').classList.add('fx');
  return { draw(t,A,B,K,D){
   gl.uniform2f(U.uR,cv.width,cv.height); gl.uniform1f(U.uT,t); gl.uniform1f(U.uK,K); gl.uniform1f(U.uD,D); gl.uniform1f(U.uS,sc);
   gl.uniform1f(U.uSA,PROJECTS[A].fx.s); gl.uniform1f(U.uSB,PROJECTS[B].fx.s);
@@ -2236,8 +2338,8 @@ const BG=(()=>{
 const BG2=(()=>{
  const cv=$('#bg2'); if(!cv||!BG) return null; const c=cv.getContext('2d');
  let W=0,H=0,dp=1,tall=false,used=false;
- const size=()=>{ dp=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight-bandH(); tall=W<H*.8; cv.width=Math.round(W*dp); cv.height=Math.round(H*dp); };
- size(); addEventListener('resize',size);
+ const size=()=>{ dp=Math.min(devicePixelRatio||1,2); W=VP.w; H=VP.h; tall=W<H*.8; cv.width=Math.round(W*dp); cv.height=Math.round(H*dp); };
+ size(); addEventListener('resize',size); addEventListener('vp',size);
  const cl=x=>x<0?0:x>1?1:x, seg=(t,a,b)=>cl((t-a)/(b-a)), out=x=>x>=1?1:1-Math.pow(2,-10*x), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2), TAU2=Math.PI*2;
  const mono=(px,w)=>c.font=`${w||400} ${px}px 'Fragment Mono',ui-monospace,Menlo,monospace`;
  const box=(x,y,w,h,f)=>{ c.fillStyle=f; c.fillRect(x,y,w,h); };
@@ -2263,7 +2365,7 @@ const BG2=(()=>{
   EN.forEach(([a,k,i])=>hd(ox+Math.cos(a)*R,oy+Math.sin(a)*R,k,i%2?CO:WH));
   /* branches: [points], [node, label, value, format] */
   const pc=v=>v.toFixed(1)+'%', th=v=>Math.round(v).toLocaleString('en-US');
-  const q7=.7071*Rg, sp2=10+Math.max(5.6,206/g) /* room for a whole tag between the two */, BR=H<420?[]:tall?[[[[0,Rg],[0,8.7],[-4.6,8.7]],[[2,'CAP TABLE']],4.2],[[[0,8.7],[.6,8.7]],[[1,'FOUNDERS',70.6,pc]],5]]
+  const q7=.7071*Rg, sp2=10+Math.max(5.6,206/g) /* room for a whole tag between the two */, BR=H<420||VP.mini?[]:tall?[[[[0,Rg],[0,8.7],[-4.6,8.7]],[[2,'CAP TABLE']],4.2],[[[0,8.7],[.6,8.7]],[[1,'FOUNDERS',70.6,pc]],5]]
    :[[[[-q7,q7],[-7.2,7.2],[-10,7.2],[-sp2,7.2],[-sp2-1.9,7.2]],[[3,'FOUNDERS',70.6,pc],[2,'CAP TABLE']],4.2],
      [[[q7,q7],[7.2,7.2],[24,7.2]],[[1,'WATERFALL']],4.6],
      [[[q7,-q7],[7.2,-7.2],[24,-7.2]],[[1,'LPS',125000,th]],5]];
@@ -2301,7 +2403,7 @@ const BG2=(()=>{
   /* the walk: 28 drawings, 55 source frames, 21 source px of travel per frame */
   const rate=9.2, step=42*(55/56)*2*s, sx=W/2-wf*.42+19*step, i0=Math.max(0,Math.floor((sx-W)/step)||0), i=i0+Math.max(0,Math.floor((t-.25)*rate)), X=k=>sx-k*step, gone=X(i)<-wf*1.15;
   c.globalAlpha=al; if(!WK) return;
-  const at=(k,x,fn)=>{ c.setTransform(dp*s,0,0,dp*s,dp*x,dp*(y0-hh+1)); fn(WK.f[k%28]); c.setTransform(dp,0,0,dp,0,0); };
+  const at=(k,x,fn)=>{ { const z=VP.mini&&MS.motion||1; c.setTransform(dp*s*z,0,0,dp*s*z,dp*((x-W/2)*z+W/2),dp*((y0-hh+1-H/2)*z+H/2)); } fn(WK.f[k%28]); c.setTransform(dp,0,0,dp,0,0); };
   /* key poses stay behind as onion skins, the drawings he has already walked through */
   const fade=1-io(seg(t,loop-2.6,loop-.5));
   for(let k=5;k<=i;k+=7){ const x=X(k); if(x<-wf*1.05||x>W) continue; const age=(i-k)/rate, on=seg(age,.1,.35); if(on<=0) continue; const key=((k-5)/7)%2===0;
@@ -2319,7 +2421,7 @@ const BG2=(()=>{
   c.fillStyle='rgba(245,242,238,.16)'; const gp=H*.042; for(let i=Math.floor(-W/2/gp);i<=W/2/gp;i++) for(let j=0;j<5;j++) c.fillRect(cx+i*gp-1,H*.035+j*gp,2,2);
   /* diagram: drawn in one pass, turning slowly */
   const R=H*(tall?.3:.33), pr=io(seg(u,.35,2.1)), a0=t*.12; c.strokeStyle=CO; c.fillStyle=CO; c.lineWidth=1.5; c.globalAlpha=al*end;
-  c.save(); c.beginPath(); const ct=H*(tall?.158:.162); c.rect(0,ct,W,H-(tall?132:120)-ct); c.clip();
+  c.save(); c.beginPath(); const ct=H*(tall?.158:.162); c.rect(-W,ct,W*3,VP.mini?H*2:H-(tall?132:120)-ct); c.clip();
   const node=(x,y,k,r)=>{ if(k<=0) return; c.beginPath(); c.arc(x,y,(r||4.5)*back(cl(k)),0,TAU2); c.fill(); }, line=(x0,y0,x1,y1,k)=>{ if(k<=0) return; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x0+(x1-x0)*cl(k),y0+(y1-y0)*cl(k)); c.stroke(); };
   if(n%2===0){ /* a chain of globes */
    const xs=tall?[-1.02,1.02]:[-2.02,0,2.02]; line(cx-R*(tall?2:3.05),cy,cx+R*(tall?2:3.05),cy,pr); xs.forEach((m,i)=>{ const x=cx+m*R, k=cl(pr*1.5-i*.2); if(k<=0) return; c.beginPath(); c.arc(x,cy,R*.98,-Math.PI/2,-Math.PI/2+TAU2*k); c.stroke(); c.setLineDash([4,5]); for(let z=0;z<3;z++){ const w=Math.abs(Math.cos(a0+z*Math.PI/3+i))*R*.98; c.globalAlpha=al*end*k*.75; c.beginPath(); c.ellipse(x,cy,w,R*.98,0,0,TAU2); c.stroke(); } c.setLineDash([]); c.globalAlpha=al*end;
@@ -2351,37 +2453,14 @@ const BG2=(()=>{
  }
 
  const DO={carta,'360':sheet,motion,podcast,summit}, born={}; let frame=0;
+ const LEAD={carta:4.6,'360':1.4,motion:2.2,podcast:1.8,summit:.5}; /* tune in partway, so the screen is never empty */
+ const MS=HOUSE.MS, mini=id=>{ const k=VP.mini&&MS[id]; if(k){ c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); } }; /* sit inside the oval */
  const STILL={summit:3.4,carta:7.6,'360':2.6,motion:3.4,podcast:3};
- const one=(i,al,now)=>{ const id=PROJECTS[i].id, f=DO[id]; if(!f||al<.004) return; const b=born[id]; if(!b||frame-b.f>2) born[id]={t:now,f:frame}; else b.f=frame; c.save(); c.globalAlpha=al; f(RM?STILL[id]:now-born[id].t,al); c.restore(); used=true; };
- return { draw(now,A,B,K,D){ frame++; if(used){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); used=false; } if(D>.995) return; c.setTransform(dp,0,0,dp,0,0); one(A,(1-K)*(1-D),now); if(B!==A) one(B,K*(1-D),now); }, at(id,t){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.setTransform(dp,0,0,dp,0,0); c.save(); DO[id](t,1); c.restore(); }, ready:()=>!!WK };
+ const one=(i,al,now)=>{ const id=PROJECTS[i].id, f=DO[id]; if(!f||al<.004) return; const b=born[id]; if(!b||frame-b.f>2) born[id]={t:now-(LEAD[id]||0),f:frame}; else b.f=frame; c.save(); c.globalAlpha=al; mini(id); f(RM?STILL[id]:now-born[id].t,al); c.restore(); used=true; };
+ return { draw(now,A,B,K,D){ frame++; if(used){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); used=false; } if(D>.995) return; c.setTransform(dp,0,0,dp,0,0); one(A,(1-K)*(1-D),now); if(B!==A) one(B,K*(1-D),now); }, at(id,t){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.setTransform(dp,0,0,dp,0,0); c.save(); mini(id); DO[id](t,1); c.restore(); }, ready:()=>!!WK };
 })();
 /*BG2 end*/
 
-/* ---------- display type: wordmark behind the tapes, title behind the player ---------- */
-const wm=$('#wm'), wmS=[...wm.children]; let wmX=0, wmW=125;
-function wmUpdate(){
- if(state!=='carousel' && state!=='intro') return;
- const tx=RM?0:THREE.MathUtils.clamp(sv*5,-110,110); wmX+=(tx-wmX)*.1;
- wmS[0].style.transform=`translate3d(${wmX.toFixed(1)}px,0,0)`; wmS[1].style.transform=`translate3d(${(wmX*1.5).toFixed(1)}px,0,0)`;
- const ww=RM?125:Math.round(125-Math.min(Math.abs(sv),40)*.4); if(ww!==wmW){ wmW=ww; wm.style.fontStretch=ww+'%'; }
-}
-function showTitle(i){
- setDisplay(i,'stop');
- const p=PROJECTS[i], pt=$('#pt'), t=p.short.toUpperCase();
- const tall=innerWidth<innerHeight*.8, words=tall?[t]:p.duo; let k0=0;
- pt.classList.remove('on'); pt.classList.toggle('tall',tall); pt.classList.toggle('duo',!tall); pt.style.fontStretch='';
- pt.innerHTML=words.map(wd=>`<span>${[...wd].map(ch=>`<i style="transition-delay:${(k0++)*50}ms">${ch===' '?'&nbsp;':esc(ch)}</i>`).join('')}</span>`).join('');
- let col=hexRGB(p.a); if(Math.max(...col)-Math.min(...col)<40) col=hexRGB(p.c);
- pt.style.setProperty('--ptc',`rgb(${mixRGB(col,[255,255,255],.22).map(Math.round).join(',')})`);
- pt.style.fontSize='100px'; const K=[...pt.children], wide=k=>k.getBoundingClientRect().width||1;
- if(tall) pt.style.fontSize=Math.min(100*innerWidth*.9/wide(K[0]), innerHeight*.075)+'px';
- else { /* one size for both words. the long one is set narrower and the short one wider, so each fills its side */
-  const gap=Math.max(20,innerWidth*.022), pw=innerHeight*.466+gap*2, side=(innerWidth-pw)/2-gap; pt.style.setProperty('--pw',pw+'px');
-  const at=v=>K.map(k=>{ k.style.fontStretch=v+'%'; return wide(k); }), lo=at(80), hi=at(125), f=Math.min(...lo.map(v=>side/v),innerHeight*.0034); pt.style.fontSize=100*f+'px';
-  K.forEach((k,i)=>{ k.style.fontStretch=(80+45*Math.max(0,Math.min(1,(side/f-lo[i])/(hi[i]-lo[i]))))+'%'; });
- }
- requestAnimationFrame(()=>requestAnimationFrame(()=>pt.classList.add('on')));
-}
 
 /*P3*/
 /* A padel rally printed in dots. The racket, ball and court are modelled and lit in their own small 3D scene, rendered at one pixel per dot,
@@ -2419,18 +2498,9 @@ const P3=(()=>{
   const shd=new THREE.Mesh(new THREE.CircleGeometry(1.7,28),flat('#06200f',{transparent:true})); shd.rotation.x=-Math.PI/2; shd.position.y=-7.1; turf.add(shd);
   root.add(rk,ball,turf); PS.add(root); root.traverse(o=>{ o.castShadow=o.receiveShadow=false; });
   const rt=new THREE.WebGLRenderTarget(8,8,{samples:renderer.capabilities.isWebGL2?4:0,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
-  const U={uT:{value:rt.texture},uC:{value:8},uN:{value:new THREE.Vector2()},uW:{value:0},uTop:{value:1e5},uHit:{value:new THREE.Vector3(0,0,-1)},uTm:{value:0}};
-  const print=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,toneMapped:false,vertexShader:'void main(){ gl_Position=vec4(position.xy,.99999,1.); }',fragmentShader:`
-   uniform sampler2D uT; uniform float uC,uW,uTop,uTm; uniform vec2 uN; uniform vec3 uHit;
-   void main(){ if(gl_FragCoord.y>uTop) discard; vec2 q=gl_FragCoord.xy/uC, id=floor(q), f=fract(q)-.5; vec4 s=texture2D(uT,(id+.5)/uN); float y=(id.y*uC)/uTop;
-    /* behind the court: a wall of faint marks, lit from below, breathing slightly */
-    vec3 sky=vec3(.10,.42,.22)*(.10+.42*pow(1.-clamp((y-.28)/.72,0.,1.),1.6)+.05*sin(id.x*.21+uTm*.6)*sin(id.y*.17-uTm*.4)); vec3 col=mix(sky,s.rgb,s.a);
-    float L=max(col.r,max(col.g,col.b)); vec3 ink=col/max(L,.001);
-    /* the hit sends one ring through the dots */
-    if(uHit.z>0.){ float r=distance(id*uC,uHit.xy)/uTop, w=uHit.z*1.15; L+=.55*exp(-pow((r-w)/.05,2.))*exp(-uHit.z*2.4); }
-    L*=mix(.22,1.,smoothstep(.04,.30,y)); /* quieter under the captions */
-    float r=clamp(pow(L,.62),.0,1.)*.56*smoothstep(0.,1.,uW), aa=.75/uC; float d=length(f); float a=smoothstep(r+aa,r-aa,d);
-    ink=mix(ink,vec3(1.),.06); vec3 bg=vec3(.027,.118,.062); gl_FragColor=vec4(mix(bg,ink,a),smoothstep(0.,.5,uW)); }`}));
+  const U=HU; U.uT.value=rt.texture;
+  const print=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,toneMapped:false,vertexShader:'void main(){ gl_Position=vec4(position.xy,.99999,1.); }',fragmentShader:PRINTGL+`
+   void main(){ vec2 e=(gl_FragCoord.xy-uEl.xy)/uEl.zw; if(dot(e,e)>1.) discard; vec4 p=printed(); gl_FragColor=p; }`}));
   print.frustumCulled=false; print.renderOrder=-10; scene.add(print); return {root,rk,ball,turf,shd,PS,rt,U,print};
  }
  /* the stroke, in seconds of a 4 s loop. pose: [time, x, y, z, roll, face turn, pitch] relative to the point of contact */
@@ -2439,8 +2509,8 @@ const P3=(()=>{
  let t0=0;
  function pre(){ if(!G){ G=build(); G.print.visible=false; } }
  function update(T,w){
-  if(w<.012){ if(G&&G.print.visible) G.print.visible=false; W0=-1; return; } pre(); if(W0<0) t0=T; W0=w; G.print.visible=true;
-  const up=camera.aspect<.8, e=w*w*(3-2*w), s=up?.64:.88, hw=Math.tan(camera.fov*Math.PI/360)*camera.aspect*(CAM.land.d+7), C=up?[.9,7.0,-4]:[Math.min(14.6,hw-5.2),5.6,-7], lift=up?.35:.7, t=RM?HIT-.06:(T-t0+.5)%L, P=pose(t);
+  if(w<.012){ if(G&&G.print.visible) G.print.visible=false; HU.uW.value=0; W0=-1; return; } pre(); if(W0<0) t0=T; W0=w; G.print.visible=true;
+  const up=p3cam.aspect<.8, e=w*w*(3-2*w), s=up?.64:.88, hw=Math.tan(p3cam.fov*Math.PI/360)*p3cam.aspect*(CAM.old.d+7), C=up?[.9,7.0,-4]:[Math.min(14.6,hw-5.2),5.6,-7], lift=up?.35:.7, t=RM?HIT-.06:(T-t0+.5)%L, P=pose(t);
   const out=(1-e)*16; G.rk.scale.setScalar(s); G.rk.rotation.set(P[5],P[4],P[3],'ZYX');
   /* the sweet spot meets the ball: head centre sits 4 units up the racket */
   const off=new THREE.Vector3(0,4,0).applyEuler(G.rk.rotation).multiplyScalar(s);  G.rk.position.set(C[0]+P[0]*s*(up?1:.7)-off.x+out,C[1]+P[1]*s*lift-off.y,C[2]+P[2]*s-off.z);
@@ -2450,10 +2520,10 @@ const P3=(()=>{
   else { const v=up?[-11,1.6,9]:[-31,1.8,11]; x=C[0]+v[0]*k; y=C[1]+v[1]*k-4.2*k*k; z=cz+v[2]*k; }
   if(Math.abs(k)<.07) q=1-.3*(1-Math.abs(k)/.07); B.visible=k<1.25&&k>-1.6; B.position.set(x-out*.6,y,z); B.scale.set(s*(2-q),s*(2-q),s*q); B.rotation.set(t*7,t*4,t*2);
   G.shd.visible=B.visible; G.shd.position.x=x-out*.6; G.shd.position.z=z; G.shd.material.opacity=Math.max(0,.9-(y+7)*.07);
-  const pr=renderer.getPixelRatio(), cell=Math.round((up?6:8)*pr), bw=Math.floor(innerWidth*pr), bh=Math.floor(innerHeight*pr), nx=Math.ceil(bw/cell), ny=Math.ceil(bh/cell); if(G.rt.width!==nx||G.rt.height!==ny) G.rt.setSize(nx,ny);
-  G.U.uC.value=cell; G.U.uN.value.set(bw/cell,bh/cell); G.U.uW.value=e; G.U.uTm.value=T; G.U.uTop.value=(innerHeight-bandH())*pr;
-  const hp=new THREE.Vector3(C[0],C[1],cz).project(camera); G.U.uHit.value.set((hp.x+1)/2*bw,(hp.y+1)/2*bh,RM?-1:k);
-  const ot=renderer.getRenderTarget(), sa=renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate=false; renderer.setRenderTarget(G.rt); renderer.clear(); renderer.render(G.PS,camera); renderer.setRenderTarget(ot); renderer.shadowMap.autoUpdate=sa;
+  const pr=renderer.getPixelRatio(), cell=Math.round((up?6:8)*pr), bw=Math.floor(VP.w*pr), bh=Math.floor(VP.h*pr), nx=Math.ceil(bw/cell), ny=Math.ceil(bh/cell); if(G.rt.width!==nx||G.rt.height!==ny) G.rt.setSize(nx,ny);
+  G.U.uC.value=cell; G.U.uN.value.set(bw/cell,bh/cell); G.U.uW.value=e; G.U.uTm.value=T; G.U.uTop.value=(VP.h)*pr;
+  const hp=new THREE.Vector3(C[0],C[1],cz).project(p3cam); G.U.uHit.value.set((hp.x+1)/2*bw,(hp.y+1)/2*bh,RM?-1:k);
+  const ot=renderer.getRenderTarget(), sa=renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate=false; renderer.setRenderTarget(G.rt); renderer.clear(); renderer.render(G.PS,p3cam); renderer.setRenderTarget(ot); renderer.shadowMap.autoUpdate=sa;
  }
  return {update,pre,pi};
 })();
@@ -2464,25 +2534,30 @@ new MutationObserver(()=>{ const t=/\b(proj|about|seq)\b/.test(document.body.cla
 
 /* ---------- render loop ---------- */
 const clock=new THREE.Clock(); let T=0, frames=0, ftime=0, tuned=false;
-function setEnv(){
- const DK=env.dark;
- const fp=((offset/S)%N+N)%N, a=Math.floor(fp)%N, b=(a+1)%N, k=fp-a, ks=k*k*(3-2*k);
- const pick=(A,B,Sl)=>{ let c=mixRGB(A,B,ks); if(Sl) c=mixRGB(c,Sl,env.selK); return mixRGB(c,[0,0,0],DK); };
- const set=(k,c)=>{ const v=`rgb(${c.map(n=>Math.round(n)).join(',')})`; if(lastCss[k]!==v){ lastCss[k]=v; document.documentElement.style.setProperty(k,v); } };
- set('--env',pick(envRGB[a],envRGB[b],sel>=0?envRGB[sel]:null));
- for(let g=0;g<3;g++) set('--g'+(g+1),pick(gradRGB[a][g],gradRGB[b][g],sel>=0?gradRGB[sel][g]:null));
- floor.material.opacity=.16*(1-DK); 
- let A=a,B=b,K=ks;
- if(sel>=0){ if(sel===a) K=ks*(1-env.selK); else if(sel===b) K=ks+(1-ks)*env.selK; else { A=ks<.5?a:b; B=sel; K=env.selK; } }
- const near=K<.5?A:B, fgl=PROJECTS[near].fx.fg==='light'; if(fgl!==setEnv.fg){ setEnv.fg=fgl; document.body.classList.toggle('fg-light',fgl); }
- if(BG) BG.draw(RM?12:T,A,B,K,DK); if(BG2) BG2.draw(T,A,B,K,DK); if(P3) P3.update(T,((A===P3.pi?1-K:0)+(B===P3.pi?K:0))*(1-DK));
+const GLOW=PROJECTS.map(p=>{ const c=p.fx.c.map(h=>new THREE.Color(h)), k=new THREE.Color(0,0,0); c.forEach(x=>k.add(x)); return k.multiplyScalar(1/c.length); });
+const LUM=envRGB.map(c=>{ const l=c.map(v=>{ v/=255; return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4); }), L=.2126*l[0]+.7152*l[1]+.0722*l[2]; return 1.05/(L+.05)>(L+.05)/.0570; }); /* light type only where it reads better than dark */
+const hemi=scene.children.find(o=>o.isHemisphereLight), gc=new THREE.Color();
+function setEnv(dt){
+ bK=Math.min(1,bK+dt/(RM?.01:.42)); const K=bA===bB?0:bK*bK*(3-2*bK), t=envRGB[cur], q=RM?1:1-Math.exp(-6*dt); for(let i=0;i<3;i++) roomRGB[i]+=(t[i]-roomRGB[i])*q;
+ const v=`rgb(${roomRGB.map(n=>Math.round(n)).join(',')})`; if(setEnv.c!==cur){ setEnv.c=cur; document.documentElement.style.setProperty('--gnd',PROJECTS[cur].fx.c[0]); }
+ if(lastCss.r!==v){ lastCss.r=v; document.documentElement.style.setProperty('--room',v); gc.setRGB(roomRGB[0]/255,roomRGB[1]/255,roomRGB[2]/255).convertSRGBToLinear(); hemi.groundColor.copy(gc); }
+ const lum=LUM[cur], fgl=VW.k>.4?PROJECTS[cur].fx.fg==='light':lum; if(fgl!==setEnv.fg){ setEnv.fg=fgl; document.body.classList.toggle('fg-light',fgl); }
+ floor.material.opacity=.2*(1-VW.k*.6);
+ /* the screen: lit, with a flicker when the station changes, and its colour falls on the deck */
+ PL.kick=(PL.kick||0)*Math.exp(-9*dt); HOUSE.blank.material.opacity=1-ON.k*(1-(RM?0:Math.min(1,PL.kick))*.6-(PL.kick>1?.4:0)); HOUSE.blank.visible=HOUSE.blank.material.opacity>.004;
+ HOUSE.glow.color.lerp(GLOW[cur],q); HOUSE.glow.intensity=ON.k*1.5*(1-VW.k*.5);
+ if(BG) BG.draw(RM?12:T,bA,bB,K,0); if(BG2) BG2.draw(T,bA,bB,K,0); if(P3) P3.update(T,((bA===P3.pi?1-K:0)+(bB===P3.pi?K:0))||0);
 }
+const RT=new THREE.Vector3(), UPV=new THREE.Vector3();
 function tick(){
  requestAnimationFrame(tick);
  const dt=Math.min(clock.getDelta(),.05); T+=dt; if(paused) return;
  const now=performance.now(); updateCarousel(dt,T,now);
  if(reelsOn){ const h=H[sel]; if(h) h.hubs.forEach(g=>g.rotation.z-=dt*3.2); PL.spindles.forEach(s=>s.rotation.z-=dt*3.2); }
- HOLO.value=T; PTR.x+=(PTR.tx-PTR.x)*.08; PTR.y+=(PTR.ty-PTR.y)*.08; camera.position.copy(cam.pos); camera.lookAt(cam.tgt); setEnv(); wmUpdate();
+ HOLO.value=T; PTR.x+=(PTR.tx-PTR.x)*.06; PTR.y+=(PTR.ty-PTR.y)*.06; HOUSE.open(LID.k);
+ camera.position.copy(cam.pos); camera.lookAt(cam.tgt);
+ if(SW.k>.001){ const d=cam.pos.distanceTo(cam.tgt); camera.updateMatrixWorld(); RT.setFromMatrixColumn(camera.matrixWorld,0); UPV.setFromMatrixColumn(camera.matrixWorld,1); camera.position.addScaledVector(RT,PTR.x*d*.07*SW.k).addScaledVector(UPV,-PTR.y*d*.035*SW.k); camera.lookAt(cam.tgt); }
+ camera.updateMatrixWorld(true); HOUSE.g.updateMatrixWorld(true); placeScreen(); setEnv(dt);
  renderer.render(scene,camera);
  if(!tuned){ frames++; if(frames>20) ftime+=dt; if(frames===140){ tuned=true; const avg=ftime/120;
   if(avg>1/42 && DPR>1){ DPR=1; renderer.setPixelRatio(1); renderer.setSize(innerWidth,innerHeight,false); }
@@ -2725,28 +2800,16 @@ function goTrack(ni,dir){
  sfx.whirr(.6); deck.classList.add('ff'); track.classList.add('out'); track.classList.toggle('r',dir<0);
  setTimeout(()=>{ swapSeated(ni); renderTrack(ni); track.classList.remove('out','r'); deck.classList.remove('ff'); busy=false; }, RM?60:460);
 }
+/* the project opens in the round screen, and the circle grows to the edges as the camera goes in */
 function divePose(){
- PL.g.updateMatrixWorld(true); const c=PL.door.localToWorld(new THREE.Vector3(0,3.775,0)), f=Math.tan(camera.fov*Math.PI/360)*2;
- const d=Math.max(8.6/.9/f, 3.3/.5/(f*camera.aspect))*.62; return {pos:new THREE.Vector3(c.x,c.y,c.z+d), tgt:c};
-}
-function winRect(){
- camera.position.copy(cam.pos); camera.lookAt(cam.tgt); camera.updateMatrixWorld(true); PL.g.updateMatrixWorld(true);
- const pts=[[-4.25,2.2],[4.25,2.2],[-4.25,5.35],[4.25,5.35]].map(([x,y])=>PL.door.localToWorld(new THREE.Vector3(x,y,-.05)).project(camera));
- const xs=pts.map(q=>(q.x+1)/2*innerWidth), ys=pts.map(q=>(1-q.y)/2*innerHeight), c=v=>Math.max(0,v);
- return {t:c(Math.min(...ys)), r:c(innerWidth-Math.max(...xs)), b:c(innerHeight-Math.max(...ys)), l:c(Math.min(...xs))};
+ HOUSE.g.updateMatrixWorld(true); const c=HOUSE.lid.localToWorld(new THREE.Vector3(0,0,HOUSE.SCZ)), nz=new THREE.Vector3(0,0,1).transformDirection(HOUSE.lid.matrixWorld), f=Math.tan(camera.fov*Math.PI/360)*2;
+ return {pos:c.clone().addScaledVector(nz,Math.min(19.4/f,19.4/(f*camera.aspect))*.8), tgt:c};
 }
 function irisFrame(k){
- const r=winRect(), sm=x=>x*x*(3-2*x), o=sm(Math.min(1,Math.max(0,(k-.42)/.58))), a=Math.min(1,Math.max(0,(k-.12)/.28)), q=1-o;
- proj.style.clipPath=`inset(${(r.t*q).toFixed(1)}px ${(r.r*q).toFixed(1)}px ${(r.b*q).toFixed(1)}px ${(r.l*q).toFixed(1)}px round ${(2.4*q).toFixed(2)}vw)`;
- proj.style.opacity=a.toFixed(3);
-}
-function windowRect(pose){
- const sp=cam.pos.clone(), st=cam.tgt.clone(); if(pose){ cam.pos.copy(pose.pos); cam.tgt.copy(pose.tgt); }
- camera.position.copy(cam.pos); camera.lookAt(cam.tgt); camera.updateMatrixWorld(true); PL.g.updateMatrixWorld(true);
- const pts=[[-4.25,2.2],[4.25,2.2],[-4.25,5.35],[4.25,5.35]].map(([x,y])=>PL.door.localToWorld(new THREE.Vector3(x,y,-.05)).project(camera));
- if(pose){ cam.pos.copy(sp); cam.tgt.copy(st); }
- const xs=pts.map(q=>(q.x+1)/2*innerWidth), ys=pts.map(q=>(1-q.y)/2*innerHeight);
- return `inset(${Math.max(0,Math.min(...ys)).toFixed(1)}px ${Math.max(0,innerWidth-Math.max(...xs)).toFixed(1)}px ${Math.max(0,innerHeight-Math.max(...ys)).toFixed(1)}px ${Math.max(0,Math.min(...xs)).toFixed(1)}px round 3vw)`;
+ camera.position.copy(cam.pos); camera.lookAt(cam.tgt); camera.updateMatrixWorld(true); HOUSE.g.updateMatrixWorld(true);
+ const P=HOUSE.SC.map(([x,y])=>{ const v=HOUSE.lid.localToWorld(new THREE.Vector3(x,y,HOUSE.SCZ)).project(camera); return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]; }), sm=x=>x*x*(3-2*x), o=sm(Math.min(1,Math.max(0,(k-.45)/.55))), a=Math.min(1,Math.max(0,(k-.1)/.3));
+ const x=(P[1][0]+P[2][0])/2, y=(P[3][1]+P[4][1])/2, g=o*Math.hypot(innerWidth,innerHeight), rx=Math.abs(P[1][0]-P[2][0])/2+g, ry=Math.abs(P[3][1]-P[4][1])/2+g;
+ proj.style.clipPath=`ellipse(${rx.toFixed(1)}px ${ry.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`; proj.style.opacity=a.toFixed(3);
 }
 function enterProject(){
  state='project'; renderTrack(sel); playing=false;
@@ -2786,10 +2849,15 @@ let rT; addEventListener('resize',()=>{ resize(); clearTimeout(rT); rT=setTimeou
  const LBL=PROJECTS.map(()=>null);
  H.forEach((h,i)=>{ const meshes=h.model.children.filter(o=>o.isMesh&&o.material.map), old=meshes.slice(0,3).map(m=>m.material.map); meshes[0].material.map=labelTex(h.p,'A',LBL[i]); meshes[1].material.map=labelTex(h.p,'B'); meshes[2].material.map=spineTex(h.p); meshes.slice(0,3).forEach(m=>m.material.needsUpdate=true); old.forEach(t=>t.dispose()); });
  computeCams(); resize();
- offset=(+want()||0)*S; $('#loader').classList.add('done'); if(want()!=='') setTimeout(follow,RM?60:950);
-  cam.pos.copy(CAM.land.pos).add(new THREE.Vector3(0,2,16)); cam.tgt.copy(CAM.land.tgt); updateNow(true);
- gsap.to(cam.pos,{x:CAM.land.pos.x,y:CAM.land.pos.y,z:CAM.land.pos.z,duration:RM?.01:1.5,ease:'power3.out',onComplete:()=>{ if(state==='intro') state='carousel'; }});
- setTimeout(()=>{ if(state==='intro') state='carousel'; },RM?50:900);
+ floor.position.y=FLOOR; vsize(true); dispatchEvent(new Event('vp'));
+ { const w=+want()||0; cur=bA=bB=w; fx=w; roomRGB.splice(0,3,...envRGB[w]); setDisplay(w,'stop'); }
+ $('#loader').classList.add('done'); if(want()!=='') setTimeout(follow,RM?60:1500);
+ cam.pos.copy(CAM.land.pos); cam.tgt.copy(CAM.land.tgt); updateNow(true); lastInteract=performance.now()+1500; let up=()=>{ if(state==='intro'){ state='carousel'; lastInteract=performance.now(); } };
+ if(RM){ LID.k=ON.k=SW.k=1; up(); }
+ else { /* the lid opens, the screen comes on, and a ripple runs along the tapes */
+  cam.pos.lerp(CAM.land.tgt,-.16); toCam(gsap.timeline(),CAM.land,1.9,0,'power3.out'); const od=HOUSE.wrap?2.1:1.25; gsap.to(LID,{k:1,duration:od,delay:.15,ease:HOUSE.wrap?'power1.inOut':'back.out(1.1)'}); gsap.to(ON,{k:1,duration:.5,delay:od-.3,ease:'steps(5)'}); gsap.to(SW,{k:1,duration:1.4,delay:.6});
+  if(HOUSE.wrap){ gsap.fromTo(SPIN,{k:-8},{k:0,duration:2.3,delay:.35,ease:'power3.out'}); setTimeout(up,1900); }
+  else { WAVE.k=1; gsap.fromTo(WAVE,{f:-1.8},{f:N+.8,duration:1.0,delay:.7,ease:'sine.inOut',onComplete:()=>{ WAVE.k=0; up(); }}); setTimeout(up,2600); } }
  tick(); if(P3) setTimeout(()=>P3.pre(),1500);
 })();
 })();
